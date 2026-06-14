@@ -1,0 +1,1409 @@
+{% comment %}
+  vivoDarm — Homepage Section (Clean / Premium / Embelly-Style)
+{% endcomment %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --vd-black:   #1a3520;
+  --vd-dark:    #243d28;
+  --vd-body:    #3d5c43;
+  --vd-muted:   #7a9e8a;
+  --vd-border:  #E4E9E5;
+  --vd-cream:   #F7F3ED;
+  --vd-beige:   #EEE8DF;
+  --vd-white:   #FFFFFF;
+  --vd-green:   #1a3520;
+  --vd-amber:   #c8842a;
+  --vd-radius:  4px;
+}
+
+/* ── Reset ── */
+.vd * { box-sizing: border-box; margin: 0; padding: 0; }
+.vd {
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--vd-black);
+  background: var(--vd-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Container ── */
+.vd-wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+@media(max-width:768px){ .vd-wrap { padding: 0 24px; } }
+
+/* ── Scroll Reveal ── */
+[data-vd] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+[data-vd].on { opacity: 1; transform: none; }
+[data-vd][data-d="1"] { transition-delay: 0.1s; }
+[data-vd][data-d="2"] { transition-delay: 0.2s; }
+[data-vd][data-d="3"] { transition-delay: 0.3s; }
+[data-vd][data-d="4"] { transition-delay: 0.4s; }
+
+/* ── Buttons ── */
+.vd-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  background: var(--vd-black); color: var(--vd-white);
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+  letter-spacing: 0.3px; text-decoration: none;
+  border: 1.5px solid var(--vd-black);
+  border-radius: var(--vd-radius);
+  cursor: pointer; transition: all 0.2s ease;
+}
+.vd-btn:hover { background: var(--vd-dark); }
+.vd-btn--outline {
+  background: transparent; color: var(--vd-black);
+}
+.vd-btn--outline:hover { background: var(--vd-black); color: var(--vd-white); }
+.vd-btn--white {
+  background: var(--vd-white); color: var(--vd-black);
+  border-color: var(--vd-white);
+}
+.vd-btn--white:hover { background: #f0f0f0; }
+.vd-btn--lg { padding: 17px 36px; font-size: 14px; }
+
+/* ── Label ── */
+.vd-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--vd-amber);
+  margin-bottom: 14px;
+}
+
+/* ═══════════ VIDEO SECTION ═══════════ */
+.vd-video-section {
+  padding: 80px 0;
+  background: var(--vd-cream);
+}
+.vd-video-section__inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 64px;
+  align-items: center;
+}
+.vd-video-section__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.15;
+  margin-bottom: 14px;
+}
+.vd-video-section__sub {
+  font-size: 15px; color: var(--vd-body); line-height: 1.7;
+}
+.vd-video-section__embed {
+  position: relative; padding-bottom: 56.25%; height: 0;
+  border-radius: var(--vd-radius); overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+.vd-video-section__embed iframe {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+.vd-video-section__mp4 {
+  width: 100%; border-radius: var(--vd-radius);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  display: block;
+}
+@media(max-width:768px){
+  .vd-video-section__inner { grid-template-columns: 1fr; gap: 32px; }
+  .vd-video-section__title { font-size: 30px; }
+}
+
+/* ═══════════ 1. HERO ═══════════ */
+@keyframes vdUp {
+  from { opacity:0; transform: translateY(18px); }
+  to   { opacity:1; transform: none; }
+}
+
+.vd-hero {
+  min-height: 96vh;
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--vd-cream);
+  overflow: hidden;
+  position: relative;
+}
+.vd-hero__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 64px 100px 80px;
+  position: relative;
+  z-index: 1;
+}
+.vd-hero__label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--vd-green);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: vdUp 0.55s 0.15s ease forwards;
+}
+.vd-hero__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 72px; font-weight: 600; line-height: 1.05;
+  color: var(--vd-black);
+  margin-bottom: 24px;
+  font-style: italic;
+  opacity: 0;
+  animation: vdUp 0.6s 0.3s ease forwards;
+}
+.vd-hero__sub {
+  font-size: 16px; line-height: 1.7;
+  color: var(--vd-body);
+  max-width: 400px;
+  margin-bottom: 40px;
+  font-weight: 400;
+  opacity: 0;
+  animation: vdUp 0.6s 0.45s ease forwards;
+}
+.vd-hero__actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  opacity: 0;
+  animation: vdUp 0.6s 0.6s ease forwards;
+}
+.vd-hero__proof {
+  margin-top: 48px;
+  font-size: 13px; color: var(--vd-muted);
+  display: flex; align-items: center; gap: 14px;
+  opacity: 0;
+  animation: vdUp 0.6s 0.75s ease forwards;
+}
+.vd-hero__stars { color: #111; letter-spacing: 1px; font-size: 12px; }
+
+.vd-hero__right {
+  position: relative; overflow: hidden;
+}
+.vd-hero__img {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+}
+.vd-hero__img-placeholder {
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, var(--vd-beige) 0%, #e8e0d5 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.vd-hero__img-placeholder span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--vd-muted); font-style: italic;
+}
+
+@media(max-width:900px) {
+  .vd-hero { grid-template-columns: 1fr; min-height: auto; }
+  .vd-hero__left { padding: 72px 24px 64px; }
+  .vd-hero__title { font-size: 48px; }
+  .vd-hero__right { height: 280px; position: relative; }
+  .vd-hero__img { position: absolute; }
+}
+
+/* ═══════════ 2. TRUST BAR ═══════════ */
+.vd-trust {
+  border-top: 1px solid var(--vd-border);
+  border-bottom: 1px solid var(--vd-border);
+  background: var(--vd-white);
+  padding: 0;
+}
+.vd-trust__inner {
+  display: flex; justify-content: center;
+  flex-wrap: wrap;
+}
+.vd-trust__item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 40px;
+  border-right: 1px solid var(--vd-border);
+  font-size: 13px; color: var(--vd-dark); font-weight: 500;
+}
+.vd-trust__item:last-child { border-right: none; }
+.vd-trust__icon { font-size: 16px; }
+@media(max-width:600px){
+  .vd-trust__item { padding: 14px 20px; border-right: none; border-bottom: 1px solid var(--vd-border); width: 50%; }
+}
+
+/* ═══════════ 3. GUIDES ═══════════ */
+.vd-products {
+  padding: 100px 0;
+  background: var(--vd-white);
+}
+.vd-products__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 52px;
+}
+.vd-products__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.1;
+}
+.vd-products__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+/* horizontal scroll on mobile */
+@media(max-width:900px){
+  .vd-products__grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vd-products__grid::-webkit-scrollbar { display: none; }
+}
+.vd-product-card {
+  text-decoration: none; color: inherit;
+  display: block;
+}
+.vd-product-card__img {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--vd-cream);
+  border-radius: var(--vd-radius);
+  margin-bottom: 16px;
+}
+@media(max-width:900px){ .vd-product-card { flex: 0 0 240px; } }
+.vd-product-card__img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.vd-product-card:hover .vd-product-card__img img { transform: scale(1.04); }
+.vd-product-card__placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 32px; text-align: center;
+  background: linear-gradient(160deg, #1a3520 0%, #2c4a2e 100%);
+}
+.vd-product-card__ph-brand {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.45); margin-bottom: 18px;
+}
+.vd-product-card__ph-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; color: rgba(255,255,255,0.92);
+  font-style: italic; line-height: 1.3;
+}
+.vd-product-card__badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--vd-black); color: var(--vd-white);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px;
+}
+.vd-product-card__name {
+  font-size: 15px; font-weight: 500;
+  color: var(--vd-black); margin-bottom: 4px;
+}
+.vd-product-card__sub {
+  font-size: 13px; color: var(--vd-muted); margin-bottom: 8px;
+}
+.vd-product-card__price {
+  font-size: 14px; font-weight: 600; color: var(--vd-black);
+}
+@media(max-width:768px){
+  .vd-products__header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .vd-products__title { font-size: 36px; }
+}
+
+/* ═══════════ 4. PAIN / STORY ═══════════ */
+.vd-story {
+  padding: 100px 0;
+  background: var(--vd-cream);
+}
+.vd-story__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.vd-story__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.1;
+  margin-bottom: 28px;
+}
+.vd-story__text {
+  font-size: 16px; line-height: 1.8;
+  color: var(--vd-body); margin-bottom: 24px;
+}
+.vd-story__text strong { color: var(--vd-black); font-weight: 600; }
+.vd-story__quotes { display: grid; gap: 16px; }
+.vd-story__quote {
+  padding: 24px;
+  background: var(--vd-white);
+  border: 1px solid var(--vd-border);
+  border-radius: var(--vd-radius);
+  font-size: 14px; line-height: 1.65;
+  color: var(--vd-body); font-style: italic;
+}
+.vd-story__quote::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; line-height: 1;
+  color: var(--vd-border);
+  display: block; margin-bottom: 8px;
+}
+@media(max-width:800px){
+  .vd-story__inner { grid-template-columns: 1fr; gap: 40px; }
+  .vd-story__title { font-size: 36px; }
+}
+
+/* ═══════════ 5. HOW IT WORKS ═══════════ */
+.vd-how {
+  padding: 100px 0;
+  background: var(--vd-white);
+}
+.vd-how__header { margin-bottom: 64px; }
+.vd-how__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.1;
+}
+.vd-how__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.vd-how-step { }
+.vd-how-step__num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px; font-weight: 600; font-style: italic;
+  color: var(--vd-border);
+  line-height: 1; margin-bottom: 16px;
+}
+.vd-how-step__icon { font-size: 24px; margin-bottom: 14px; }
+.vd-how-step__title {
+  font-size: 16px; font-weight: 600;
+  color: var(--vd-black); margin-bottom: 10px;
+}
+.vd-how-step__text { font-size: 14px; color: var(--vd-body); line-height: 1.7; }
+@media(max-width:768px){
+  .vd-how__grid { grid-template-columns: 1fr; gap: 40px; }
+  .vd-how__title { font-size: 36px; }
+}
+
+/* ═══════════ 6. TESTIMONIALS ═══════════ */
+.vd-reviews {
+  padding: 100px 0;
+  background: var(--vd-cream);
+}
+.vd-reviews__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 52px;
+}
+.vd-reviews__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.1;
+}
+.vd-reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.vd-review {
+  background: var(--vd-white);
+  border: 1px solid var(--vd-border);
+  border-radius: var(--vd-radius);
+  padding: 32px;
+}
+.vd-review__stars { font-size: 13px; letter-spacing: 2px; margin-bottom: 16px; }
+.vd-review__text {
+  font-size: 14px; line-height: 1.75;
+  color: var(--vd-body); margin-bottom: 24px;
+  font-style: italic;
+}
+.vd-review__author { display: flex; align-items: center; gap: 12px; }
+.vd-review__avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--vd-beige);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; color: var(--vd-green);
+  overflow: hidden; flex-shrink: 0;
+}
+.vd-review__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.vd-review__name { font-size: 13px; font-weight: 600; color: var(--vd-black); }
+.vd-review__since { font-size: 12px; color: var(--vd-muted); }
+@media(max-width:900px){
+  .vd-reviews__grid {
+    display: flex; overflow-x: auto; gap: 16px;
+    padding-bottom: 12px; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vd-reviews__grid::-webkit-scrollbar { display: none; }
+  .vd-review { flex: 0 0 280px; }
+  .vd-reviews__header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .vd-reviews__title { font-size: 36px; }
+}
+
+/* ═══════════ 7. SUPPLEMENTS ═══════════ */
+.vd-supps {
+  padding: 100px 0;
+  background: var(--vd-white);
+}
+.vd-supps__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.vd-supps__img {
+  aspect-ratio: 4/5;
+  border-radius: var(--vd-radius);
+  overflow: hidden;
+  background: var(--vd-cream);
+}
+.vd-supps__img img { width: 100%; height: 100%; object-fit: cover; }
+.vd-supps__img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px;
+  background: linear-gradient(160deg, #1a3520, #2c4a2e);
+}
+.vd-supps__img-placeholder span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; color: rgba(255,255,255,0.4); font-style: italic;
+}
+.vd-supps__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.15;
+  margin-bottom: 20px;
+}
+.vd-supps__sub {
+  font-size: 15px; color: var(--vd-body); line-height: 1.75;
+  margin-bottom: 32px;
+}
+.vd-supps__tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px;
+}
+.vd-supps__tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--vd-border); border-radius: 2px;
+  padding: 5px 12px; font-size: 12px; color: var(--vd-body); font-weight: 500;
+}
+.vd-supps__list { list-style: none; margin-bottom: 36px; }
+.vd-supps__item {
+  display: flex; gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid var(--vd-border);
+}
+.vd-supps__item:last-child { border-bottom: none; }
+.vd-supps__item-icon { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+.vd-supps__item-title { font-size: 14px; font-weight: 600; color: var(--vd-black); margin-bottom: 3px; }
+.vd-supps__item-text { font-size: 13px; color: var(--vd-muted); line-height: 1.55; }
+.vd-supps__badge {
+  display: inline-block;
+  background: var(--vd-black); color: var(--vd-white);
+  font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 4px 10px;
+  border-radius: 2px; margin-bottom: 20px;
+}
+@media(max-width:900px){
+  .vd-supps__inner { grid-template-columns: 1fr; gap: 48px; }
+  .vd-supps__img { aspect-ratio: 4/3; }
+  .vd-supps__title { font-size: 34px; }
+}
+
+/* ═══════════ 8. FREEBIE ═══════════ */
+.vd-freebie {
+  padding: 100px 0;
+  background: var(--vd-cream);
+}
+.vd-freebie__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.vd-freebie__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.1;
+  margin-bottom: 20px;
+}
+.vd-freebie__sub {
+  font-size: 15px; color: var(--vd-body); line-height: 1.75;
+  margin-bottom: 32px;
+}
+.vd-freebie__gifts { list-style: none; margin-bottom: 0; }
+.vd-freebie__gift {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid var(--vd-border);
+}
+.vd-freebie__gift:last-child { border-bottom: none; }
+.vd-freebie__gift-icon { font-size: 20px; flex-shrink: 0; }
+.vd-freebie__gift-name { font-size: 14px; font-weight: 500; color: var(--vd-black); }
+.vd-freebie__gift-sub { font-size: 12px; color: var(--vd-muted); }
+.vd-freebie__gift-val {
+  margin-left: auto; font-size: 12px; color: var(--vd-muted);
+  text-decoration: line-through; white-space: nowrap;
+}
+.vd-freebie__card {
+  background: var(--vd-white);
+  border: 1px solid var(--vd-border);
+  border-radius: var(--vd-radius);
+  padding: 40px;
+}
+.vd-freebie__card-title {
+  font-size: 20px; font-weight: 600;
+  color: var(--vd-black); margin-bottom: 8px;
+}
+.vd-freebie__card-sub {
+  font-size: 14px; color: var(--vd-muted);
+  margin-bottom: 28px; line-height: 1.55;
+}
+.vd-freebie__form { display: flex; flex-direction: column; gap: 10px; }
+.vd-freebie__input {
+  width: 100%; padding: 14px 18px;
+  border: 1.5px solid var(--vd-border);
+  border-radius: var(--vd-radius);
+  font-size: 14px; font-family: 'Inter', sans-serif;
+  color: var(--vd-black); outline: none;
+  transition: border-color 0.2s;
+}
+.vd-freebie__input:focus { border-color: var(--vd-black); }
+.vd-freebie__input::placeholder { color: #BBBBBB; }
+.vd-freebie__form .vd-btn { width: 100%; justify-content: center; padding: 15px; }
+.vd-freebie__note { margin-top: 12px; font-size: 12px; color: var(--vd-muted); text-align: center; }
+@media(max-width:900px){
+  .vd-freebie__inner { grid-template-columns: 1fr; gap: 48px; }
+  .vd-freebie__title { font-size: 36px; }
+}
+
+/* ═══════════ 9. FAQ ═══════════ */
+.vd-faq {
+  padding: 100px 0;
+  background: var(--vd-white);
+}
+.vd-faq__header { margin-bottom: 52px; }
+.vd-faq__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 600; font-style: italic;
+  color: var(--vd-black); line-height: 1.1;
+}
+.vd-faq__list { max-width: 760px; }
+.vd-faq__item {
+  border-bottom: 1px solid var(--vd-border);
+}
+.vd-faq__q {
+  width: 100%; padding: 22px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 15px; font-weight: 500; color: var(--vd-black);
+  background: none; border: none; cursor: pointer;
+  text-align: left; gap: 24px;
+  font-family: 'Inter', sans-serif;
+}
+.vd-faq__icon {
+  font-size: 20px; color: var(--vd-muted);
+  flex-shrink: 0; transition: transform 0.3s ease;
+  line-height: 1;
+}
+.vd-faq__item.open .vd-faq__icon { transform: rotate(45deg); }
+.vd-faq__a {
+  max-height: 0; overflow: hidden;
+  font-size: 14px; color: var(--vd-body); line-height: 1.75;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.vd-faq__item.open .vd-faq__a { max-height: 400px; padding-bottom: 22px; }
+@media(max-width:768px){ .vd-faq__title { font-size: 36px; } }
+
+/* ═══════════ 10. CTA ═══════════ */
+.vd-cta {
+  padding: 120px 0;
+  background: var(--vd-black);
+  text-align: center;
+}
+.vd-cta__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 600; font-style: italic;
+  color: var(--vd-white); line-height: 1.05;
+  margin-bottom: 20px;
+}
+.vd-cta__sub {
+  font-size: 16px; color: rgba(255,255,255,0.6);
+  max-width: 440px; margin: 0 auto 40px;
+  line-height: 1.7;
+}
+.vd-cta__btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+.vd-cta__note { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; }
+@media(max-width:768px){
+  .vd-cta__title { font-size: 42px; }
+  .vd-cta__btns { flex-direction: column; align-items: center; }
+}
+
+/* ═══════════ BOTTOM TRUST ═══════════ */
+.vd-footer-trust {
+  background: var(--vd-cream);
+  border-top: 1px solid var(--vd-border);
+  padding: 0;
+}
+.vd-footer-trust .vd-trust__inner {
+  display: flex; justify-content: center; flex-wrap: wrap;
+}
+.vd-footer-trust .vd-trust__item {
+  padding: 20px 40px;
+  border-right: 1px solid var(--vd-border);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 500; color: var(--vd-dark);
+}
+.vd-footer-trust .vd-trust__item:last-child { border-right: none; }
+@media(max-width:600px){
+  .vd-footer-trust .vd-trust__item { padding: 14px 20px; border-right: none; border-bottom: 1px solid var(--vd-border); width: 50%; }
+}
+</style>
+
+<div class="vd">
+
+<!-- ═════════════════════════════
+     1. HERO
+════════════════════════════════ -->
+<section class="vd-hero">
+  <div class="vd-hero__left">
+    <p class="vd-hero__label">{{ section.settings.hero_eyebrow }}</p>
+    <h1 class="vd-hero__title">{{ section.settings.hero_title | newline_to_br }}</h1>
+    <p class="vd-hero__sub">{{ section.settings.hero_subtitle }}</p>
+    <div class="vd-hero__actions">
+      <a href="{{ section.settings.hero_btn_link }}" class="vd-btn vd-btn--lg">{{ section.settings.hero_btn_text }}</a>
+      {% if section.settings.hero_btn2_text != blank %}
+        <a href="{{ section.settings.hero_btn2_link }}" class="vd-btn vd-btn--outline vd-btn--lg">{{ section.settings.hero_btn2_text }}</a>
+      {% endif %}
+    </div>
+    <div class="vd-hero__proof">
+      <span class="vd-hero__stars">★★★★★</span>
+      <span>{{ section.settings.customer_count }}+ zufriedene Kunden</span>
+    </div>
+  </div>
+  <div class="vd-hero__right">
+    {% if section.settings.hero_image %}
+      <div class="vd-hero__img" style="background-image: url('{{ section.settings.hero_image | image_url: width: 1400 | escape }}');"></div>
+    {% else %}
+      <div class="vd-hero__img-placeholder"><span>Produktbild hochladen</span></div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     2. TRUST BAR
+════════════════════════════════ -->
+<div class="vd-trust">
+  <div class="vd-trust__inner">
+    <div class="vd-trust__item"><span class="vd-trust__icon">📥</span> Sofort-Download</div>
+    <div class="vd-trust__item"><span class="vd-trust__icon">🔒</span> Sichere Zahlung</div>
+    <div class="vd-trust__item"><span class="vd-trust__icon">★★★★★</span> 4.9 / 5 Sterne</div>
+    <div class="vd-trust__item"><span class="vd-trust__icon">↩</span> 30-Tage-Garantie</div>
+    <div class="vd-trust__item"><span class="vd-trust__icon">🌿</span> Von Betroffenen entwickelt</div>
+  </div>
+</div>
+
+<!-- ═════════════════════════════
+     3. VIDEO
+════════════════════════════════ -->
+{%- if section.settings.video_url != blank or section.settings.video_mp4 != blank -%}
+<section class="vd-video-section">
+  <div class="vd-wrap">
+    <div class="vd-video-section__inner" data-vd>
+      <div class="vd-video-section__text">
+        <p class="vd-label">{{ section.settings.video_label | default: 'Über uns' }}</p>
+        <h2 class="vd-video-section__title">{{ section.settings.video_title | default: 'Wer steckt hinter vivoDarm?' }}</h2>
+        <p class="vd-video-section__sub">{{ section.settings.video_sub | default: 'Schau dir unser kurzes Erklärvideo an — und lern uns kennen.' }}</p>
+      </div>
+      <div class="vd-video-section__player">
+        {%- if section.settings.video_url != blank -%}
+          {%- assign vid_url = section.settings.video_url -%}
+          {%- if vid_url contains 'youtube.com' or vid_url contains 'youtu.be' -%}
+            {%- assign yt_id = vid_url | split: 'v=' | last | split: '&' | first -%}
+            {%- if vid_url contains 'youtu.be/' -%}
+              {%- assign yt_id = vid_url | split: 'youtu.be/' | last | split: '?' | first -%}
+            {%- endif -%}
+            <div class="vd-video-section__embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/{{ yt_id }}?rel=0&modestbranding=1" frameborder="0" allowfullscreen loading="lazy" title="{{ section.settings.video_title }}"></iframe>
+            </div>
+          {%- elsif vid_url contains 'vimeo.com' -%}
+            {%- assign vi_id = vid_url | split: 'vimeo.com/' | last | split: '?' | first -%}
+            <div class="vd-video-section__embed">
+              <iframe src="https://player.vimeo.com/video/{{ vi_id }}?dnt=1" frameborder="0" allowfullscreen loading="lazy" title="{{ section.settings.video_title }}"></iframe>
+            </div>
+          {%- else -%}
+            <div class="vd-video-section__embed">
+              <iframe src="{{ vid_url }}" frameborder="0" allowfullscreen loading="lazy" title="{{ section.settings.video_title }}"></iframe>
+            </div>
+          {%- endif -%}
+        {%- elsif section.settings.video_mp4 != blank -%}
+          <video class="vd-video-section__mp4" controls preload="none" playsinline
+            poster="{% if section.settings.video_poster %}{{ section.settings.video_poster | image_url: width: 1200 }}{% endif %}">
+            <source src="{{ section.settings.video_mp4 }}" type="video/mp4">
+          </video>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ═════════════════════════════
+     4. FREEBIE
+════════════════════════════════ -->
+<section class="vd-freebie" id="kostenlos">
+  <div class="vd-wrap">
+    <div class="vd-freebie__inner">
+      <div data-vd>
+        <p class="vd-label">Kostenlos starten</p>
+        <h2 class="vd-freebie__title">Finde deinen Reizdarm-Typ — gratis.</h2>
+        <p class="vd-freebie__sub">Trag dich ein und erhalte sofort zwei Guides kostenlos — plus eine persönliche Empfehlung für deine Situation.</p>
+        <ul class="vd-freebie__gifts">
+          <li class="vd-freebie__gift">
+            <span class="vd-freebie__gift-icon">🧠</span>
+            <div>
+              <div class="vd-freebie__gift-name">Vagus Quick Start Guide</div>
+              <div class="vd-freebie__gift-sub">7-Tage-Programm für dein Nervensystem</div>
+            </div>
+            <span class="vd-freebie__gift-val">14,90 €</span>
+          </li>
+          <li class="vd-freebie__gift">
+            <span class="vd-freebie__gift-icon">🌿</span>
+            <div>
+              <div class="vd-freebie__gift-name">Die 10 Friedensstifter</div>
+              <div class="vd-freebie__gift-sub">Natürliche Wege zu einem ruhigen Darm</div>
+            </div>
+            <span class="vd-freebie__gift-val">12,90 €</span>
+          </li>
+        </ul>
+      </div>
+      <div class="vd-freebie__card" data-vd data-d="2">
+        <div class="vd-freebie__card-title">Kostenlos erhalten</div>
+        <p class="vd-freebie__card-sub">E-Mail eintragen — sofortiger Zugang.</p>
+        {% form 'customer', id: 'vd-freebie-form' %}
+          <div class="vd-freebie__form">
+            <input class="vd-freebie__input" type="email" name="contact[email]" placeholder="deine@email.de" required>
+            <input type="hidden" name="contact[tags]" value="freebie-anfrage">
+            <input type="hidden" name="contact[accepts_marketing]" value="true">
+            <button type="submit" class="vd-btn">Jetzt kostenlos erhalten →</button>
+          </div>
+        {% endform %}
+        <p class="vd-freebie__note">Kein Spam. Jederzeit abmeldbar. DSGVO-konform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     4. GUIDES
+════════════════════════════════ -->
+<section class="vd-products">
+  <div class="vd-wrap">
+    <div class="vd-products__header" data-vd>
+      <div>
+        <p class="vd-label">{{ section.settings.guides_title }}</p>
+        <h2 class="vd-products__title">Digitale Guides für deinen Alltag</h2>
+      </div>
+      <a href="{{ section.settings.guides_link }}" class="vd-btn vd-btn--outline">Alle ansehen</a>
+    </div>
+    <div class="vd-products__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'guide_card' -%}
+          <a href="{{ block.settings.link }}" class="vd-product-card" data-vd data-d="{{ forloop.index }}">
+            <div class="vd-product-card__img">
+              {% if block.settings.image %}
+                {{ block.settings.image | image_url: width: 600 | image_tag: alt: block.settings.title, loading: 'lazy' }}
+              {% else %}
+                <div class="vd-product-card__placeholder">
+                  <span class="vd-product-card__ph-brand">vivoDarm</span>
+                  <span class="vd-product-card__ph-title">{{ block.settings.title }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.badge != blank %}
+                <span class="vd-product-card__badge">{{ block.settings.badge }}</span>
+              {% endif %}
+            </div>
+            <div class="vd-product-card__name">{{ block.settings.title }}</div>
+            <div class="vd-product-card__sub">{{ block.settings.subtitle }}</div>
+            <div class="vd-product-card__price">{{ block.settings.price }}</div>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     5. SUPPLEMENTS
+════════════════════════════════ -->
+<section class="vd-supps">
+  <div class="vd-wrap">
+    <div class="vd-supps__inner">
+      <div class="vd-supps__img" data-vd>
+        {% if section.settings.supp_image_main %}
+          {{ section.settings.supp_image_main | image_url: width: 1000 | image_tag: alt: section.settings.supp_title, loading: 'lazy' }}
+        {% else %}
+          <div class="vd-supps__img-placeholder">
+            <span>Produktfoto hochladen</span>
+          </div>
+        {% endif %}
+      </div>
+      <div data-vd data-d="2">
+        {% if section.settings.supp_badge != blank %}
+          <span class="vd-supps__badge">{{ section.settings.supp_badge }}</span>
+        {% endif %}
+        <p class="vd-label">{{ section.settings.supp_eyebrow | default: 'Natürliche Unterstützung' }}</p>
+        <h2 class="vd-supps__title">{{ section.settings.supp_title | default: 'Mehr als Wissen — auch die richtige Unterstützung' }}</h2>
+        <p class="vd-supps__sub">{{ section.settings.supp_sub | default: 'Unsere Supplements wurden speziell für Menschen mit Reizdarm entwickelt — natürlich, histaminarm und verträglich.' }}</p>
+        <div class="vd-supps__tags">
+          <span class="vd-supps__tag">✓ Vegan</span>
+          <span class="vd-supps__tag">✓ Histaminarm</span>
+          <span class="vd-supps__tag">✓ Ohne Füllstoffe</span>
+          <span class="vd-supps__tag">✓ Made in Germany</span>
+        </div>
+        <ul class="vd-supps__list">
+          <li class="vd-supps__item">
+            <span class="vd-supps__item-icon">🌿</span>
+            <div>
+              <div class="vd-supps__item-title">{{ section.settings.supp_feat1_title | default: 'Natürliche Inhaltsstoffe' }}</div>
+              <div class="vd-supps__item-text">{{ section.settings.supp_feat1_text | default: 'Pflanzliche Wirkstoffe die deinen Darm sanft unterstützen.' }}</div>
+            </div>
+          </li>
+          <li class="vd-supps__item">
+            <span class="vd-supps__item-icon">🧠</span>
+            <div>
+              <div class="vd-supps__item-title">{{ section.settings.supp_feat2_title | default: 'Darm-Hirn-Achse' }}</div>
+              <div class="vd-supps__item-text">{{ section.settings.supp_feat2_text | default: 'Unterstützt die Verbindung zwischen Darm und Gehirn.' }}</div>
+            </div>
+          </li>
+          <li class="vd-supps__item">
+            <span class="vd-supps__item-icon">🔬</span>
+            <div>
+              <div class="vd-supps__item-title">{{ section.settings.supp_feat3_title | default: 'Entwickelt für Betroffene' }}</div>
+              <div class="vd-supps__item-text">{{ section.settings.supp_feat3_text | default: 'Von Menschen mit Reizdarm — nicht von der Stange.' }}</div>
+            </div>
+          </li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <a href="{{ section.settings.supp_btn_link }}" class="vd-btn">{{ section.settings.supp_btn_text | default: 'Supplements entdecken' }}</a>
+          {% if section.settings.supp_btn2_link != blank %}
+            <a href="{{ section.settings.supp_btn2_link }}" style="font-size:13px;color:var(--vd-muted);text-decoration:underline;text-underline-offset:3px;">Mehr erfahren</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     6. TESTIMONIALS
+════════════════════════════════ -->
+<section class="vd-reviews">
+  <div class="vd-wrap">
+    <div class="vd-reviews__header" data-vd>
+      <div>
+        <p class="vd-label">Kundenstimmen</p>
+        <h2 class="vd-reviews__title">{{ section.settings.testi_title }}</h2>
+      </div>
+      {% if section.settings.reviews_link != blank %}
+        <a href="{{ section.settings.reviews_link }}" class="vd-btn vd-btn--outline">Alle lesen</a>
+      {% endif %}
+    </div>
+    <div class="vd-reviews__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'testimonial' or block.type == 'testimonial_men' -%}
+          <div class="vd-review" data-vd data-d="{{ forloop.index }}">
+            <div class="vd-review__stars">★★★★★</div>
+            <p class="vd-review__text">{{ block.settings.text }}</p>
+            <div class="vd-review__author">
+              <div class="vd-review__avatar">
+                {% if block.settings.avatar %}
+                  {{ block.settings.avatar | image_url: width: 120 | image_tag: alt: block.settings.name }}
+                {% else %}
+                  {{ block.settings.name | slice: 0 }}
+                {% endif %}
+              </div>
+              <div>
+                <div class="vd-review__name">{{ block.settings.name }}</div>
+                <div class="vd-review__since">{{ block.settings.since }}</div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      <!-- Männer-Testimonials -->
+      <div class="vd-review" data-vd>
+        <div class="vd-review__stars">★★★★★</div>
+        <p class="vd-review__text">{{ section.settings.men_testi1_text | default: '"Ich dachte lange, das muss ich akzeptieren. Der Guide hat mir mehr gebracht als 2 Jahre Arztbesuche."' }}</p>
+        <div class="vd-review__author">
+          <div class="vd-review__avatar">{{ section.settings.men_testi1_name | slice: 0 }}</div>
+          <div>
+            <div class="vd-review__name">{{ section.settings.men_testi1_name | default: 'Markus T.' }}</div>
+            <div class="vd-review__since">{{ section.settings.men_testi1_since | default: 'Kunde seit 2024' }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="vd-review" data-vd>
+        <div class="vd-review__stars">★★★★★</div>
+        <p class="vd-review__text">{{ section.settings.men_testi2_text | default: '"Der Fitness-Guide hat mir konkrete Strategien gegeben die wirklich funktionieren."' }}</p>
+        <div class="vd-review__author">
+          <div class="vd-review__avatar">{{ section.settings.men_testi2_name | slice: 0 }}</div>
+          <div>
+            <div class="vd-review__name">{{ section.settings.men_testi2_name | default: 'Stefan R.' }}</div>
+            <div class="vd-review__since">{{ section.settings.men_testi2_since | default: 'Kunde seit 2023' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     7. STORY / PAIN POINTS
+════════════════════════════════ -->
+<section class="vd-story">
+  <div class="vd-wrap">
+    <div class="vd-story__inner">
+      <div data-vd>
+        <p class="vd-label">Klingt das nach dir?</p>
+        <h2 class="vd-story__title">Du bist nicht allein damit.</h2>
+        <p class="vd-story__text">
+          Reizdarm bedeutet jeden Tag kämpfen — mit Schmerzen, Unsicherheit und dem Gefühl, dass niemand wirklich versteht was du durchmachst.
+        </p>
+        <p class="vd-story__text">
+          Das war auch mein Leben. <strong>Heute bin ich symptomfrei</strong> — und vivoDarm ist das, was ich mir damals gewünscht hätte.
+        </p>
+        <a href="{{ section.settings.pain_cta_link }}" class="vd-btn">Meinen Weg zeigen →</a>
+      </div>
+      <div class="vd-story__quotes" data-vd data-d="2">
+        <div class="vd-story__quote">Morgens nie wissen wie der Tag wird — der Bauch entscheidet.</div>
+        <div class="vd-story__quote">Angst vor dem Essen bei Freunden, im Restaurant, auf Reisen.</div>
+        <div class="vd-story__quote">Im Meeting plötzlich ein Schub — und keine Toilette in Sicht.</div>
+        <div class="vd-story__quote">Erschöpft, weil der Darm dich nachts nicht schlafen lässt.</div>
+        <div class="vd-story__quote">Wieder zum Arzt — wieder keine echten Antworten.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     8. FAQ
+════════════════════════════════ -->
+<section class="vd-faq">
+  <div class="vd-wrap">
+    <div class="vd-faq__header" data-vd>
+      <p class="vd-label">FAQ</p>
+      <h2 class="vd-faq__title">Häufige Fragen</h2>
+    </div>
+    <div class="vd-faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq' -%}
+          <div class="vd-faq__item" data-vd data-d="{{ forloop.index }}">
+            <button class="vd-faq__q" aria-expanded="false">
+              {{ block.settings.question }}
+              <span class="vd-faq__icon">+</span>
+            </button>
+            <div class="vd-faq__a">{{ block.settings.answer }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     10. FINAL CTA
+════════════════════════════════ -->
+<section class="vd-cta">
+  <div class="vd-wrap">
+    <p class="vd-cta__label" style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px;" data-vd>{{ section.settings.cta_eyebrow }}</p>
+    <h2 class="vd-cta__title" data-vd data-d="1">{{ section.settings.cta_title }}</h2>
+    <p class="vd-cta__sub" data-vd data-d="2">{{ section.settings.cta_sub }}</p>
+    <div class="vd-cta__btns" data-vd data-d="3">
+      <a href="{{ section.settings.cta_btn_link }}" class="vd-btn vd-btn--white vd-btn--lg">{{ section.settings.cta_btn_text }}</a>
+      <a href="{{ section.settings.cta_btn2_link }}" class="vd-btn vd-btn--outline-light vd-btn--lg" style="background:transparent;color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.25);">{{ section.settings.cta_btn2_text }}</a>
+    </div>
+    <p class="vd-cta__note" data-vd data-d="4">{{ section.settings.cta_guarantee }}</p>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     BOTTOM TRUST BAR
+════════════════════════════════ -->
+<div class="vd-footer-trust">
+  <div class="vd-trust__inner">
+    <div class="vd-trust__item">📥 Sofort-Download</div>
+    <div class="vd-trust__item">🔒 SSL-Verschlüsselung</div>
+    <div class="vd-trust__item">⭐ 4.9 / 5 · {{ section.settings.customer_count }}+ Bewertungen</div>
+    <div class="vd-trust__item">🌿 Von Betroffenen</div>
+    <div class="vd-trust__item">↩ 30-Tage-Garantie</div>
+  </div>
+</div>
+
+</div><!-- /vd -->
+
+<!-- ═══════════════════════════════════════════════
+     STRUCTURED DATA
+═══════════════════════════════════════════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ shop.url }}/#organization",
+      "name": "vivoDarm",
+      "url": "{{ shop.url }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ shop.url }}/assets/logo.png"
+      },
+      "description": "vivoDarm bietet digitale Ratgeber-Guides für Menschen mit Reizdarm — entwickelt von Betroffenen für Betroffene. Themen: FODMAP-Ernährung, Beruf, Reisen, Sport, Morgenroutine und mehr.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "hallo@vivodarm.de",
+        "availableLanguage": "German"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop.url }}/#website",
+      "url": "{{ shop.url }}",
+      "name": "vivoDarm",
+      "publisher": { "@id": "{{ shop.url }}/#organization" },
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{ shop.url }}/#webpage",
+      "url": "{{ shop.url }}",
+      "name": "vivoDarm – Digitale Reizdarm-Guides",
+      "description": "6 digitale Guides für Menschen mit Reizdarm — praxisnah, alltagstauglich, von Betroffenen entwickelt. Sofort-Download nach Kauf.",
+      "isPartOf": { "@id": "{{ shop.url }}/#website" },
+      "about": { "@id": "{{ shop.url }}/#organization" },
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "ItemList",
+      "name": "vivoDarm Guides",
+      "description": "Digitale Ratgeber-Guides für Menschen mit Reizdarm",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Reizdarm Kochbuch",
+            "url": "https://vivodarm.de/products/darm-power-darm-freundliche-genussmomente",
+            "description": "35 FODMAP-freundliche Rezepte für jeden Tag",
+            "image": "https://cdn.shopify.com/s/files/1/0958/2139/8349/files/Kochbuch.jpg?v=1774734384",
+            "brand": { "@type": "Brand", "name": "vivoDarm" },
+            "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "ratingCount": "1200" },
+            "offers": { "@type": "Offer", "price": "12.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://vivodarm.de/products/darm-power-darm-freundliche-genussmomente", "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" }, "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" } }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" } }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "DE", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn" } }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Reizdarm & Beruf",
+            "url": "https://vivodarm.de/products/fokus-statt-blahbauch-dein-guide-fur-den-stressfreien-buroalltag-1",
+            "description": "Symptomfrei im Büroalltag — Stressmanagement, Ernährung, Notfallplan",
+            "image": "https://cdn.shopify.com/s/files/1/0958/2139/8349/files/Buri.jpg?v=1774734678",
+            "brand": { "@type": "Brand", "name": "vivoDarm" },
+            "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "ratingCount": "1200" },
+            "offers": { "@type": "Offer", "price": "12.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://vivodarm.de/products/fokus-statt-blahbauch-dein-guide-fur-den-stressfreien-buroalltag-1", "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" }, "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" } }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" } }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "DE", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn" } }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Reizdarm & Fitness",
+            "url": "https://vivodarm.de/products/aktiv-ohne-krampfe-dein-fitness-guide-fur-training-mit-reizdarm-sibo",
+            "description": "Sport trotz Reizdarm — Training ohne Bauchkrämpfe",
+            "image": "https://cdn.shopify.com/s/files/1/0958/2139/8349/files/Sport.jpg?v=1774734595",
+            "brand": { "@type": "Brand", "name": "vivoDarm" },
+            "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "ratingCount": "1200" },
+            "offers": { "@type": "Offer", "price": "12.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://vivodarm.de/products/aktiv-ohne-krampfe-dein-fitness-guide-fur-training-mit-reizdarm-sibo", "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" }, "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" } }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" } }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "DE", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn" } }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "Reizdarm Morgenroutine",
+            "url": "https://vivodarm.de/products/sanfter-start-deine-morgenroutine-fur-einen-ruhigen-darm-starke-nerven",
+            "description": "Besser in den Tag starten mit einem ruhigen Darm",
+            "image": "https://cdn.shopify.com/s/files/1/0958/2139/8349/files/Morgenroutine.jpg?v=1774734556",
+            "brand": { "@type": "Brand", "name": "vivoDarm" },
+            "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "ratingCount": "1200" },
+            "offers": { "@type": "Offer", "price": "12.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://vivodarm.de/products/sanfter-start-deine-morgenroutine-fur-einen-ruhigen-darm-starke-nerven", "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" }, "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" } }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" } }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "DE", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn" } }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
+            "name": "Reizdarm: Mutter sein",
+            "url": "https://vivodarm.de/products/darm-power-stress-frei-durch-den-mama-alltag",
+            "description": "Familie & Darm im Einklang — für Mütter mit Reizdarm",
+            "image": "https://cdn.shopify.com/s/files/1/0958/2139/8349/files/ReizdarmundMuttersein.jpg?v=1774734494",
+            "brand": { "@type": "Brand", "name": "vivoDarm" },
+            "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "ratingCount": "1200" },
+            "offers": { "@type": "Offer", "price": "12.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://vivodarm.de/products/darm-power-stress-frei-durch-den-mama-alltag", "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" }, "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" } }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" } }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "DE", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn" } }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Product",
+            "name": "Reizdarm & Reisen",
+            "url": "https://vivodarm.de/products/sorgenfrei-reisen-dein-guide-fur-entspannte-urlaubstage-mit-reizdarm-sibo",
+            "description": "Entspannt & beschwerdefrei unterwegs",
+            "image": "https://cdn.shopify.com/s/files/1/0958/2139/8349/files/ReizdarmundReisen.jpg?v=1774734640",
+            "brand": { "@type": "Brand", "name": "vivoDarm" },
+            "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "ratingCount": "1200" },
+            "offers": { "@type": "Offer", "price": "12.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://vivodarm.de/products/sorgenfrei-reisen-dein-guide-fur-entspannte-urlaubstage-mit-reizdarm-sibo", "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" }, "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" } }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" } }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "DE", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn" } }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign faq_items = section.blocks | where: "type", "faq" -%}
+        {%- for block in faq_items -%}
+        {
+          "@type": "Question",
+          "name": {{ block.settings.question | json }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ block.settings.answer | strip_html | json }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "vivoDarm Homepage",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Allgemein" },
+    { "type": "text", "id": "customer_count", "label": "Kundenzahl (z.B. 1.200)", "default": "1.200" },
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero-Bild" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Kleiner Text über dem Titel", "default": "Reizdarm endlich verstehen." },
+    { "type": "textarea", "id": "hero_title", "label": "Hero-Titel (Zeilenumbruch mit Enter)", "default": "Dein Darm.\nDein Leben.\nDeine Ruhe." },
+    { "type": "text", "id": "hero_subtitle", "label": "Hero-Untertitel", "default": "Digitale Guides die dir zeigen, wie du Reizdarm im Alltag wirklich in den Griff bekommst." },
+    { "type": "text", "id": "hero_btn_text", "label": "Button 1 Text", "default": "Jetzt Guides entdecken" },
+    { "type": "url", "id": "hero_btn_link", "label": "Button 1 Link" },
+    { "type": "text", "id": "hero_btn2_text", "label": "Button 2 Text (optional)", "default": "Mehr erfahren" },
+    { "type": "url", "id": "hero_btn2_link", "label": "Button 2 Link" },
+    { "type": "header", "content": "Guides-Sektion" },
+    { "type": "text", "id": "guides_title", "label": "Titel", "default": "Unsere Guides" },
+    { "type": "url", "id": "guides_link", "label": "\"Alle Guides\" Link" },
+    { "type": "header", "content": "3 Schritte" },
+    { "type": "text", "id": "steps_eyebrow", "label": "Eyebrow", "default": "So einfach funktioniert's" },
+    { "type": "text", "id": "steps_title", "label": "Titel", "default": "In 3 Schritten zu mehr Lebensqualität" },
+    { "type": "text", "id": "step1_icon", "label": "Schritt 1 Emoji", "default": "📖" },
+    { "type": "text", "id": "step1_title", "label": "Schritt 1 Titel", "default": "Guide wählen & downloaden" },
+    { "type": "textarea", "id": "step1_text", "label": "Schritt 1 Text", "default": "Wähle den Guide der zu deiner Situation passt. Sofortiger Download nach dem Kauf." },
+    { "type": "text", "id": "step2_icon", "label": "Schritt 2 Emoji", "default": "🌿" },
+    { "type": "text", "id": "step2_title", "label": "Schritt 2 Titel", "default": "Schritt für Schritt umsetzen" },
+    { "type": "textarea", "id": "step2_text", "label": "Schritt 2 Text", "default": "Konkrete, alltagstaugliche Strategien ohne komplizierte Diäten. Von Betroffenen für Betroffene entwickelt." },
+    { "type": "text", "id": "step3_icon", "label": "Schritt 3 Emoji", "default": "✨" },
+    { "type": "text", "id": "step3_title", "label": "Schritt 3 Titel", "default": "Mehr Ruhe im Bauch spüren" },
+    { "type": "textarea", "id": "step3_text", "label": "Schritt 3 Text", "default": "Lerne deinen Körper besser kennen und gewinne die Kontrolle zurück — im Alltag, im Job, auf Reisen." },
+    { "type": "header", "content": "Testimonials" },
+    { "type": "text", "id": "testi_title", "label": "Testimonials Titel", "default": "Was Menschen mit Reizdarm sagen" },
+    { "type": "url", "id": "reviews_link", "label": "\"Alle Bewertungen\" Link" },
+    { "type": "header", "content": "Features / Vorteile" },
+    { "type": "image_picker", "id": "features_image", "label": "Features Bild (links)" },
+    { "type": "text", "id": "features_eyebrow", "label": "Eyebrow", "default": "Warum vivoDarm" },
+    { "type": "text", "id": "features_title", "label": "Titel", "default": "Guides die wirklich funktionieren" },
+    { "type": "textarea", "id": "features_text", "label": "Text", "default": "Ich habe selbst jahrelang mit Reizdarm gelebt. Was mir geholfen hat, teile ich hier — praxisnah, ehrlich und sofort umsetzbar." },
+    { "type": "text", "id": "feature_1", "label": "Vorteil 1", "default": "Praxiserprobte Strategien aus eigenem Erleben" },
+    { "type": "text", "id": "feature_2", "label": "Vorteil 2", "default": "Kein medizinisches Vokabular — klare, verständliche Sprache" },
+    { "type": "text", "id": "feature_3", "label": "Vorteil 3", "default": "Sofort anwendbar, auch mit wenig Zeit" },
+    { "type": "text", "id": "feature_4", "label": "Vorteil 4", "default": "30-Tage-Geld-zurück-Garantie ohne Fragen" },
+    { "type": "text", "id": "features_btn_text", "label": "Button Text", "default": "Zu allen Guides" },
+    { "type": "url", "id": "features_btn_link", "label": "Button Link" },
+    { "type": "header", "content": "Gründer" },
+    { "type": "image_picker", "id": "founder_image", "label": "Foto" },
+    { "type": "text", "id": "founder_eyebrow", "label": "Eyebrow", "default": "Über den Gründer" },
+    { "type": "text", "id": "founder_name", "label": "Name (für Signatur)", "default": "Dein vivoDarm-Team" },
+    { "type": "text", "id": "founder_title", "label": "Titel", "default": "\"Ich war selbst betroffen — und habe einen Ausweg gefunden.\"" },
+    { "type": "textarea", "id": "founder_text_1", "label": "Absatz 1", "default": "Jahrelang habe ich mit Reizdarm gelebt — unzählige Arztbesuche, Diäten, Enttäuschungen." },
+    { "type": "textarea", "id": "founder_text_2", "label": "Absatz 2", "default": "Ich habe alles ausprobiert — bis ich angefangen habe, meinen Körper wirklich zu verstehen." },
+    { "type": "textarea", "id": "founder_text_3", "label": "Absatz 3", "default": "vivoDarm ist das, was ich mir damals gewünscht hätte: ehrliche, praxisnahe Guides." },
+    { "type": "header", "content": "Erklärvideo (Heygen / YouTube / Vimeo / MP4)" },
+    { "type": "text", "id": "video_label", "label": "Eyebrow (z.B. \"Über uns\")", "default": "Über uns" },
+    { "type": "text", "id": "video_title", "label": "Titel", "default": "Wer steckt hinter vivoDarm?" },
+    { "type": "textarea", "id": "video_sub", "label": "Beschreibung", "default": "Schau dir unser kurzes Erklärvideo an — und lern uns kennen." },
+    { "type": "url", "id": "video_url", "label": "Video-URL (YouTube, Vimeo oder Heygen-Embed-URL)" },
+    { "type": "text", "id": "video_mp4", "label": "MP4-Direkt-URL (Alternative zu Embed, z.B. aus Shopify Files)" },
+    { "type": "image_picker", "id": "video_poster", "label": "Vorschaubild für MP4 (optional)" },
+    { "type": "header", "content": "Pain Points CTA" },
+    { "type": "url", "id": "pain_cta_link", "label": "\"Zeig mir den Weg\" Link (z.B. /collections/all)" },
+    { "type": "header", "content": "Männer-Testimonials" },
+    { "type": "text", "id": "men_testi1_name", "label": "Mann 1 Name", "default": "Markus T." },
+    { "type": "text", "id": "men_testi1_since", "label": "Mann 1 Zusatz", "default": "Kunde seit 2024" },
+    { "type": "text", "id": "men_testi1_headline", "label": "Mann 1 Überschrift", "default": "Endlich wieder normal essen" },
+    { "type": "textarea", "id": "men_testi1_text", "label": "Mann 1 Text", "default": "\"Ich dachte lange, das muss ich einfach akzeptieren. Der Beruf-Guide hat mir gezeigt dass das nicht stimmt.\"" },
+    { "type": "text", "id": "men_testi2_name", "label": "Mann 2 Name", "default": "Stefan R." },
+    { "type": "text", "id": "men_testi2_since", "label": "Mann 2 Zusatz", "default": "Kunde seit 2023" },
+    { "type": "text", "id": "men_testi2_headline", "label": "Mann 2 Überschrift", "default": "Sport ohne Angst vor dem nächsten Schub" },
+    { "type": "textarea", "id": "men_testi2_text", "label": "Mann 2 Text", "default": "\"Als Läufer war Läufer-Darm mein schlimmster Feind. Der Fitness-Guide hat mir konkrete Strategien gegeben.\"" },
+    { "type": "text", "id": "men_testi3_name", "label": "Mann 3 Name", "default": "Daniel K." },
+    { "type": "text", "id": "men_testi3_since", "label": "Mann 3 Zusatz", "default": "Kunde seit 2024" },
+    { "type": "text", "id": "men_testi3_headline", "label": "Mann 3 Überschrift", "default": "Reisen ist wieder möglich" },
+    { "type": "textarea", "id": "men_testi3_text", "label": "Mann 3 Text", "default": "\"Mit dem Reise-Guide war mein erster Langstreckenflug seit Jahren kein Problem mehr.\"" },
+    { "type": "header", "content": "Kostenloser Darm-Check (Typeform)" },
+    { "type": "url", "id": "check_link", "label": "Typeform-Link" },
+    { "type": "text", "id": "check_sub", "label": "Untertitel", "default": "Beantworte 5 kurze Fragen — wir zeigen dir welcher vivoDarm-Guide deine Situation am besten trifft." },
+    { "type": "text", "id": "check_btn", "label": "Button-Text", "default": "Jetzt kostenlosen Darm-Check starten →" },
+    { "type": "header", "content": "Kostenloses Erstgespräch" },
+    { "type": "url", "id": "consult_link", "label": "Termin-Link (z.B. Calendly-URL)" },
+    { "type": "header", "content": "Abschluss-CTA" },
+    { "type": "text", "id": "cta_eyebrow", "label": "Eyebrow", "default": "Bereit für den ersten Schritt?" },
+    { "type": "text", "id": "cta_title", "label": "Titel", "default": "Dein Darm kann sich verändern." },
+    { "type": "text", "id": "cta_sub", "label": "Untertitel", "default": "Starte heute mit dem Guide der am besten zu dir passt." },
+    { "type": "text", "id": "cta_btn_text", "label": "Button 1", "default": "Jetzt Guides entdecken" },
+    { "type": "url", "id": "cta_btn_link", "label": "Button 1 Link" },
+    { "type": "text", "id": "cta_btn2_text", "label": "Button 2", "default": "Kostenlos testen" },
+    { "type": "url", "id": "cta_btn2_link", "label": "Button 2 Link" },
+    { "type": "text", "id": "cta_guarantee", "label": "Garantie-Text", "default": "30-Tage-Geld-zurück-Garantie · Sofort-Download · Keine Verpflichtung" },
+    { "type": "header", "content": "Supplements Sektion" },
+    { "type": "image_picker", "id": "supp_image_main", "label": "Hauptfoto (gross)" },
+    { "type": "image_picker", "id": "supp_image_float", "label": "Zweites Foto (kleines Overlay)" },
+    { "type": "text", "id": "supp_badge", "label": "Badge (z.B. Neu, Bestseller)", "default": "Neu: Darm Komplex" },
+    { "type": "text", "id": "supp_eyebrow", "label": "Eyebrow Text", "default": "Natürliche Unterstützung" },
+    { "type": "text", "id": "supp_title", "label": "Titel", "default": "Mehr als Wissen — auch die richtige Unterstützung" },
+    { "type": "textarea", "id": "supp_sub", "label": "Beschreibung", "default": "Unsere Supplements wurden speziell für Menschen mit Reizdarm entwickelt — natürlich, histaminarm und verträglich." },
+    { "type": "text", "id": "supp_feat1_title", "label": "Feature 1 Titel", "default": "Natürliche Inhaltsstoffe" },
+    { "type": "text", "id": "supp_feat1_text", "label": "Feature 1 Text", "default": "Pflanzliche Wirkstoffe die deinen Darm sanft unterstützen — ohne aggressive Chemie." },
+    { "type": "text", "id": "supp_feat2_title", "label": "Feature 2 Titel", "default": "Darm-Hirn-Achse" },
+    { "type": "text", "id": "supp_feat2_text", "label": "Feature 2 Text", "default": "Unterstützt das Nervensystem und die Verbindung zwischen Darm und Gehirn." },
+    { "type": "text", "id": "supp_feat3_title", "label": "Feature 3 Titel", "default": "Entwickelt für Betroffene" },
+    { "type": "text", "id": "supp_feat3_text", "label": "Feature 3 Text", "default": "Von Menschen mit Reizdarm für Menschen mit Reizdarm — nicht von der Stange." },
+    { "type": "url", "id": "supp_btn_link", "label": "Button Link" },
+    { "type": "text", "id": "supp_btn_text", "label": "Button Text", "default": "Supplements entdecken" },
+    { "type": "url", "id": "supp_btn2_link", "label": "Mehr erfahren Link (optional)" }
+  ],
+  "blocks": [
+    {
+      "type": "guide_card",
+      "name": "Guide-Karte",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Cover-Bild" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Guide Titel" },
+        { "type": "text", "id": "subtitle", "label": "Untertitel", "default": "Kurze Beschreibung" },
+        { "type": "text", "id": "price", "label": "Preis", "default": "9,99 €" },
+        { "type": "text", "id": "badge", "label": "Badge (z.B. Neu, Beliebt)" },
+        { "type": "url", "id": "link", "label": "Link zur Produktseite" }
+      ]
+    },
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "image_picker", "id": "avatar", "label": "Profilbild" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Laura M." },
+        { "type": "text", "id": "since", "label": "Zusatz", "default": "Kundin seit 2024" },
+        { "type": "text", "id": "headline", "label": "Überschrift", "default": "Endlich Erleichterung gefunden" },
+        { "type": "textarea", "id": "text", "label": "Bewertungstext", "default": "\"Dieser Guide hat mir wirklich geholfen. Ich habe endlich verstanden warum mein Bauch so reagiert.\"" }
+      ]
+    },
+    {
+      "type": "testimonial_men",
+      "name": "Testimonial (Mann)",
+      "settings": [
+        { "type": "image_picker", "id": "avatar", "label": "Profilbild" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Markus T." },
+        { "type": "text", "id": "since", "label": "Zusatz", "default": "Kunde seit 2024" },
+        { "type": "text", "id": "headline", "label": "Überschrift", "default": "Endlich wieder normal essen" },
+        { "type": "textarea", "id": "text", "label": "Bewertungstext", "default": "\"Ich dachte, Reizdarm ist ein Frauenthema. Der Guide hat mir in 3 Wochen mehr gebracht als 2 Jahre Arztbesuche.\"" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Frage", "default": "Ist der Guide auch für Anfänger geeignet?" },
+        { "type": "textarea", "id": "answer", "label": "Antwort", "default": "Ja, alle Guides sind verständlich geschrieben und setzen kein Vorwissen voraus." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "vivoDarm Homepage",
+      "blocks": [
+        { "type": "guide_card", "settings": { "title": "Reizdarm Kochbuch", "subtitle": "35 FODMAP-freundliche Rezepte", "price": "12,99 €", "badge": "Beliebt" } },
+        { "type": "guide_card", "settings": { "title": "Reizdarm & Beruf", "subtitle": "Symptomfrei im Büroalltag", "price": "9,99 €" } },
+        { "type": "guide_card", "settings": { "title": "Reizdarm & Fitness", "subtitle": "Sport trotz Reizdarm", "price": "9,99 €" } },
+        { "type": "guide_card", "settings": { "title": "Reizdarm Morgenroutine", "subtitle": "Besser in den Tag starten", "price": "12,99 €", "badge": "Neu" } },
+        { "type": "guide_card", "settings": { "title": "Reizdarm: Mutter sein", "subtitle": "Familie & Darm im Einklang", "price": "12,99 €" } },
+        { "type": "guide_card", "settings": { "title": "Reizdarm & Reisen", "subtitle": "Entspannt & beschwerdefrei unterwegs", "price": "12,99 €" } },
+        { "type": "testimonial", "settings": { "name": "Laura M.", "since": "Kundin seit 2024", "headline": "Endlich Erleichterung gefunden", "text": "\"Ich habe endlich verstanden warum mein Bauch so reagiert. Der Alltags-Guide hat mir mehr geholfen als alle Arztbesuche zusammen.\"" } },
+        { "type": "testimonial", "settings": { "name": "Sarah K.", "since": "Kundin seit 2023", "headline": "Das Kochbuch ist ein Gamechanger", "text": "\"Ich wusste endlich was ich essen kann ohne danach stundenlang Schmerzen zu haben. Die Rezepte sind super lecker!\"" } },
+        { "type": "testimonial", "settings": { "name": "Marie T.", "since": "Kundin seit 2024", "headline": "Für Mamas mit Reizdarm ein Muss", "text": "\"Als Mutter von zwei Kindern hatte ich keine Zeit für komplizierte Diäten. vivoDarm hat mir gezeigt wie's auch einfach geht.\"" } },
+        { "type": "testimonial_men", "settings": { "name": "Markus T.", "since": "Kunde seit 2024", "headline": "Endlich wieder normal essen", "text": "\"Ich dachte lange, das muss ich einfach akzeptieren. Der Beruf-Guide hat mir gezeigt dass das nicht stimmt.\"" } },
+        { "type": "testimonial_men", "settings": { "name": "Stefan R.", "since": "Kunde seit 2023", "headline": "Sport ohne Angst", "text": "\"Als Läufer war Läufer-Darm mein schlimmster Feind. Der Fitness-Guide hat mir konkrete Strategien gegeben die wirklich funktionieren.\"" } },
+        { "type": "testimonial_men", "settings": { "name": "Daniel K.", "since": "Kunde seit 2024", "headline": "Reisen ist wieder möglich", "text": "\"Ich hatte aufgehört zu reisen. Mit dem Reise-Guide war mein erster Langstreckenflug seit Jahren kein Problem mehr.\"" } },
+        { "type": "faq", "settings": { "question": "Wie erhalte ich meinen Guide nach dem Kauf?", "answer": "Sofort nach dem Kauf erhältst du eine E-Mail mit dem Download-Link. Kein Warten, kein Versand — alles digital." } },
+        { "type": "faq", "settings": { "question": "Sind die Guides auch für Menschen ohne Diagnose geeignet?", "answer": "Ja. Die Guides helfen allen die unter Verdauungsbeschwerden leiden — egal ob mit oder ohne ärztliche Diagnose." } },
+        { "type": "faq", "settings": { "question": "Gilt die 30-Tage-Garantie wirklich ohne Bedingungen?", "answer": "Ja. Wenn du innerhalb von 30 Tagen nicht zufrieden bist, bekommst du dein Geld zurück. Keine Fragen gestellt." } },
+        { "type": "faq", "settings": { "question": "Kann ich die Guides auf meinem Smartphone lesen?", "answer": "Selbstverständlich. Die PDFs funktionieren auf allen Geräten — Handy, Tablet, Computer." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+(function(){
+  /* Scroll reveal */
+  var els = document.querySelectorAll('[data-vd]');
+  if('IntersectionObserver' in window && els.length){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); }
+      });
+    },{ threshold: 0.12 });
+    els.forEach(function(el){ obs.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('on'); });
+  }
+
+  /* FAQ */
+  document.querySelectorAll('.vd-faq__q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.vd-faq__item');
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.vd-faq__item.open').forEach(function(el){
+        el.classList.remove('open');
+        el.querySelector('.vd-faq__q').setAttribute('aria-expanded','false');
+      });
+      if(!open){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+})();
+</script>

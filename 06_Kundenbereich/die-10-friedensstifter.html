@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die 10 Friedensstifter – vivoDarm</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#2c4a2e; --sage-dark:#4a7c5f; --sage-mid:#6a9e7f;
+  --sage-light:#eaf3ee; --sage-bg:#f0f5f1;
+  --cream:#faf8f5; --cream-dark:#f2ede6; --cream-border:#e8e0d6;
+  --amber:#c8842a; --amber-light:#fdf0e0; --amber-dark:#8a5a1a;
+  --text-dark:#1a2e1f; --text-body:#2d4a35; --text-medium:#5a7a60; --text-muted:#8aaa90;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#d8e2dc;color:var(--text-body);}
+
+.page{width:794px;min-height:1123px;max-height:1123px;margin:0 auto 28px;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 4px 24px rgba(0,0,0,0.1);}
+
+/* ── COVER ─────────────────────────────────── */
+.cover-page{background:linear-gradient(148deg,#1a3520 0%,#2c4a2e 52%,#3a5c2e 100%);padding:60px 64px 52px;justify-content:space-between;}
+.cover-deco{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.cover-badge{display:inline-flex;align-items:center;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:5px 14px;margin-bottom:40px;position:relative;z-index:1;}
+.cover-badge span{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+.cover-main{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px;}
+.cover-title{font-family:'Playfair Display',serif;font-size:70px;font-weight:700;line-height:1.0;color:white;letter-spacing:-1.5px;margin-bottom:10px;}
+.cover-title em{font-style:italic;color:rgba(255,255,255,0.65);}
+.cover-sub{font-size:15px;color:rgba(255,255,255,0.52);line-height:1.7;max-width:380px;margin-bottom:32px;}
+.cover-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.cover-pill{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:5px 13px;font-size:10.5px;color:rgba(255,255,255,0.6);}
+.cover-footer{display:flex;align-items:center;gap:10px;position:relative;z-index:1;}
+.cover-logo-mark{width:34px;height:34px;border:1.5px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.cover-logo-name{font-size:13px;font-weight:500;letter-spacing:2px;color:rgba(255,255,255,0.4);}
+
+/* ── SHARED PAGE ELEMENTS ───────────────────── */
+.content-page{padding:46px 56px 40px;}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--cream-border);}
+.page-brand{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-muted);}
+.page-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);}
+.section-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:7px;}
+.content-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--forest);line-height:1.18;margin-bottom:16px;}
+.content-title em{font-style:italic;color:var(--sage-dark);}
+.body-text{font-size:13px;line-height:1.85;color:var(--text-medium);}
+.body-text+.body-text{margin-top:12px;}
+
+/* ── TOC ─────────────────────────────────────── */
+.toc-list{list-style:none;margin-top:8px;}
+.toc-item{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:1px solid var(--cream-border);}
+.toc-num{width:26px;height:26px;border-radius:50%;background:var(--forest);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.toc-text{font-size:13.5px;color:var(--text-body);flex:1;}
+.toc-dot{flex:1;border-bottom:1px dotted var(--cream-border);margin:0 8px;}
+
+/* ── FOOD CARDS ─────────────────────────────── */
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;}
+.food-card{background:white;border-radius:14px;border:1px solid var(--cream-border);overflow:hidden;display:flex;flex-direction:column;}
+.food-card-top{background:var(--sage-light);padding:15px 17px 13px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--cream-border);}
+.food-num{width:30px;height:30px;border-radius:50%;background:var(--forest);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.food-icon{font-size:24px;line-height:1;}
+.food-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--forest);}
+.food-body{padding:13px 17px 15px;flex:1;display:flex;flex-direction:column;gap:9px;}
+.food-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.food-tag{font-size:9.5px;font-weight:600;letter-spacing:0.3px;color:var(--forest);background:var(--sage-light);padding:3px 9px;border-radius:20px;}
+.food-desc{font-size:12px;line-height:1.7;color:var(--text-medium);}
+.food-tip{background:var(--amber-light);border-radius:8px;padding:9px 12px;font-size:11.5px;line-height:1.6;color:var(--text-body);margin-top:auto;}
+.food-tip strong{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-dark);display:block;margin-bottom:3px;}
+
+/* ── MEALS ───────────────────────────────────── */
+.meal-grid{display:flex;flex-direction:column;gap:11px;margin-top:8px;}
+.meal-card{background:white;border-radius:12px;border:1px solid var(--cream-border);padding:14px 18px;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;}
+.meal-icon-wrap{width:44px;height:44px;background:var(--sage-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.meal-time{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:2px;}
+.meal-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:5px;line-height:1.2;}
+.meal-desc{font-size:11.5px;color:var(--text-medium);line-height:1.65;}
+
+/* ── MISTAKE ITEMS ───────────────────────────── */
+.mistake-list{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+.mistake-item{background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:3px solid var(--forest);padding:11px 15px;}
+.mistake-title{font-size:12.5px;font-weight:700;color:var(--forest);margin-bottom:4px;}
+.mistake-desc{font-size:11.5px;color:var(--text-medium);line-height:1.65;}
+
+/* ── INFO / HIGHLIGHT BOX ────────────────────── */
+.info-box{background:var(--sage-light);border-radius:12px;border-left:3px solid var(--forest);padding:13px 16px;margin-top:14px;}
+.info-box-label{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--forest);margin-bottom:6px;}
+.info-box-text{font-size:12.5px;line-height:1.7;color:var(--text-body);}
+
+/* ── PULL QUOTE ──────────────────────────────── */
+.pull-quote{border-left:3px solid var(--sage-mid);padding:12px 18px;margin:16px 0;background:var(--cream-dark);border-radius:0 10px 10px 0;}
+.pull-quote p{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--forest);line-height:1.6;}
+
+/* ── CLOSING ─────────────────────────────────── */
+.closing-page{background:linear-gradient(148deg,#1a3520 0%,#2c4a2e 52%,#3a5c2e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 64px;text-align:center;position:relative;overflow:hidden;}
+
+/* ── PRINT ───────────────────────────────────── */
+@media print{
+  body{background:none;}
+  .page{margin:0;page-break-after:always;break-after:page;box-shadow:none;}
+  @page{size:A4 portrait;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page cover-page">
+  <svg class="cover-deco" viewBox="0 0 794 1123" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="660" cy="200" r="320" fill="rgba(255,255,255,0.025)"/>
+    <circle cx="120" cy="900" r="280" fill="rgba(255,255,255,0.02)"/>
+    <circle cx="720" cy="950" r="180" fill="rgba(255,255,255,0.015)"/>
+    <text x="530" y="780" font-family="Georgia,serif" font-size="340" font-weight="700" fill="rgba(255,255,255,0.04)" text-anchor="middle">10</text>
+  </svg>
+  <div class="cover-badge"><span>Free Guide · vivoDarm</span></div>
+  <div class="cover-main">
+    <div class="cover-eyebrow">Reizdarm &amp; Ernährung</div>
+    <div class="cover-title">Die 10<br><em>Friedens&shy;stifter</em></div>
+    <div class="cover-sub">Die 10 Lebensmittel, die deinen Darm beruhigen – mit konkreten Tipps für den Alltag.</div>
+    <div class="cover-pills">
+      <div class="cover-pill">Low-FODMAP</div>
+      <div class="cover-pill">Wissenschaftlich erklärt</div>
+      <div class="cover-pill">Alltagstauglich</div>
+      <div class="cover-pill">3 Rezeptideen</div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div class="cover-logo-mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22V12"/><path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/><path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+      </svg>
+    </div>
+    <span class="cover-logo-name">vivoDarm</span>
+  </div>
+</div>
+
+<!-- INHALTSVERZEICHNIS -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">Inhaltsverzeichnis</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Überblick</div>
+  <div class="content-title">Was dich<br>erwartet</div>
+  <ul class="toc-list">
+    <li class="toc-item"><div class="toc-num">01</div><span class="toc-text">Von der Krise zur Balance – meine Geschichte</span></li>
+    <li class="toc-item"><div class="toc-num">02</div><span class="toc-text">Vorwort: Essen, das dir guttut</span></li>
+    <li class="toc-item"><div class="toc-num">03</div><span class="toc-text">Lebensmittel 1 &amp; 2 · Reis &amp; Haferflocken</span></li>
+    <li class="toc-item"><div class="toc-num">04</div><span class="toc-text">Lebensmittel 3 &amp; 4 · Banane &amp; Kartoffeln</span></li>
+    <li class="toc-item"><div class="toc-num">05</div><span class="toc-text">Lebensmittel 5 &amp; 6 · Zucchini &amp; Karotten</span></li>
+    <li class="toc-item"><div class="toc-num">06</div><span class="toc-text">Lebensmittel 7 &amp; 8 · Ingwer &amp; Fenchel</span></li>
+    <li class="toc-item"><div class="toc-num">07</div><span class="toc-text">Lebensmittel 9 &amp; 10 · Lachs &amp; Hafermilch</span></li>
+    <li class="toc-item"><div class="toc-num">08</div><span class="toc-text">3 darmfreundliche Alltagsrezepte</span></li>
+    <li class="toc-item"><div class="toc-num">09</div><span class="toc-text">Die 5 häufigsten Fehler</span></li>
+    <li class="toc-item"><div class="toc-num">10</div><span class="toc-text">Bleib in Kontakt &amp; nächste Schritte</span></li>
+  </ul>
+  <div class="info-box" style="margin-top:20px;">
+    <div class="info-box-label">Wie du diesen Guide nutzt</div>
+    <div class="info-box-text">Lies ihn einmal von vorne nach hinten. Dann nimm dir <strong>zwei oder drei Lebensmittel</strong>, die du noch nicht regelmäßig isst, und baue sie eine Woche lang gezielt in deinen Alltag ein. Beobachte, was passiert.</div>
+  </div>
+</div>
+
+<!-- MEINE STORY -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">01 — Meine Geschichte</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Persönlich</div>
+  <div class="content-title">Von der Krise<br>zur <em>Balance</em></div>
+  <p class="body-text">Es gab eine Zeit in meinem Leben, da kannte ich jeden Abend dasselbe Ritual: Bauchkrämpfe nach dem Essen, das Grübeln über jede Mahlzeit, die Angst vor dem nächsten Schub. Reizdarm und Histaminintoleranz hatten meinen Alltag still und leise übernommen – und ich wusste lange nicht einmal, was mit mir wirklich nicht stimmte.</p>
+  <div class="pull-quote" style="margin:18px 0;">
+    <p>„Ärzte zuckten die Schultern. Stress, hieß es. Lern, damit zu leben. Doch irgendwann reichte mir das nicht mehr."</p>
+  </div>
+  <p class="body-text">Ich fing an, mich tief in die Wissenschaft hinter Darm, Mikrobiom und Ernährung einzulesen – Studie für Studie, Lebensmittel für Lebensmittel. Ich testete, protokollierte, justierte. Was ich dabei lernte, veränderte alles.</p>
+  <p class="body-text">Es ist nicht nötig, auf alles zu verzichten. Es geht darum zu verstehen, was deinen Darm beruhigt – und genau das in den Mittelpunkt zu stellen. Aus dieser Erkenntnis entstand vivoDarm. Nicht als perfekte Lösung, sondern als ehrliche Begleitung auf einem Weg, den ich selbst gegangen bin.</p>
+  <div class="info-box">
+    <div class="info-box-label">Dieser Guide ist für dich, wenn …</div>
+    <div class="info-box-text">… du weißt, dass Ernährung einen Unterschied macht, aber nicht weißt, womit du anfangen sollst. Die 10 Friedensstifter sind dein erster konkreter Schritt – ohne Verzichtslogik, dafür mit Wirkung.</div>
+  </div>
+</div>
+
+<!-- VORWORT -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">02 — Vorwort</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Das Konzept</div>
+  <div class="content-title">Essen, das<br><em>dir guttut</em></div>
+  <p class="body-text">Reizdarm bedeutet für die meisten: eine endlose Liste verbotener Lebensmittel, Angst vor dem nächsten Essen und das Gefühl, dass der eigene Körper zum Feind geworden ist. Doch dieser Weg – immer mehr weglassen, immer vorsichtiger werden – macht selten wirklich frei.</p>
+  <p class="body-text" style="margin-top:12px;">Die 10 Friedensstifter drehen diesen Gedanken um. Statt Verboten gibt es Orientierung: Welche Lebensmittel sind bekannt dafür, dass sie den Darm beruhigen? Was passiert dabei eigentlich im Körper? Und wie baust du das ohne Aufwand in deinen Alltag ein?</p>
+  <p class="body-text" style="margin-top:12px;">Jedes der 10 Lebensmittel hat einen wissenschaftlichen Grund, warum es hier steht. Kein Füllmaterial – sondern konkrete Alltagshelfer, die sich in der Praxis bewährt haben.</p>
+  <div class="info-box" style="margin-top:18px;">
+    <div class="info-box-label">Wichtiger Hinweis</div>
+    <div class="info-box-text">Dieser Guide ersetzt keine medizinische Beratung. Jeder Darm reagiert anders – nutze diese Liste als Startpunkt und beobachte, was dir persönlich guttut. Bei anhaltenden Beschwerden wende dich an einen Arzt oder FODMAP-zertifizierten Ernährungsberater.</div>
+  </div>
+  <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1;">10</div>
+      <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Lebensmittel</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1;">3</div>
+      <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Rezeptideen</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1;">5</div>
+      <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Fehler vermeiden</div>
+    </div>
+  </div>
+</div>
+
+<!-- LEBENSMITTEL 1-2 -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">03 — Die Friedensstifter</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Lebensmittel 1 &amp; 2</div>
+  <div class="content-title">Die sanften<br><em>Basishelfer</em></div>
+  <div class="food-grid">
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">1</div>
+        <div class="food-icon">🍚</div>
+        <div class="food-name">Reis</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">leicht verdaulich</span><span class="food-tag">Low-FODMAP</span></div>
+        <div class="food-desc">Weißer Reis enthält kaum Ballaststoffe und belastet den Darm minimal. Er bindet Wasser im Darm, stabilisiert die Verdauung und ist selbst bei akuten Schüben meist sicher. Kein anderes Lebensmittel wird so universell bei Reizdarmbeschwerden empfohlen.</div>
+        <div class="food-tip"><strong>Tipp</strong>Als warme Basis mit gedünstetem Gemüse – in der akuten Phase auf Gewürze verzichten, danach langsam steigern.</div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">2</div>
+        <div class="food-icon">🌾</div>
+        <div class="food-name">Haferflocken</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">Beta-Glucan</span><span class="food-tag">regulierend</span></div>
+        <div class="food-desc">Beta-Glucan – der lösliche Ballaststoff in Hafer – nährt die Darmflora sanft, ohne Reizung. Er reguliert die Verdauung in beide Richtungen: bei Durchfall ebenso wie bei Verstopfung. Studien zeigen Wirkung auf die Darmbarriere.</div>
+        <div class="food-tip"><strong>Tipp</strong>Als Porridge mit Wasser oder laktosefreier Milch – warm zubereitet und gut gekaut ist er am verträglichsten.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEBENSMITTEL 3-4 -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">04 — Die Friedensstifter</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Lebensmittel 3 &amp; 4</div>
+  <div class="content-title">Schutz &amp;<br><em>Stabilität</em></div>
+  <div class="food-grid">
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">3</div>
+        <div class="food-icon">🍌</div>
+        <div class="food-name">Banane</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">schleimhautschützend</span><span class="food-tag">Pektin-reich</span></div>
+        <div class="food-desc">Reife Bananen sind reich an Pektin – einem löslichen Ballaststoff, der die Darmschleimhaut schützt und bei Durchfall regulierend wirkt. Kalium gleicht Elektrolytverluste aus. Je reifer, desto verträglicher und leichter verdaulich.</div>
+        <div class="food-tip"><strong>Tipp</strong>Besonders gut nach einem Schub oder als Snack unterwegs – vollreif und zimmerwarm, nicht kalt aus dem Kühlschrank.</div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">4</div>
+        <div class="food-icon">🥔</div>
+        <div class="food-name">Kartoffeln</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">präbiotisch</span><span class="food-tag">sättigend</span></div>
+        <div class="food-desc">Abgekühlte Kartoffeln bilden resistente Stärke – ein natürliches Präbiotikum, das gute Darmbakterien ernährt. Low-FODMAP, sättigend und vielseitig. Die erkaltete Variante hat sogar einen höheren präbiotischen Effekt als frisch gekochte.</div>
+        <div class="food-tip"><strong>Tipp</strong>Vom Vortag kalt oder als Stampf – Zubereitung am Vortag verdoppelt die resistente Stärke.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEBENSMITTEL 5-6 -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">05 — Die Friedensstifter</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Lebensmittel 5 &amp; 6</div>
+  <div class="content-title">Sanftes<br><em>Gemüse</em></div>
+  <div class="food-grid">
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">5</div>
+        <div class="food-icon">🥒</div>
+        <div class="food-name">Zucchini</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">Low-FODMAP</span><span class="food-tag">wasserreich</span></div>
+        <div class="food-desc">Zucchini enthält kaum fermentierbare Zucker und belastet den Darm deshalb minimal. Der hohe Wassergehalt (94 %) unterstützt eine weiche Stuhlkonsistenz. Gegart ist sie fast universell verträglich – auch bei sehr empfindlichem Darm.</div>
+        <div class="food-tip"><strong>Tipp</strong>Gedünstet oder leicht angebraten – roh kann sie bei manchen Blähungen auslösen. 10 Minuten Garzeit reichen.</div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">6</div>
+        <div class="food-icon">🥕</div>
+        <div class="food-name">Karotten</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">entzündungshemmend</span><span class="food-tag">vielseitig</span></div>
+        <div class="food-desc">Karotten liefern lösliche Ballaststoffe und Beta-Carotin – ein Antioxidans, das entzündungshemmend auf die Darmschleimhaut wirkt. Gegart werden die Zellwände weich und besonders leicht verdaulich.</div>
+        <div class="food-tip"><strong>Tipp</strong>Als Suppe, Püree oder Beilage – je weicher gegart, desto schonender. Möhrensticks roh vermeiden bei akuten Schüben.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEBENSMITTEL 7-8 -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">06 — Die Friedensstifter</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Lebensmittel 7 &amp; 8</div>
+  <div class="content-title">Natürliche<br><em>Kramplöser</em></div>
+  <div class="food-grid">
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">7</div>
+        <div class="food-icon">🫚</div>
+        <div class="food-name">Ingwer</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">krampflösend</span><span class="food-tag">motilitätsfördernd</span></div>
+        <div class="food-desc">Gingerole – die Wirkstoffe im Ingwer – entspannen die glatte Darmmuskulatur, lindern Krämpfe und fördern die Magenentleerung. Besonders hilfreich bei Übelkeit, Völlegefühl und träger Verdauung. Gut untersucht in klinischen Studien.</div>
+        <div class="food-tip"><strong>Tipp</strong>Als frischer Tee nach dem Essen (1 cm Ingwer, aufgegossen) oder fein gerieben in Suppen – täglich kleine Mengen wirken mehr als einmalige große.</div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">8</div>
+        <div class="food-icon">🌿</div>
+        <div class="food-name">Fenchel</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">blähungslindernd</span><span class="food-tag">muskelentspannend</span></div>
+        <div class="food-desc">Anethol – das ätherische Öl im Fenchel – entspannt die glatte Darmmuskulatur gezielt und hilft, Gase abzutransportieren. Lindert Blähungen und Krämpfe innerhalb weniger Minuten. Als Tee oder Gemüse einsetzbar.</div>
+        <div class="food-tip"><strong>Tipp</strong>Fencheltee direkt nach dem Essen oder gedunstet als Beilage – wirkt bei akuten Blähungen oft schneller als Medikamente.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEBENSMITTEL 9-10 -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">07 — Die Friedensstifter</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Lebensmittel 9 &amp; 10</div>
+  <div class="content-title">Schutz von<br><em>innen</em></div>
+  <div class="food-grid">
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">9</div>
+        <div class="food-icon">🐟</div>
+        <div class="food-name">Lachs</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">Omega-3-reich</span><span class="food-tag">entzündungshemmend</span></div>
+        <div class="food-desc">Omega-3-Fettsäuren im Lachs wirken nachweislich entzündungshemmend im Darm und schützen die Darmschleimhaut aktiv. Besonders wertvoll bei chronisch gereiztem Darm – schon 2× wöchentlich zeigt messbare Wirkung in Studien.</div>
+        <div class="food-tip"><strong>Tipp</strong>Im Ofen bei 160 °C schonend garen – so bleiben die Omega-3-Fettsäuren erhalten. Nicht braten bei hoher Hitze.</div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-top">
+        <div class="food-num">10</div>
+        <div class="food-icon">🥛</div>
+        <div class="food-name">Hafermilch</div>
+      </div>
+      <div class="food-body">
+        <div class="food-tags"><span class="food-tag">laktosefrei</span><span class="food-tag">Low-FODMAP</span></div>
+        <div class="food-desc">Hafermilch enthält weder Laktose noch die Casein-Proteine, die bei empfindlichem Darm Reaktionen auslösen können. Dabei mild im Geschmack und vielseitig einsetzbar. Achte auf Varianten ohne Zuckerzusatz für beste Verträglichkeit.</div>
+        <div class="food-tip"><strong>Tipp</strong>Für Porridge, Kaffee oder Smoothies – „Barista"-Versionen enthalten oft Zusatzstoffe, besser auf „natur" setzen.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 MAHLZEITEN -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">08 — Alltagsküche</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">In der Praxis</div>
+  <div class="content-title">3 darmfreundliche<br><em>Alltagsrezepte</em></div>
+  <div class="meal-grid">
+    <div class="meal-card">
+      <div class="meal-icon-wrap">🌅</div>
+      <div>
+        <div class="meal-time">Frühstück · 10 Min.</div>
+        <div class="meal-name">Porridge mit Banane &amp; Ingwer</div>
+        <div class="meal-desc">50 g Haferflocken mit 250 ml Hafermilch aufkochen. 1 reife Banane in Scheiben, eine Prise frisch geriebener Ingwer obenauf. Warm essen – sättigend, sanft und beruhigend. Wer mag, gibt einen Teelöffel Ahornsirup dazu.</div>
+      </div>
+    </div>
+    <div class="meal-card">
+      <div class="meal-icon-wrap">🌿</div>
+      <div>
+        <div class="meal-time">Mittagessen · 25 Min.</div>
+        <div class="meal-name">Basmatireis mit Lachs &amp; Karottten-Zucchini</div>
+        <div class="meal-desc">150 g Basmatireis kochen. Lachs bei 160 °C 15 Min. garen. Karotten und Zucchini in Scheiben 8 Min. dünsten. Etwas Olivenöl, Meersalz, frischer Dill – fertig. Alle 5 Friedensstifter in einer Mahlzeit.</div>
+      </div>
+    </div>
+    <div class="meal-card">
+      <div class="meal-icon-wrap">🍃</div>
+      <div>
+        <div class="meal-time">Abend oder Schub-Tag · 20 Min.</div>
+        <div class="meal-name">Kartoffel-Fenchel-Suppe mit Ingwer</div>
+        <div class="meal-desc">3 Kartoffeln würfeln, mit ½ Fenchelknolle und 1 Karotte in Gemüsebrühe weich kochen (15 Min.), pürieren. Prise Ingwer einrühren, mit Fenchelgrün garnieren. Beruhigend, leicht und perfekt nach einem Schub.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HÄUFIGE FEHLER -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-label">09 — Was du vermeiden solltest</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+  <div class="section-label">Häufige Fehler</div>
+  <div class="content-title">Das blockiert<br><em>deine Wirkung</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Die Lebensmittel wirken – wenn du diese Fehler vermeidest:</p>
+  <div class="mistake-list">
+    <div class="mistake-item">
+      <div class="mistake-title">Zu schnelles Essen</div>
+      <div class="mistake-desc">Wer hastig isst, schluckt Luft und gibt dem Darm keine Vorbereitungszeit. Nimm dir mindestens 15–20 Minuten pro Mahlzeit – das ist echter Darmschutz, kein Luxus.</div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-title">Essen unter Stress</div>
+      <div class="mistake-desc">Der Darm hat ein eigenes Nervensystem. Stress beim Essen bremst die Verdauungssäfte und lässt den Darm verkrampfen. Selbst das gesündeste Essen wirkt dann schlechter.</div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-title">Alle 10 auf einmal einführen</div>
+      <div class="mistake-desc">Wer alles auf einmal ändert, kann nicht erkennen, was hilft. Führe neue Lebensmittel einzeln ein, warte 2–3 Tage und beobachte deine Reaktion. Langsam ist hier schneller.</div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-title">Stark verarbeitete Produkte daneben</div>
+      <div class="mistake-desc">Emulgatoren (Polysorbat 80, Carboxymethylcellulose) in Fertigprodukten können laut Studien die Darmbarriere schädigen. Je kürzer die Zutatenliste, desto besser.</div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-title">Zu wenig trinken</div>
+      <div class="mistake-desc">Ballaststoffe brauchen Wasser. Ohne Flüssigkeit können sie den Darm verstopfen statt ihn zu unterstützen. Ziel: 1,5–2 Liter stilles Wasser täglich.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="page closing-page">
+  <svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 794 1123" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="650" cy="250" r="300" fill="rgba(255,255,255,0.025)"/>
+    <circle cx="120" cy="880" r="260" fill="rgba(255,255,255,0.02)"/>
+    <circle cx="750" cy="950" r="180" fill="rgba(255,255,255,0.015)"/>
+  </svg>
+  <div style="position:relative;z-index:1;max-width:520px;">
+    <div style="font-size:44px;margin-bottom:20px;">🌿</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px;">vivoDarm · Die 10 Friedensstifter</div>
+    <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:white;line-height:1.25;margin-bottom:16px;">Du bist nicht allein<br><em style="color:rgba(255,255,255,0.65);">auf diesem Weg.</em></div>
+    <div style="width:48px;height:2px;background:rgba(255,255,255,0.2);margin-bottom:20px;"></div>
+    <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:24px;">Reizdarm ist individuell – und oft einsam. Weil kaum jemand offen darüber spricht. Genau deshalb gibt es vivoDarm: damit du weißt, dass jemand versteht, was du durchmachst.</p>
+    <div style="display:inline-block;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.2);border-radius:30px;padding:10px 26px;font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:rgba(255,255,255,0.7);margin-bottom:28px;">@vivoDarm</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);border-radius:20px;padding:5px 14px;font-size:11px;color:rgba(255,255,255,0.55);">Nächster Guide: Vagus Quick Start</div>
+      <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);border-radius:20px;padding:5px 14px;font-size:11px;color:rgba(255,255,255,0.55);">Premium: Reizdarm &amp; Beruf</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

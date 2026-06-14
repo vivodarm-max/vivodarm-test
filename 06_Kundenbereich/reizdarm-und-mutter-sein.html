@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reizdarm & Mutter sein – vivoDarm Ratgeber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#e8e4df;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;gap:24px;padding:32px 0;}
+
+/* ── DESIGN TOKENS ────────────────────────────────── */
+:root{
+  --forest:#2c4a2e;
+  --sage-dark:#4a7c5f;
+  --sage-mid:#6a9e7f;
+  --sage-light:#eaf3ee;
+  --sage-bg:#f5f9f6;
+  --sage-text:#3a6b4f;
+  --cream:#faf8f5;
+  --cream-dark:#f2ede6;
+  --cream-border:#e8e0d6;
+  --amber:#c8842a;
+  --amber-light:#fdf0e0;
+  --amber-dark:#8a5a1a;
+  --text-dark:#1a2e1f;
+  --text-body:#2d4a35;
+  --text-medium:#5a7a60;
+  --text-muted:#7a9a80;
+  --sage-muted:#8aaa90;
+  --rose:#8a4a6a;
+  --rose-light:#f5e8ef;
+  --rose-mid:#b07090;
+  --rose-dark:#6a3050;
+}
+
+/* ── PAGE SHELL ───────────────────────────────────── */
+.page{width:794px;min-height:1123px;max-height:1123px;overflow:hidden;position:relative;background:var(--cream);}
+.page{box-shadow:0 4px 24px rgba(0,0,0,0.12);}
+
+/* ── COVER PAGE ───────────────────────────────────── */
+.cover-page{background:linear-gradient(155deg,var(--forest) 0%,#2a3d2c 55%,#1a2e1a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cover-decoration{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:18px;position:relative;z-index:1;}
+.cover-title{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;line-height:1.1;color:white;margin-bottom:12px;position:relative;z-index:1;}
+.cover-title em{font-style:italic;color:rgba(255,255,255,0.72);}
+.cover-subtitle{font-size:14px;color:rgba(255,255,255,0.62);max-width:430px;line-height:1.65;margin-bottom:38px;position:relative;z-index:1;}
+.cover-divider{width:60px;height:2px;background:rgba(255,255,255,0.25);margin:0 auto 34px;position:relative;z-index:1;}
+.cover-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.cover-pill{background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);}
+.cover-logo{position:absolute;bottom:36px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:2px;z-index:1;}
+
+/* ── CONTENT PAGE ─────────────────────────────────── */
+.content-page{padding:52px 60px 48px;}
+.chapter-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:10px;}
+.page-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:10px;}
+.page-intro{font-size:12px;line-height:1.7;color:var(--text-medium);margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--cream-border);}
+
+/* ── CHAPTER BREAK ────────────────────────────────── */
+.chapter-break{background:linear-gradient(140deg,var(--forest) 0%,#3a5c3e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cb-number{font-size:110px;font-weight:700;color:rgba(255,255,255,0.07);position:absolute;top:24px;left:50%;transform:translateX(-50%);line-height:1;font-family:'Playfair Display',serif;}
+.cb-label{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;position:relative;z-index:1;}
+.cb-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:white;line-height:1.2;max-width:480px;position:relative;z-index:1;}
+.cb-desc{font-size:13px;color:rgba(255,255,255,0.6);margin-top:16px;max-width:400px;line-height:1.6;position:relative;z-index:1;}
+
+/* ── CLOSING PAGE ─────────────────────────────────── */
+.closing-page{background:linear-gradient(155deg,var(--forest) 0%,#2a3d2c 55%,#1a2e1a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.closing-content{position:relative;z-index:1;padding:60px;}
+.closing-label{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;}
+.closing-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:white;line-height:1.2;margin-bottom:16px;}
+.closing-subtitle{font-size:13px;color:rgba(255,255,255,0.62);max-width:480px;margin:0 auto 28px;line-height:1.7;}
+.closing-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:3px;margin-top:8px;}
+
+/* ── TYPOGRAPHY ───────────────────────────────────── */
+h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin:16px 0 8px;}
+p{font-size:11.5px;line-height:1.7;color:var(--text-body);margin-bottom:10px;}
+
+/* ── STAT ROW ─────────────────────────────────────── */
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0;}
+.stat-box{background:var(--sage-light);border-radius:10px;padding:16px 12px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--forest);}
+.stat-label{font-size:10px;color:var(--text-medium);line-height:1.4;margin-top:4px;}
+
+/* ── CARDS ────────────────────────────────────────── */
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.card-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0;}
+.card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;}
+.card-icon{font-size:20px;margin-bottom:8px;}
+.card-title{font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;}
+.card-text{font-size:10.5px;line-height:1.55;color:var(--text-muted);}
+
+/* ── TIP / INFO / ROSE BOXES ──────────────────────── */
+.tip-card{background:var(--sage-light);border-radius:10px;border-left:4px solid var(--sage-dark);padding:12px 16px;margin:12px 0;}
+.tip-card-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:4px;}
+.tip-card-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+.info-box{background:var(--cream-dark);border-radius:10px;border:1px solid var(--cream-border);padding:14px 18px;margin:12px 0;}
+.info-box-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:5px;}
+.info-box-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+.rose-box{background:var(--rose-light);border-radius:10px;border:1px solid rgba(138,74,106,0.18);padding:12px 16px;margin:12px 0;}
+.rose-box-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:4px;}
+.rose-box-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+
+/* ── PHASE CARDS ──────────────────────────────────── */
+.phase-card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;margin-bottom:9px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;}
+.phase-badge{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.phase-title{font-size:12px;font-weight:700;color:var(--forest);margin-bottom:3px;}
+.phase-text{font-size:10.5px;line-height:1.5;color:var(--text-muted);}
+
+/* ── MICRO MOMENT CARDS ───────────────────────────── */
+.micro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.micro-card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;}
+.micro-time{font-size:11px;font-weight:700;color:var(--rose);margin-bottom:4px;}
+.micro-title{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;}
+.micro-text{font-size:10px;line-height:1.5;color:var(--text-muted);}
+
+/* ── RECIPE ───────────────────────────────────────── */
+.recipe-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin:10px 0;}
+.ingredient-list{font-size:10.5px;line-height:1.8;color:var(--text-body);}
+.recipe-header{border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+
+/* ── MISTAKE ITEMS ────────────────────────────────── */
+.mistake-block{display:flex;flex-direction:column;gap:8px;margin:12px 0;}
+.mistake-item{background:white;border-radius:8px;border:1px solid var(--cream-border);border-left:4px solid var(--amber);padding:10px 14px;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;}
+.mistake-icon{font-size:13px;font-weight:700;color:#c0392b;line-height:1.6;}
+.mistake-title{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;}
+.mistake-text{font-size:10px;line-height:1.5;color:var(--text-muted);}
+
+/* ── TRACKER TABLE ────────────────────────────────── */
+.tracker-table{width:100%;border-collapse:separate;border-spacing:4px;}
+.tracker-table th{background:var(--forest);color:var(--cream);font-size:10px;font-weight:600;letter-spacing:0.5px;padding:7px 6px;border-radius:4px;text-align:left;}
+.tracker-table td{background:white;border:1px solid var(--cream-border);border-radius:4px;padding:5px 6px;font-size:10px;color:var(--text-muted);height:28px;vertical-align:top;}
+
+/* ── CHECKLIST ────────────────────────────────────── */
+.checklist-item{font-size:10px;line-height:1.8;color:var(--text-body);display:flex;align-items:center;gap:6px;}
+.check-box{width:12px;height:12px;border:1.5px solid var(--sage-mid);border-radius:3px;flex-shrink:0;display:inline-block;}
+
+/* ── PROTOCOL STEPS ───────────────────────────────── */
+.protocol-step{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;margin-bottom:8px;}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--forest);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-title{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:2px;}
+.step-text{font-size:10px;line-height:1.5;color:var(--text-muted);}
+
+/* ── INTERACTIVE ─────────────────────────────────── */
+.check-box{cursor:pointer;user-select:none;position:relative;}
+.check-box.checked{background:var(--forest) !important;border-color:var(--forest) !important;}
+.check-box.checked::after{content:'✓';color:white;font-size:9px;font-weight:700;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;}
+[contenteditable]{outline:none;cursor:text;}
+[contenteditable]:focus{background:rgba(74,124,95,0.07) !important;border-radius:3px;}
+[contenteditable]:empty::before{content:attr(data-ph);color:#bbb;font-style:italic;pointer-events:none;}
+
+/* ── PRINT ────────────────────────────────────────── */
+@media print{
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+  html,body{display:block !important;background:white;padding:0;margin:0;width:100%;}
+  .page{position:relative;box-shadow:none;page-break-after:always;page-break-inside:avoid;break-after:page;break-inside:avoid;width:100%;height:100vh;min-height:100vh;max-height:100vh;overflow:hidden;}
+  [contenteditable]:empty::before{content:'';}
+  @page{size:A4;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SEITE 1 – COVER ════════════════════════════════════════ -->
+<div class="page cover-page">
+  <div class="cover-decoration">
+    <svg viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="660" cy="200" r="240" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1.5"/>
+      <circle cx="660" cy="200" r="170" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <circle cx="130" cy="920" r="190" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+      <!-- Leaf motif left -->
+      <path d="M80,400 Q140,320 120,240 Q60,320 80,400Z" fill="rgba(255,255,255,0.055)"/>
+      <path d="M80,400 Q20,320 40,240 Q100,320 80,400Z" fill="rgba(255,255,255,0.035)"/>
+      <!-- Leaf motif right -->
+      <path d="M714,680 Q774,600 754,520 Q694,600 714,680Z" fill="rgba(255,255,255,0.045)"/>
+      <path d="M714,680 Q654,600 674,520 Q734,600 714,680Z" fill="rgba(255,255,255,0.03)"/>
+      <!-- Small dots -->
+      <circle cx="200" cy="700" r="3" fill="rgba(255,255,255,0.12)"/>
+      <circle cx="580" cy="860" r="2" fill="rgba(255,255,255,0.1)"/>
+      <circle cx="100" cy="560" r="2.5" fill="rgba(255,255,255,0.08)"/>
+    </svg>
+  </div>
+  <div class="cover-eyebrow">vivoDarm Premium Ratgeber</div>
+  <div class="cover-title">Reizdarm &amp;<br><em>Mutter sein</em></div>
+  <div class="cover-subtitle">Wie du Reizdarm, Familienalltag und Selbstfürsorge unter einen Hut bekommst – ohne dich dabei zu verlieren</div>
+  <div class="cover-divider"></div>
+  <div class="cover-pills">
+    <div class="cover-pill">40 Seiten</div>
+    <div class="cover-pill">Für alle Mutterphasen</div>
+    <div class="cover-pill">Familienrezepte</div>
+    <div class="cover-pill">Sofort umsetzbar</div>
+  </div>
+  <div class="cover-logo">vivoDarm</div>
+</div>
+
+<!-- ══ SEITE 2 – ÜBER DIESEN RATGEBER ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Einleitung</div>
+  <h2 class="page-title">Über diesen Ratgeber</h2>
+  <p class="page-intro">Mutter sein ist das Schönste und Erschöpfendste gleichzeitig. Reizdarm obendrauf – das ist eine Kombination, die unsichtbar macht, wie viel du täglich leistest. Dieser Ratgeber sieht dich.</p>
+
+  <p>Du machst alles für deine Familie. Du planst, kochst, tröstest, koordinierst – und dabei vergisst du oft eine Person: dich selbst. Und genau das ist das Problem. Dein Darm zahlt den Preis für chronischen Stress, Schlafentzug, hastige Mahlzeiten und fehlende Selbstfürsorge.</p>
+  <p>Die gute Nachricht: <strong>Kleine Änderungen im Alltag haben große Wirkung.</strong> Du musst nicht perfekt sein. Du musst nicht alles auf einmal umstellen. Dieser Ratgeber zeigt dir, was wirklich hilft – realistisch, umsetzbar, ehrlich.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🧬</div>
+      <div class="card-title">Wissenschaftlich fundiert</div>
+      <div class="card-text">Alle Empfehlungen basieren auf aktueller Forschung zu IBS, Stressbiologie und dem Einfluss von Mutterschaft auf die Darmgesundheit.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">👶</div>
+      <div class="card-title">Für alle Phasen</div>
+      <div class="card-text">Schwangerschaft, Stillzeit, Kleinkind-Chaos, Schulalltag – du findest Strategien für jede Phase des Mutterseins.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🍽️</div>
+      <div class="card-title">Familie &amp; FODMAP</div>
+      <div class="card-text">Rezepte, die die ganze Familie liebt – FODMAP-arm für dich, lecker für alle. Kein doppeltes Kochen mehr.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💛</div>
+      <div class="card-title">Ohne Schuldgefühle</div>
+      <div class="card-text">Kein Ratgeber, der dir noch mehr auf die To-do-Liste setzt. Sondern einer, der dir zeigt, wie du mit weniger mehr erreichst.</div>
+    </div>
+  </div>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Ein ehrliches Wort</div>
+    <div class="rose-box-text">Dieser Ratgeber richtet sich an alle, die Mutter sind – egal ob alleinerziehend, in Partnerschaft, mit einem Kind oder fünfen, biologisch oder durch Adoption. Mutter sein ist eine Haltung, keine Definition.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 3 – INHALTSVERZEICHNIS ══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Überblick</div>
+  <h2 class="page-title">Inhaltsverzeichnis</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 1 · Dein Darm als Mutter</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 5–8</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:11.5px;color:var(--text-body);padding-left:8px;">Warum Mutterschaft den Darm verändert · Reizdarm-Typen · Stress-Achse im Alltag</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 2 · Ernährung im Familienalltag</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 9–12</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:11.5px;color:var(--text-body);padding-left:8px;">FODMAP für die Familie · Schnelle Mahlzeiten · Meal Prep als Mutter</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 3 · Schlaf, Erschöpfung &amp; Darm</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 13–16</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:11.5px;color:var(--text-body);padding-left:8px;">Schlafentzug &amp; Darm · Baby-Nächte überstehen · Energie zurückgewinnen</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 4 · Stressmanagement als Mutter</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 17–20</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:11.5px;color:var(--text-body);padding-left:8px;">Der Mutter-Cortisol-Kreislauf · Mikro-Momente der Erholung · Vagus im Alltag</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 5 · Besondere Lebensphasen</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 21–24</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:11.5px;color:var(--text-body);padding-left:8px;">Schwangerschaft · Stillzeit · Postpartum &amp; Darmgesundheit</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 6 · Unterwegs mit Kindern</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 25–28</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:11.5px;color:var(--text-body);padding-left:8px;">Familienausflüge &amp; Reisen · Feste &amp; Feiern · Kita, Schule &amp; Kranke Kinder</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 7 · Selbstfürsorge ohne Schuldgefühle</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 29–32</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:11.5px;color:var(--text-body);padding-left:8px;">Bewegung als Mutter · Grenzen setzen · Dein Netzwerk aufbauen</span>
+    </div>
+    <div style="padding:8px 14px;background:var(--cream-dark);border-radius:8px;margin-top:4px;">
+      <span style="font-size:11.5px;color:var(--text-body);font-weight:600;">Bonus: Familienrezepte · Wochenplan · Notfallplan · Tagebuch-Vorlage · Ressourcen</span>
+      <span style="font-size:10px;color:var(--text-muted);float:right;">Seiten 33–40</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 4 – VORWORT ══════════════════════════════════════ -->
+<div class="page" style="background:var(--rose-light);padding:72px 68px;">
+  <div style="max-width:580px;margin:0 auto;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:24px;">Vorwort</div>
+    <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--forest);line-height:1.35;margin-bottom:28px;">„Ich funktioniere einfach – bis ich es nicht mehr tue."</div>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:16px;">Diesen Satz hören wir von Müttern mit Reizdarm immer wieder. Auf der Außenseite funktioniert alles. Innen kämpfst du täglich gegen Schmerzen, Erschöpfung und das Gefühl, dass dein Körper dich im Stich lässt – ausgerechnet dann, wenn du am meisten gebraucht wirst.</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:16px;">Mutterschaft ist einer der stärksten Reizdarm-Trigger überhaupt: chronischer Schlafentzug, permanente Verantwortung, kaum Zeit für Mahlzeiten, emotionaler Dauerstress. Dein Darm registriert das alles – jede Nacht ohne Schlaf, jede übergangene Mahlzeit, jeden Moment in dem du deine eigenen Bedürfnisse hintenanstellst.</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:28px;">Du verdienst Unterstützung. Nicht mehr Tipps, die dir noch mehr Arbeit machen. Echte Strategien, die in dein Leben passen. Genau das ist dieser Ratgeber.</p>
+    <div style="border-left:3px solid var(--rose-mid);padding-left:20px;">
+      <p style="font-size:13px;font-style:italic;color:var(--rose-dark);line-height:1.7;">"Du kannst nur für andere sorgen, wenn du auch für dich sorgst. Das ist keine Schwäche – das ist Überlebensstrategie."</p>
+      <p style="font-size:11px;color:var(--rose-mid);margin-top:8px;">– Dein vivoDarm-Team</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 5 – KAPITEL 1 BREAK ═════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">1</div>
+  <div class="cb-label">Kapitel Eins</div>
+  <div class="cb-title">Dein Darm als Mutter</div>
+  <div class="cb-desc">Warum Mutterschaft und Reizdarm so oft zusammenkommen – und was biologisch hinter dieser Verbindung steckt.</div>
+</div>
+
+<!-- ══ SEITE 6 – WARUM MUTTERSCHAFT DEN DARM VERÄNDERT ═══════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1</div>
+  <h2 class="page-title">Warum Mutterschaft den Darm verändert</h2>
+  <p class="page-intro">Reizdarm trifft Frauen doppelt so häufig wie Männer – und Mutterschaft verstärkt fast jeden bekannten Trigger gleichzeitig. Das ist kein Zufall.</p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num">2×</div>
+      <div class="stat-label">häufiger haben Frauen Reizdarm als Männer – hormonell bedingt</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">67%</div>
+      <div class="stat-label">der Mütter berichten von Reizdarm-Verschlechterung in den ersten 2 Jahren nach der Geburt</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Haupttrigger der Mutterschaft, die den Darm direkt belasten</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">😴 Schlafentzug</div>
+      <div class="card-text">Jede Nacht unter 6h erhöht Entzündungsmarker im Darm, verschlechtert die Schleimhautbarriere und senkt die Schmerztoleranz. Das Baby schläft durch – der Darm hat die Erschöpfung bereits verarbeitet.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚡ Chronischer Stress</div>
+      <div class="card-text">Permanente Verantwortung hält den Cortisolspiegel dauerhaft erhöht. Cortisol macht den Darm permeabler, verschlechtert die Mikrobiomzusammensetzung und aktiviert die Darm-Hirn-Achse.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🍽️ Unregelmäßige Mahlzeiten</div>
+      <div class="card-text">Der Darm liebt Rhythmus. Hastig gegessene Reste vom Kinderteller, übergangene Mahlzeiten und kein ruhiges Essen – der Darm reagiert mit Chaos auf Chaos.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧬 Hormonelle Schwankungen</div>
+      <div class="card-text">Östrogen und Progesteron regulieren direkt die Darmmotilität. Schwangerschaft, Stillzeit, postpartale Phase und Zyklus-Schwankungen – all das schlägt sich im Darm nieder.</div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top:10px;">
+    <div class="tip-card-label">Das Wichtigste zuerst</div>
+    <div class="tip-card-text">Du bist nicht schwach, weil dein Darm reagiert. Dein Körper antwortet auf reale Belastungen. Das Verstehen dieser Mechanismen ist der erste Schritt zur Besserung.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 7 – REIZDARM-TYP ALS MUTTER ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1</div>
+  <h2 class="page-title">Dein Reizdarm-Typ im Mutteralltag</h2>
+  <p class="page-intro">Jeder Reizdarm-Typ reagiert anders auf die Belastungen des Mutterseins. Erkenne deinen Typ – und passe deine Strategie an.</p>
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid #c0392b;padding:14px 18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:6px;">IBS-D · Durchfall-dominanter Reizdarm</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:var(--forest);">Dein Hauptproblem als Mutter:</strong> Unterwegs mit den Kindern, beim Spielplatz, auf dem Weg zur Kita – keine Toilette in Sicht. Die Angst verstärkt den Schub.</div>
+        <div><strong style="color:var(--forest);">Deine Strategie:</strong> Immer sichere Snacks dabei. Flush-App auf dem Handy. Loperamid für schwierige Tage. Feste Mahlzeitenzeiten als Anker.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--amber);padding:14px 18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:6px;">IBS-C · Verstopfungs-dominanter Reizdarm</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:var(--forest);">Dein Hauptproblem als Mutter:</strong> Keine Zeit auf der Toilette – Kind klopft, Baby schreit. Der Impuls wird unterdrückt, die Verstopfung verstärkt sich.</div>
+        <div><strong style="color:var(--forest);">Deine Strategie:</strong> Morgenroutine mit festem WC-Zeitfenster. Bewegung täglich. Ausreichend Flüssigkeit. Den Impuls nie ignorieren.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--sage-mid);padding:14px 18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:6px;">IBS-M · Gemischter Reizdarm</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:var(--forest);">Dein Hauptproblem als Mutter:</strong> Unvorhersehbarkeit. Du weißt nie, was der Tag bringt – und dein Darm auch nicht. Das macht Planung schwierig.</div>
+        <div><strong style="color:var(--forest);">Deine Strategie:</strong> Basisroutinen aufbauen, die immer gelten. Symptom-Tagebuch führen. Stresslevel als wichtigsten Trigger im Blick behalten.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 8 – DIE STRESS-ACHSE IM MUTTERALLTAG ════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1</div>
+  <h2 class="page-title">Die Darm-Stress-Achse im Mutteralltag</h2>
+  <p class="page-intro">Dein Darm und dein Gehirn sprechen ständig miteinander. Im Mutteralltag ist diese Verbindung besonders stark – und besonders belastet.</p>
+
+  <h3>Der Mutter-Stress-Kreislauf</h3>
+  <div style="background:var(--cream-dark);border-radius:12px;padding:16px;margin:12px 0;">
+    <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:4px;align-items:center;font-size:10px;text-align:center;">
+      <div style="background:var(--rose-light);border-radius:8px;padding:10px 8px;border:1px solid rgba(138,74,106,0.15);"><strong style="color:var(--rose-dark);">Stress-Auslöser</strong><br><span style="color:var(--text-muted);">Schreiendes Kind, Termin, schlechter Schlaf</span></div>
+      <div style="font-size:16px;color:var(--sage-mid);">→</div>
+      <div style="background:var(--amber-light);border-radius:8px;padding:10px 8px;border:1px solid rgba(200,132,42,0.15);"><strong style="color:var(--amber-dark);">Cortisol-Anstieg</strong><br><span style="color:var(--text-muted);">HPA-Achse aktiviert</span></div>
+      <div style="font-size:16px;color:var(--sage-mid);">→</div>
+      <div style="background:var(--sage-light);border-radius:8px;padding:10px 8px;"><strong style="color:var(--forest);">Darm reagiert</strong><br><span style="color:var(--text-muted);">Motilität, Permeabilität, Schmerz</span></div>
+      <div style="font-size:16px;color:var(--sage-mid);">→</div>
+      <div style="background:var(--rose-light);border-radius:8px;padding:10px 8px;border:1px solid rgba(138,74,106,0.15);"><strong style="color:var(--rose-dark);">Mehr Stress</strong><br><span style="color:var(--text-muted);">Angst vor Symptomen verstärkt alles</span></div>
+    </div>
+  </div>
+
+  <h3>Die 5 alltäglichen Stress-Trigger</h3>
+  <div style="display:flex;flex-direction:column;gap:7px;margin:10px 0;">
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;">
+      <div><strong style="font-size:11px;color:var(--forest);">Morgens-Chaos</strong> <span style="font-size:10.5px;color:var(--text-muted);">– Frühstück, Kita-Rucksack, Termindruck</span></div>
+      <div style="font-size:10px;color:var(--rose);font-weight:600;">Hoch ⬆</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;">
+      <div><strong style="font-size:11px;color:var(--forest);">Übergangene Mahlzeiten</strong> <span style="font-size:10.5px;color:var(--text-muted);">– Kind hat Hunger, eigener Hunger ignoriert</span></div>
+      <div style="font-size:10px;color:var(--rose);font-weight:600;">Hoch ⬆</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;">
+      <div><strong style="font-size:11px;color:var(--forest);">Keine eigene Zeit</strong> <span style="font-size:10.5px;color:var(--text-muted);">– Kein Moment ohne Unterbrechung</span></div>
+      <div style="font-size:10px;color:var(--amber);font-weight:600;">Mittel ↑</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;">
+      <div><strong style="font-size:11px;color:var(--forest);">Kindererkrankungen</strong> <span style="font-size:10.5px;color:var(--text-muted);">– Pflegen + eigene Arbeit + kein Schlaf</span></div>
+      <div style="font-size:10px;color:var(--rose);font-weight:600;">Hoch ⬆</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;">
+      <div><strong style="font-size:11px;color:var(--forest);">Schuldgefühle</strong> <span style="font-size:10.5px;color:var(--text-muted);">– Nicht gut genug zu sein als Mutter</span></div>
+      <div style="font-size:10px;color:var(--rose);font-weight:600;">Hoch ⬆</div>
+    </div>
+  </div>
+
+  <div class="rose-box" style="margin-top:10px;">
+    <div class="rose-box-label">Der Ausweg</div>
+    <div class="rose-box-text">Du kannst den Stress nicht eliminieren. Aber du kannst deine Reaktion darauf verändern. Die folgenden Kapitel zeigen dir, wie.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 9 – KAPITEL 2 BREAK ═════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">2</div>
+  <div class="cb-label">Kapitel Zwei</div>
+  <div class="cb-title">Ernährung im Familienalltag</div>
+  <div class="cb-desc">FODMAP-arm für dich, lecker für alle – ohne täglich zwei verschiedene Mahlzeiten zu kochen. Das geht wirklich.</div>
+</div>
+
+<!-- ══ SEITE 10 – FODMAP FÜR DIE GANZE FAMILIE ══════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2</div>
+  <h2 class="page-title">FODMAP-arm für die ganze Familie kochen</h2>
+  <p class="page-intro">Das größte Missverständnis: FODMAP-arm bedeutet nicht geschmacklos. Diese Basis-Prinzipien machen jedes Familiengericht darmfreundlich – ohne dass jemand es merkt.</p>
+
+  <h3>Die 5 Austausch-Regeln</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 14px;">
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;">
+      <div style="font-size:11px;color:#c0392b;font-weight:600;">✗ Knoblauch &amp; Zwiebeln</div>
+      <div style="font-size:18px;color:var(--sage-mid);">→</div>
+      <div style="font-size:11px;color:var(--sage-dark);font-weight:600;">✓ Knoblauchöl + Schnittlauch</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;">
+      <div style="font-size:11px;color:#c0392b;font-weight:600;">✗ Weizennudeln</div>
+      <div style="font-size:18px;color:var(--sage-mid);">→</div>
+      <div style="font-size:11px;color:var(--sage-dark);font-weight:600;">✓ Reispasta / GF-Nudeln</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;">
+      <div style="font-size:11px;color:#c0392b;font-weight:600;">✗ Kuhmilch</div>
+      <div style="font-size:18px;color:var(--sage-mid);">→</div>
+      <div style="font-size:11px;color:var(--sage-dark);font-weight:600;">✓ Laktosefreie Milch (Kinder merken oft keinen Unterschied)</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;">
+      <div style="font-size:11px;color:#c0392b;font-weight:600;">✗ Apfelsaft / Fruchtsaft</div>
+      <div style="font-size:18px;color:var(--sage-mid);">→</div>
+      <div style="font-size:11px;color:var(--sage-dark);font-weight:600;">✓ Orangensaft (in Maßen) / Wasser mit Minze</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;">
+      <div style="font-size:11px;color:#c0392b;font-weight:600;">✗ Ketchup &amp; Fertigsoßen</div>
+      <div style="font-size:18px;color:var(--sage-mid);">→</div>
+      <div style="font-size:11px;color:var(--sage-dark);font-weight:600;">✓ Selbstgemachte Tomatensoße (ohne Zwiebeln)</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Das Familien-Prinzip</div>
+    <div class="tip-card-text"><strong>Basis FODMAP-arm kochen, Extras auf den Tisch stellen.</strong> Beispiel: Reis-Pasta mit FODMAP-armer Tomatensoße – dazu Parmesan, Oliven und Rucola in kleinen Schälchen, die jeder nach Wunsch hinzufügt. Du isst dein sicheres Gericht, die Familie individualisiert nach Geschmack.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 11 – SCHNELLE MAHLZEITEN ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2</div>
+  <h2 class="page-title">Schnelle darmfreundliche Mahlzeiten</h2>
+  <p class="page-intro">Diese 6 Gerichte sind in unter 20 Minuten fertig, schmecken der ganzen Familie – und schonen deinen Darm.</p>
+
+  <div style="display:flex;flex-direction:column;gap:9px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;">
+      <div style="font-size:24px;text-align:center;">🍳</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);">Rührei-Reis-Bowl</div>
+        <div style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">Vorgekochter Reis + 2 Eier + Spinat + Karotte (gerieben). In einer Pfanne 5 Min. Für Kinder: mit mildem Käse.</div>
+      </div>
+      <div style="font-size:10px;color:var(--sage-dark);font-weight:700;white-space:nowrap;">⏱ 10 Min</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;">
+      <div style="font-size:24px;text-align:center;">🍝</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);">Reispasta mit Hackfleisch-Tomaten</div>
+        <div style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">Rinderhack + Dosentomaten + Knoblauchöl + Oregano. Pasta parallel kochen. Kinderklassiker ohne FODMAP-Risiko.</div>
+      </div>
+      <div style="font-size:10px;color:var(--sage-dark);font-weight:700;white-space:nowrap;">⏱ 18 Min</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;">
+      <div style="font-size:24px;text-align:center;">🐟</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);">Lachs mit Kartoffeln &amp; Gurke</div>
+        <div style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">Lachsfilet in Alufolie (Ofen 200°C, 15 Min) + Mikrowellen-Kartoffeln + Gurkenscheiben. Kinderfreundlich, omega-reich.</div>
+      </div>
+      <div style="font-size:10px;color:var(--sage-dark);font-weight:700;white-space:nowrap;">⏱ 15 Min</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;">
+      <div style="font-size:24px;text-align:center;">🥕</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);">Hühnersuppe aus dem Gefrierschrank</div>
+        <div style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">Vorbereitete Portion auftauen + Glasnudeln kurz mitkochen. Bei Schüben die beste Mahlzeit. Kinder lieben Suppe.</div>
+      </div>
+      <div style="font-size:10px;color:var(--sage-dark);font-weight:700;white-space:nowrap;">⏱ 12 Min</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;">
+      <div style="font-size:24px;text-align:center;">🫘</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);">Tofu-Gemüse-Pfanne</div>
+        <div style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">Fester Tofu (gewürfelt) + Paprika + Zucchini + Sojasoße (tamari) + Sesam. Über Reis. Vegane Option für die ganze Familie.</div>
+      </div>
+      <div style="font-size:10px;color:var(--sage-dark);font-weight:700;white-space:nowrap;">⏱ 15 Min</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;">
+      <div style="font-size:24px;text-align:center;">🥚</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);">Frittata aus dem Ofen</div>
+        <div style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">6 Eier + Rotespaprika + Spinat + laktosefreier Käse in die ofenfeste Form. 20 Min bei 180°C. Reste = Schullunchbox.</div>
+      </div>
+      <div style="font-size:10px;color:var(--sage-dark);font-weight:700;white-space:nowrap;">⏱ 20 Min</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 12 – MEAL PREP ALS MUTTER ══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2</div>
+  <h2 class="page-title">Meal Prep für Mütter – realistisch</h2>
+  <p class="page-intro">Nicht das Pinterest-Meal-Prep mit 8 Stunden Kochmarathon. Sondern 45 Minuten am Sonntag, die die ganze Woche retten.</p>
+
+  <h3>Das 45-Minuten-Sonntags-Ritual</h3>
+  <div class="protocol-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Großen Topf Reis kochen (15 Min aktiv)</div>
+      <div class="step-text">500 g Reis ergibt Portionen für 4–5 Mahlzeiten. Basis für Bowl, Suppe, Pfanne. Hält 5 Tage im Kühlschrank.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Protein vorbereiten (20 Min im Ofen)</div>
+      <div class="step-text">400 g Hähnchenbrust oder Lachs im Ofen garen. Gewürfelt in Portionen einfrieren. 3 Wochen haltbar. Direkt aus dem Tiefkühl in die Pfanne.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Gemüse waschen &amp; schneiden (10 Min)</div>
+      <div class="step-text">Karotten, Zucchini, Paprika – geschnitten in Behälter. Sofort griffbereit. Kein Argument mehr für Fast Food wenn Gemüse fertig ist.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-title">Suppe portionieren (Gefriervorrat)</div>
+      <div class="step-text">Bei schlechten Tagen und Schüben die Lebensversicherung: eingefrorene Hühnersuppe, sofort verfügbar. Immer 3–4 Portionen im Tiefkühl.</div>
+    </div>
+  </div>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Dein Notfall-Snack-Set</div>
+    <div class="rose-box-text">Immer griffbereit für den Mutter-Alltag:<br>
+    <strong>In der Handtasche:</strong> Reiswaffeln · Banane · Walnüsse · Reiswaffel-Päckchen<br>
+    <strong>Im Auto:</strong> Reiswaffeln · Wasser · Ingwer-Kaubonbons (gegen Übelkeit)<br>
+    <strong>In der Schublade:</strong> Laktaseenzyme · Pfefferminztee · Simethicon</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 13 – KAPITEL 3 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">3</div>
+  <div class="cb-label">Kapitel Drei</div>
+  <div class="cb-title">Schlaf, Erschöpfung &amp; Darm</div>
+  <div class="cb-desc">Schlafentzug ist einer der stärksten Reizdarm-Trigger. Was du in schlaflosen Nächten für deinen Darm tun kannst – und wie du Energie zurückgewinnst.</div>
+</div>
+
+<!-- ══ SEITE 14 – SCHLAFENTZUG & DARM ══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3</div>
+  <h2 class="page-title">Was Schlafentzug deinem Darm antut</h2>
+  <p class="page-intro">Eine einzige schlechte Nacht verändert die Darmpermeabilität, erhöht Entzündungsmarker und verschlechtert die Schmerztoleranz. Bei Müttern ist das chronisch.</p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num" style="font-size:26px;">37%</div>
+      <div class="stat-label">höherer Cortisolspiegel nach einer Nacht mit unter 6h Schlaf</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="font-size:26px;">48h</div>
+      <div class="stat-label">braucht das Mikrobiom nach starkem Schlafentzug zur Erholung</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="font-size:26px;">3×</div>
+      <div class="stat-label">höheres Reizdarm-Rückfallrisiko bei chronisch schlechtem Schlaf</div>
+    </div>
+  </div>
+
+  <h3>Was im Darm passiert, wenn du schlecht schläfst</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">🔓 Leaky Gut (erhöhte Permeabilität)</div>
+      <div class="card-text">Schlafentzug schwächt die Tight Junctions der Darmschleimhaut innerhalb von 24h. Bakterienprodukte gelangen in den Blutkreislauf und triggern systemische Entzündungen.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⏰ MMC-Störung</div>
+      <div class="card-text">Der Migrating Motor Complex – die nächtliche Reinigungswelle – läuft nur im tiefen Schlaf. Schlechter Schlaf = Verdauungsrückstände, Blähungen, erhöhtes SIBO-Risiko.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">😰 Schmerztoleranz sinkt</div>
+      <div class="card-text">Schlafentzug senkt die Schmerzschwelle messbar. Dieselbe Darmkontraktion, die ausgeschlafen tolerierbar wäre, wird nach schlechter Nacht als Krampf wahrgenommen.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🦠 Mikrobiom-Verschiebung</div>
+      <div class="card-text">Schon nach 2 schlechten Nächten verschiebt sich die Mikrobiomzusammensetzung messbar: weniger Diversität, weniger Butyrat-Produzenten, mehr pro-inflammatorische Stämme.</div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top:10px;">
+    <div class="tip-card-label">Darmschutz bei schlechter Nacht</div>
+    <div class="tip-card-text">Magnesium (200 mg) am Morgen nach schlechter Nacht. Probiotikum nicht vergessen. Erster Schub-Präventions-Tag: nur sichere Mahlzeiten, kein Koffein-Exzess, viel Wasser.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 15 – BABY-NÄCHTE & DARM-STRATEGIEN ══════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3</div>
+  <h2 class="page-title">Baby-Nächte überstehen – mit ruhigem Darm</h2>
+  <p class="page-intro">Du kannst den Schlafentzug nicht vermeiden – aber du kannst deinen Darm so vorbereiten, dass er besser damit umgeht.</p>
+
+  <h3>Vor der Nacht (Abend-Routine)</h3>
+  <div style="display:flex;flex-direction:column;gap:7px;margin:10px 0 14px;">
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;">
+      <div style="background:var(--forest);color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">19h</div>
+      <div style="font-size:10.5px;color:var(--text-body);">Letzte Hauptmahlzeit spätestens jetzt. Leicht, FODMAP-arm. Keine Rohkost, keine Hülsenfrüchte.</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;">
+      <div style="background:var(--forest);color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">20h</div>
+      <div style="font-size:10.5px;color:var(--text-body);">200 mg Magnesium Glycinat. Entspannt Darm- und Körpermuskulatur, verbessert die Schlaftiefe in den Stunden, die du bekommst.</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;">
+      <div style="background:var(--forest);color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">21h</div>
+      <div style="font-size:10.5px;color:var(--text-body);">Ingwer- oder Pfefferminztee statt Koffein. Wärmt den Bauch, entspannt die Darmmuskulatur, bereitet auf die Nacht vor.</div>
+    </div>
+  </div>
+
+  <h3>Nachts (beim Stillen / Aufstehen)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">🌙 Nacht-Snack wenn nötig</div>
+      <div class="card-text">Nur wenn wirklich Hunger: 1 Reiswaffel oder halbe Banane. Kein schweres Essen – das stört den MMC und führt zu Blähungen am Morgen.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧘 Atemübung beim Stillen</div>
+      <div class="card-text">4-6-Atmung im Dunkeln: Aktiviert Parasympathikus, senkt Cortisol, hält dich ruhig. Dein Darm dankt es dir beim Aufwachen.</div>
+    </div>
+  </div>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Partner-Strategie</div>
+    <div class="rose-box-text">Wenn möglich: abwechselnde Nächte. Eine Nacht guter Schlaf hilft dem Darm mehr als zwei Wochen Probiotika. Das ist kein Luxus – das ist medizinische Notwendigkeit. Erkläre deinem Partner: dein Schlaf ist Darmtherapie.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 16 – ENERGIE ZURÜCKGEWINNEN ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3</div>
+  <h2 class="page-title">Energie zurückgewinnen ohne Darmbelastung</h2>
+  <p class="page-intro">Die typischen Energie-Booster – viel Koffein, Energydrinks, Süßes – belasten den Darm massiv. Diese Alternativen funktionieren wirklich.</p>
+
+  <div class="card-grid" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-title">☕ Koffein – die richtige Menge</div>
+      <div class="card-text">1–2 Tassen Kaffee täglich sind für die meisten Reizdarm-Betroffenen tolerierbar. <strong>Nicht nüchtern</strong> (stimuliert Peristaltik stark bei IBS-D). Immer mit einer kleinen Mahlzeit. Nach 14 Uhr kein Koffein mehr.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌿 Grüner Tee (L-Theanin)</div>
+      <div class="card-text">Weniger Koffein als Kaffee + L-Theanin = fokussierte Energie ohne Jittereffekt. L-Theanin wirkt nachweislich angstreduzierend – ideal für Mütter mit stressbedingtem Reizdarm.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🍌 Der Mütter-Energie-Snack</div>
+      <div class="card-text">Banane + Erdnussbutter + Reiswaffel: Stabiler Blutzucker, kein Energieabfall, FODMAP-arm. Vorbereiten, damit du beim nächsten Heißhunger nicht zu Keksen greifst.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">💧 Hydration first</div>
+      <div class="card-text">Erschöpfung ist oft verkappte Dehydration. Mütter vergessen zu trinken. Ziel: 2 L täglich. Tipp: Glas Wasser nach jedem Stillen / jeder Mahlzeit – schafft Routine.</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-label">Das 20-Minuten-Nickerchen</div>
+    <div class="info-box-text">Wenn das Baby schläft: 20 Min hinlegen (kein Wecker nötig, du wachst von allein auf). Studien zeigen: 20-Minuten-Nickerchen reduzieren Cortisol messbar und verbessern Schmerztoleranz – ein direkter Darm-Benefit. Nicht Instagram scrollen. Hinlegen.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 17 – KAPITEL 4 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">4</div>
+  <div class="cb-label">Kapitel Vier</div>
+  <div class="cb-title">Stressmanagement als Mutter</div>
+  <div class="cb-desc">Stress ist unvermeidbar. Aber deine Reaktion darauf kannst du trainieren – mit Werkzeugen, die in 2 Minuten funktionieren.</div>
+</div>
+
+<!-- ══ SEITE 18 – DER MUTTER-CORTISOL-KREISLAUF ═════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4</div>
+  <h2 class="page-title">Der Mutter-Cortisol-Kreislauf durchbrechen</h2>
+  <p class="page-intro">Viele Mütter leben in einem Dauercortisol-Modus, ohne es zu wissen. Das erklärt, warum der Reizdarm trotz aller Bemühungen nicht besser wird.</p>
+
+  <p>Cortisol ist nicht nur das „Stresshormon". Es ist ein lebenswichtiges Hormon, das deinen Tagesrhythmus steuert. Das Problem: Im Mutteralltag bleibt es dauerhaft erhöht. Schreiendes Baby = Cortisol-Spike. Morgen-Chaos = Cortisol-Spike. Schuldgefühle abends = Cortisol-Spike. Der Darm bekommt jede dieser Wellen mit.</p>
+
+  <h3>Cortisol-Spikes erkennen und abfangen</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#c0392b;margin-bottom:5px;">🚨 Morgens-Spike (6–9 Uhr)</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">Cortisol ist morgens physiologisch erhöht (Cortisol-Awakening-Response). Hektik, Zeitdruck und kein Frühstück verstärken das.</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--active,#2d7a4f);margin-bottom:5px;">✓ Gegenstrategie</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">10 Min früher aufstehen. 5 Atemzüge bevor du aufstehst. Frühstück vorbereitet (Meal Prep). Ersten Kaffee erst nach 30 Min.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#c0392b;margin-bottom:5px;">🚨 Nachmittags-Spike (15–17 Uhr)</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">Kita-Abholung, Hausaufgaben, Kochen, Erschöpfung trifft auf Kinderhochlauf. Häufigste Zeit für Reizdarm-Schübe.</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--active,#2d7a4f);margin-bottom:5px;">✓ Gegenstrategie</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">5 Min Atemübung im Auto vor der Kita-Abholung. Snack schon vorbereitet. Abends-Mahlzeit eingefroren abtauen lassen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#c0392b;margin-bottom:5px;">🚨 Abends-Spike (21–23 Uhr)</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">Wenn die Kinder schlafen und du „endlich Zeit für dich hast" – aber zu erschöpft bist. Social Media statt Schlaf = Cortisol bleibt hoch.</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--active,#2d7a4f);margin-bottom:5px;">✓ Gegenstrategie</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">Handy um 21:30 weg. Magnesium + Kräutertee. 5 Min Tagebuch (3 Dinge die gut liefen). Um 22:30 schlafen.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 19 – MIKRO-MOMENTE DER ERHOLUNG ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4</div>
+  <h2 class="page-title">Mikro-Momente der Erholung</h2>
+  <p class="page-intro">Du hast keine 30 Minuten für Meditation. Das ist okay. Diese Mikro-Momente funktionieren in 2–5 Minuten – und sie sind wissenschaftlich wirksam.</p>
+
+  <div class="micro-grid">
+    <div class="micro-card">
+      <div class="micro-time">2 Minuten</div>
+      <div class="micro-title">4-7-8 Atemübung</div>
+      <div class="micro-text">4 Sek einatmen, 7 Sek halten, 8 Sek ausatmen. 3 Runden. Aktiviert sofort den Parasympathikus, senkt Cortisol, beruhigt den Darm. Im Auto, auf der Toilette, beim Warten.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">3 Minuten</div>
+      <div class="micro-title">Körper-Scan im Stehen</div>
+      <div class="micro-text">Augen schließen, von Füßen bis Kopf durch den Körper gehen. Wo ist Anspannung? Bewusst loslassen. Baut chronische Muskelspannung ab, die den Darm komprimiert.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">5 Minuten</div>
+      <div class="micro-title">Bauch-Massage im Uhrzeigersinn</div>
+      <div class="micro-text">Im Liegen oder Stehen: sanft im Uhrzeigersinn über den Bauch kreisen. Löst Gasansammlungen, aktiviert die Peristaltik, direkter Darm-Benefit. Abends vor dem Schlafen.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">2 Minuten</div>
+      <div class="micro-title">Kaltes Wasser ans Gesicht</div>
+      <div class="micro-text">Gesicht mit kaltem Wasser waschen oder Handgelenke unter kaltes Wasser halten. Aktiviert Vagus-Nerv über den Tauchreflex. Sofort-Reset bei Stress-Spike.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">5 Minuten</div>
+      <div class="micro-title">Summen beim Kochen</div>
+      <div class="micro-text">Einfach vor sich hin summen. Vibrationen stimulieren den Vagus-Nerv über den Kehlkopf. Klingt simpel – wirkt wirklich. Kinder finden es oft beruhigend.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">3 Minuten</div>
+      <div class="micro-title">Yoga-Kind-Pose (Balasana)</div>
+      <div class="micro-text">Knie zusammen, Stirn auf den Boden, Arme nach vorn. Massiert Bauchorgane, beruhigt das Nervensystem. Im Kinderzimmer möglich – Kinder machen oft mit.</div>
+    </div>
+  </div>
+
+  <div class="rose-box" style="margin-top:10px;">
+    <div class="rose-box-label">Wann du es nicht schaffst</div>
+    <div class="rose-box-text">Wenn gar nichts geht: Ein langer, tiefer Ausatemzug zählt. Ernsthaft. Eine bewusste Ausatmung aktiviert den Vagus-Nerv messsbar. Das ist dein Minimum-Mikro-Moment.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 20 – VAGUS IM ALLTAG MIT KINDERN ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4</div>
+  <h2 class="page-title">Vagus-Aktivierung im Alltag mit Kindern</h2>
+  <p class="page-intro">Der Vagus-Nerv verbindet Gehirn und Darm. Ein gut trainierter Vagus macht dich stressresistenter – und deinen Darm ruhiger. Das Beste: Viele Übungen kannst du mit deinen Kindern machen.</p>
+
+  <div style="background:var(--cream-dark);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+    <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:10px;">Vagus-Aktivierungen, die Kinder lieben</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.5;">
+        <div style="background:white;border-radius:8px;padding:10px 12px;border:1px solid var(--cream-border);">
+          <strong style="color:var(--forest);">🎵 Singen & Summen</strong><br>
+          Abends zusammen Lieder singen. Vibrationen im Kehlkopf aktivieren den Vagus. Schläfert Kinder ein – und beruhigt deinen Darm.
+        </div>
+        <div style="background:white;border-radius:8px;padding:10px 12px;border:1px solid var(--cream-border);">
+          <strong style="color:var(--forest);">🫁 Pustespiele</strong><br>
+          Pusteblumen pusten, Windmühle blasen, Kerzen auspusten. Verlängerte Ausatmung = Vagus-Aktivierung. Kinderspiel, das dir hilft.
+        </div>
+        <div style="background:white;border-radius:8px;padding:10px 12px;border:1px solid var(--cream-border);">
+          <strong style="color:var(--forest);">🐢 Schleich-Yoga</strong><br>
+          „Welches Tier kannst du nachmachen?" – Schlange (am Boden), Bär (auf allen vieren), Katze (Katzenbuckel). Vagus + Spaß für alle.
+        </div>
+        <div style="background:white;border-radius:8px;padding:10px 12px;border:1px solid var(--cream-border);">
+          <strong style="color:var(--forest);">🤗 Kuscheln</strong><br>
+          Oxytocin beim Kuscheln senkt Cortisol und aktiviert Parasympathikus direkt. 20 Sek Umarmung = messbarer Cortisol-Abfall bei Mutter und Kind.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Die Vagus-Mahlzeit</div>
+    <div class="tip-card-text">Iss langsam und kaue bewusst. Der Kauvorgang aktiviert den Vagus-Nerv über den Kaumuskel. Im Stehen essen und hastig schlingen tut das Gegenteil. Auch wenn es nur 10 Minuten sind – setz dich hin und iss bewusst.</div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 21 – KAPITEL 5 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">5</div>
+  <div class="cb-label">Kapitel Fünf</div>
+  <div class="cb-title">Besondere Lebensphasen</div>
+  <div class="cb-desc">Schwangerschaft, Stillzeit, die Postpartum-Zeit – jede Phase stellt deinen Darm vor andere Herausforderungen. Hier findest du phasenspezifische Strategien.</div>
+</div>
+
+<!-- ══ SEITE 22 – SCHWANGERSCHAFT & REIZDARM ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5</div>
+  <h2 class="page-title">Schwangerschaft &amp; Reizdarm</h2>
+  <p class="page-intro">Schwangerschaft verändert den Darm grundlegend – manche Frauen berichten von Verbesserung, viele von Verschlechterung. Hier ist, was du wissen musst.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0 14px;">
+    <div style="background:var(--rose-light);border-radius:10px;padding:13px 14px;border:1px solid rgba(138,74,106,0.15);">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;">1. Trimester</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.6;">Übelkeit + Reizdarm = doppelte Herausforderung. hCG verlangsamt Magen-Darm-Trakt. Viele FODMAP-Vermeidungsstrategien helfen auch gegen Übelkeit.</div>
+    </div>
+    <div style="background:var(--amber-light);border-radius:10px;padding:13px 14px;border:1px solid rgba(200,132,42,0.15);">
+      <div style="font-size:11px;font-weight:700;color:var(--amber-dark);margin-bottom:6px;">2. Trimester</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.6;">Oft die beste Phase. Progesteron steigt, kann aber Verstopfung fördern. Uterus verdrängt Darmorgane zunehmend. Portionen kleiner, häufiger.</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:10px;padding:13px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--sage-dark);margin-bottom:6px;">3. Trimester</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.6;">Mechanischer Druck auf alle Organe. Reflux, Blähungen, Verstopfung häufen sich. Kleine Mahlzeiten alle 2–3h statt großer Portionen.</div>
+    </div>
+  </div>
+
+  <h3>Was du in der Schwangerschaft nehmen darfst</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">✅ Sicher in der Schwangerschaft</div>
+      <div class="card-text">Probiotika (L. rhamnosus GG gilt als sicher) · Magnesium · Psylliumhusk (Flohsamenschalen) · Pfefferminztee (moderat) · Ingwer gegen Übelkeit · Simethicon</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚠️ Nur nach Rücksprache mit Arzt</div>
+      <div class="card-text">Loperamid (besonders im 1. Trimenon meiden) · Butylscopolamin · Abführmittel · viele pflanzliche Mittel · Pfefferminzöl-Kapseln in hoher Dosis</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Die wichtigste Regel</div>
+    <div class="tip-card-text">Besprich jede Medikamenteneinnahme – auch freiverkäufliche – mit deiner Gynäkologin oder deinem Gastroenterologen. Was vor der Schwangerschaft sicher war, muss es in der Schwangerschaft nicht sein.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 23 – STILLZEIT & DARM ══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5</div>
+  <h2 class="page-title">Stillzeit &amp; Darmgesundheit</h2>
+  <p class="page-intro">Stillen ist wunderbar – und stellte gleichzeitig erhöhte Anforderungen an deinen Körper und deinen Darm. Hier ist, was in dieser Phase besonders wichtig ist.</p>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Stillen und FODMAP</div>
+    <div class="rose-box-text">Gute Nachricht: FODMAPs werden im Dickdarm fermentiert und gelangen kaum in die Muttermilch. Du musst nicht auf FODMAP-Beschränkungen wegen des Babys verzichten. Deine Darmgesundheit geht vor.</div>
+  </div>
+
+  <h3>Besonderheiten der Stillzeit für den Darm</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;">
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--rose-light);">💧</div>
+      <div>
+        <div class="phase-title">Erhöhter Flüssigkeitsbedarf</div>
+        <div class="phase-text">Stillende Mütter brauchen täglich 700 ml mehr Flüssigkeit. Dehydration ist ein starker Reizdarm-Trigger und führt bei IBS-C zu Verstopfung. Ziel: 2,5–3 L täglich. Ein Glas Wasser beim Stillen.</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--amber-light);">🥗</div>
+      <div>
+        <div class="phase-title">Nährstoffbedarf beachten</div>
+        <div class="phase-text">Stillen erhöht den Bedarf an Calcium, Eisen, Zink und Omega-3. FODMAP-Diät kann bei zu starker Einschränkung Mängel verursachen. Mit FODMAP-zertifizierter Ernährungsberaterin zusammenarbeiten.</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--sage-light);">💊</div>
+      <div>
+        <div class="phase-title">Probiotika in der Stillzeit</div>
+        <div class="phase-text">L. rhamnosus GG und L. acidophilus gelten als sicher. Probiotika in der Muttermilch können das Mikrobiom des Babys positiv beeinflussen – ein doppelter Benefit.</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--cream-dark);">🌙</div>
+      <div>
+        <div class="phase-title">Oxytocin als Darm-Verbündeter</div>
+        <div class="phase-text">Stillen setzt Oxytocin frei – das Bindungshormon senkt Cortisol und aktiviert den Parasympathikus. Während du stillst, beruhigt sich auch dein Darm. Nutze diese Minuten bewusst.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 24 – POSTPARTUM & DARM ═════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5</div>
+  <h2 class="page-title">Postpartum &amp; Darmgesundheit</h2>
+  <p class="page-intro">Die Zeit nach der Geburt ist für viele Frauen die Reizdarm-intensivste Phase ihres Lebens. Das hat konkrete biologische Ursachen – und konkrete Lösungen.</p>
+
+  <h3>Warum der Darm nach der Geburt besonders leidet</h3>
+  <div class="card-grid" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-title">🔽 Hormonabfall</div>
+      <div class="card-text">Nach der Geburt fallen Östrogen und Progesteron abrupt ab. Diese Hormone regulieren die Darmmotilität direkt. Der plötzliche Abfall erklärt Durchfall, Krämpfe und veränderte Stuhlfrequenz in den ersten Wochen.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌡️ Entzündungsprozesse</div>
+      <div class="card-text">Geburt ist ein Trauma für den Körper – auch bei komplikationslosem Verlauf. Systemische Entzündungsmarker bleiben 4–6 Wochen erhöht und können Reizdarm-Symptome verstärken.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🦠 Mikrobiom-Reset</div>
+      <div class="card-text">Schwangerschaft und Geburt verändern das Darmmikrobiom grundlegend. Die Postpartum-Zeit ist die beste Gelegenheit, das Mikrobiom gezielt aufzubauen – mit Probiotika und präbiotischen Lebensmitteln.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">💊 Antibiotika-Folgen</div>
+      <div class="card-text">Viele Frauen erhalten unter der Geburt oder beim Kaiserschnitt Antibiotika. Diese schädigen das Mikrobiom massiv. Direkt danach mit Probiotika-Kur beginnen (mind. 8 Wochen).</div>
+    </div>
+  </div>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Der Postpartum-Darmaufbau-Plan</div>
+    <div class="rose-box-text">
+      <strong>Wochen 1–2:</strong> Nur leichte, FODMAP-arme Kost. Hühnersuppe, Reis, gekochtes Gemüse.<br>
+      <strong>Wochen 3–6:</strong> Probiotika täglich, Omega-3, Magnesium. Sanfte Bewegung (Spaziergänge).<br>
+      <strong>Ab Woche 7:</strong> Vorsichtige FODMAP-Wiedereinführung. Mikrobiom-Diversifizierung beginnen.
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 25 – KAPITEL 6 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">6</div>
+  <div class="cb-label">Kapitel Sechs</div>
+  <div class="cb-title">Unterwegs mit Kindern</div>
+  <div class="cb-desc">Spielplätze, Kindergeburtstage, Familienurlaub – außer Haus mit Reizdarm und Kindern erfordert eine extra Portion Vorbereitung.</div>
+</div>
+
+<!-- ══ SEITE 26 – AUSFLÜGE & REISEN ═════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6</div>
+  <h2 class="page-title">Familienausflüge &amp; Urlaub mit Reizdarm</h2>
+  <p class="page-intro">Unterwegs mit Kindern – das bedeutet unvorhersehbare Mahlzeiten, wenig Kontrolle und oft keine Toilette in Sicht. Mit diesem System klappt es trotzdem.</p>
+
+  <h3>Das Ausflug-Survival-Kit für Mütter</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;">💊 Medikamente</div>
+      <div class="checklist-item"><span class="check-box"></span>Loperamid (2 Tabletten)</div>
+      <div class="checklist-item"><span class="check-box"></span>Butylscopolamin (2 Tabletten)</div>
+      <div class="checklist-item"><span class="check-box"></span>Simethicon (2 Tabletten)</div>
+      <div class="checklist-item"><span class="check-box"></span>Laktaseenzyme (wenn nötig)</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;">🍱 Eigenes Essen</div>
+      <div class="checklist-item"><span class="check-box"></span>Reiswaffeln als Basis-Snack</div>
+      <div class="checklist-item"><span class="check-box"></span>Banane (reif)</div>
+      <div class="checklist-item"><span class="check-box"></span>Erdnussbutter-Päckchen</div>
+      <div class="checklist-item"><span class="check-box"></span>Ingwer-Kaubonbons</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;">📱 Apps</div>
+      <div class="checklist-item"><span class="check-box"></span>Flush App (WC-Finder)</div>
+      <div class="checklist-item"><span class="check-box"></span>Monash FODMAP App</div>
+      <div class="checklist-item"><span class="check-box"></span>Restaurant vorher googeln</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;">🧘 Stress-Soforthilfe</div>
+      <div class="checklist-item"><span class="check-box"></span>Pfefferminzöl (Pille/Kapsel)</div>
+      <div class="checklist-item"><span class="check-box"></span>Wärmepflaster für Bauch</div>
+      <div class="checklist-item"><span class="check-box"></span>Feuchttücher</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Familienurlaub planen</div>
+    <div class="tip-card-text">Hotel mit Miniküche buchen (Selbstversorgung flexibel). Ferienwohnung oft besser als Hotel. Supermarkt am Urlaubsort als erste Amtshandlung. Erste 2 Tage: nur sichere, selbst zubereitete Mahlzeiten. Dann langsam lokale Küche erkunden.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 27 – FESTE & KINDERGEBURTSTAGE ══════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6</div>
+  <h2 class="page-title">Kindergeburtstage, Feste &amp; Familientreffen</h2>
+  <p class="page-intro">Soziale Anlässe sind für Mütter mit Reizdarm besonders herausfordernd – FODMAP-Fallen überall, Stress durch Vorbereitung, und kaum Kontrolle über das Essen.</p>
+
+  <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:6px;">🎂 Kindergeburtstage</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.5;">
+        <div><strong>Das Problem:</strong> Pizza, Kuchen, Saft – fast alles FODMAPs. Du willst nicht auffallen und nichts erklären müssen.</div>
+        <div><strong>Die Lösung:</strong> Vorher essen (nie hungrig zu einem Kindergeburtstag gehen). Sicheren Snack in der Tasche. Kuchen nehmen, höflich abbeißen, unauffällig stehenlassen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:6px;">🥘 Familientreffen (Weihnachten, Ostern etc.)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.5;">
+        <div><strong>Das Problem:</strong> Druck, alles zu essen. Kommentare. Lange Tage mit wenig Kontrolle. Stress vor und während des Treffens.</div>
+        <div><strong>Die Lösung:</strong> Einen sicheren Beitrag selbst mitbringen (der du sicher essen kannst). Vertrauensperson einweihen. Spaziergang als Auszeit einplanen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:6px;">🍕 Elternabende &amp; Schulfeste</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.5;">
+        <div><strong>Das Problem:</strong> Abends, nach einem langen Tag. Erschöpfung + Sozialdruck + schlechtes Essen.</div>
+        <div><strong>Die Lösung:</strong> Abends vorher essen. Wasser trinken. Frühzeitig gehen wenn Darm signalisiert. Du musst nicht der letzte Mensch sein, der geht.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Was du anderen sagen kannst</div>
+    <div class="rose-box-text">„Ich vertrage bestimmte Lebensmittel nicht gut" – das reicht. Du schuldest niemandem eine Diagnose oder eine ausführliche Erklärung. Kurz, freundlich, ohne Entschuldigung.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 28 – KITA, SCHULE & KRANKE KINDER ══════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6</div>
+  <h2 class="page-title">Kita, Schule &amp; wenn die Kinder krank sind</h2>
+  <p class="page-intro">Kranke Kinder sind für Mütter mit Reizdarm eine der größten Belastungen: Schlafentzug, eigene Ansteckungsgefahr, wegfallende Betreuung und maximaler Stress.</p>
+
+  <h3>Wenn das Kind krank ist – dein Schutzplan</h3>
+  <div class="protocol-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Sofort Mahlzeiten vereinfachen</div>
+      <div class="step-text">Tiefkühl-Vorrat aktivieren. Nur sichere FODMAP-Mahlzeiten. Kein Experimentieren. Du brauchst jetzt Stabilität, keine neuen Rezepte.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Probiotika hochdosieren</div>
+      <div class="step-text">Wenn Kinder Antibiotika bekommen, leidet das Mikrobiom der ganzen Familie. Doppelte Probiotika-Dosis für 2 Wochen nach Antibiotika-Kur des Kindes.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Mikro-Momente priorisieren</div>
+      <div class="step-text">Auch wenn du pflegst: 4-7-8 Atemübung während das Kind schläft. Zwerchfellatmung dauert 2 Minuten. Dein Cortisol dankt es.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-title">Hilfe annehmen</div>
+      <div class="step-text">Wenn jemand fragt, ob er helfen kann: Ja sagen. Immer. Essen vorbeibringen lassen, Einkaufen lassen, das kranke Kind kurz übernehmen lassen. Kein schlechtes Gewissen.</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-label">Wenn du selbst krank wirst</div>
+    <div class="info-box-text">Grippe oder Magen-Darm-Infekt kombiniert mit Reizdarm: BRAT-Diät (Bananen, Reis, Apfelmus, Toast/GF) für 24–48h. Viel Wasser + Elektrolyte. Keine Versuche, trotzdem zu funktionieren. Dein Darm braucht jetzt vollständige Ruhe.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 29 – KAPITEL 7 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">7</div>
+  <div class="cb-label">Kapitel Sieben</div>
+  <div class="cb-title">Selbstfürsorge ohne Schuldgefühle</div>
+  <div class="cb-desc">Das schwierigste Kapitel für viele Mütter: sich selbst wichtig nehmen. Hier erfährst du, warum Selbstfürsorge keine Selbstsucht ist – sondern Notwendigkeit.</div>
+</div>
+
+<!-- ══ SEITE 30 – BEWEGUNG ALS MUTTER ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7</div>
+  <h2 class="page-title">Bewegung als Mutter – realistisch</h2>
+  <p class="page-intro">Du brauchst keine Stunde im Fitnessstudio. Bewegung, die in deinen Alltag passt, ist wirksamer als der perfekte Trainingsplan, den du nie umsetzt.</p>
+
+  <div class="micro-grid" style="margin-bottom:12px;">
+    <div class="micro-card">
+      <div class="micro-time">Täglich · 10 Min</div>
+      <div class="micro-title">Morgenspaziergang</div>
+      <div class="micro-text">Kind in den Buggy und los. 10 Min zügiges Gehen aktiviert den gastrokolischen Reflex (ideal für IBS-C), baut Cortisol ab und setzt Serotonin frei. Mit Kinderwagen = kein Babysitter nötig.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">3× pro Woche · 20 Min</div>
+      <div class="micro-title">Yoga-Video zuhause</div>
+      <div class="micro-text">Während das Kind schläft oder spielt. YouTube: „Yoga for IBS", „Gut Health Yoga". Keine Ausrüstung, keine Fahrt. Manche Mütter machen Yoga einfach mit den Kindern zusammen.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">2× pro Woche · 30 Min</div>
+      <div class="micro-title">Schwimmen allein</div>
+      <div class="micro-text">Die wertvollste Bewegungsform für Mütter mit Reizdarm: kein Impact, Atemarbeit, Stille. Als „Mutter-Auszeit" planen. Partner übernimmt die Kinder. Kein Verhandeln.</div>
+    </div>
+    <div class="micro-card">
+      <div class="micro-time">Täglich · 5 Min</div>
+      <div class="micro-title">Darm-Yoga-Sequenz</div>
+      <div class="micro-text">Apanasana + Dreher + Balasana: 5 Minuten, morgens oder abends. Massiert die Darmorgane, löst Gasansammlungen, reduziert Krämpfe. Kind kann mitmachen.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Die 10-Minuten-Regel</div>
+    <div class="tip-card-text">Wenn du nur 10 Minuten hast: Spaziergang. Immer. 10 Minuten tägliches Gehen verbessert Darmmotilität, senkt Cortisol und verbessert die Schlafqualität messbar. Kein Aufwand, maximale Wirkung.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 31 – GRENZEN SETZEN ════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7</div>
+  <h2 class="page-title">Grenzen setzen &amp; Schuldgefühle überwinden</h2>
+  <p class="page-intro">Dein Reizdarm verschlimmert sich, wenn du immer sagst: „Kein Problem, ich schaffe das." Die Wahrheit ist: Du musst nicht alles schaffen. Und das ist keine Schwäche.</p>
+
+  <div style="background:var(--rose-light);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid rgba(138,74,106,0.15);">
+    <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--rose-dark);margin-bottom:10px;">Was passiert, wenn Mütter keine Grenzen setzen</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+      <div>→ Chronisch erhöhter Cortisolspiegel<br>→ Schlafentzug wird zur Normalität<br>→ Eigene Mahlzeiten werden ignoriert</div>
+      <div>→ Kein Raum für Recovery<br>→ Schuldgefühle bei Schub (= mehr Stress)<br>→ Darm-Schübe werden häufiger und stärker</div>
+    </div>
+  </div>
+
+  <h3>Grenzen setzen – konkrete Formulierungen</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0;">
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:11px 14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--rose);margin-bottom:3px;">Statt „Kein Problem, ich komme":</div>
+      <div style="font-size:11px;color:var(--forest);font-style:italic;">„Ich kann das leider nicht schaffen. Ich brauche heute etwas Ruhe."</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:11px 14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--rose);margin-bottom:3px;">Statt alles selbst zu machen:</div>
+      <div style="font-size:11px;color:var(--forest);font-style:italic;">„Kannst du heute die Kinder ins Bett bringen? Ich brauche 30 Minuten für mich."</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:11px 14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--rose);margin-bottom:3px;">Statt Schuldgefühlen beim Schub:</div>
+      <div style="font-size:11px;color:var(--forest);font-style:italic;">„Mein Körper braucht heute Ruhe. Das ist keine Entscheidung – das ist eine medizinische Notwendigkeit."</div>
+    </div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:11px 14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--rose);margin-bottom:3px;">Statt „Ich schaffe das schon irgendwie":</div>
+      <div style="font-size:11px;color:var(--forest);font-style:italic;">„Ich brauche heute Unterstützung. Kannst du übernehmen?"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 32 – DEIN NETZWERK AUFBAUEN ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7</div>
+  <h2 class="page-title">Dein Unterstützungsnetzwerk aufbauen</h2>
+  <p class="page-intro">Kein Mensch macht Mutterschaft allein – und kein Mensch managt chronische Erkrankung allein. Ein starkes Netzwerk ist keine Schwäche, sondern Überlebensstrategie.</p>
+
+  <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--rose-light);font-size:18px;">🤝</div>
+      <div>
+        <div class="phase-title">Die eingeweihte Person</div>
+        <div class="phase-text">Mindestens eine Person in deinem Leben muss wirklich verstehen, was Reizdarm bedeutet. Partner, beste Freundin, Schwester. Diese Person übernimmt ohne Erklärung, wenn du einen Schub hast.</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--sage-light);font-size:18px;">🩺</div>
+      <div>
+        <div class="phase-title">Dein medizinisches Team</div>
+        <div class="phase-text">Gastroenterologe + Hausarzt + idealerweise FODMAP-Ernährungsberaterin. Diese drei kennen dich und deine Situation. Regelmäßige Termine, nicht nur im Schub.</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--amber-light);font-size:18px;">💛</div>
+      <div>
+        <div class="phase-title">Online-Community</div>
+        <div class="phase-text">Andere Mütter mit Reizdarm verstehen dich sofort. vivoDarm Community, IBS-Gruppen auf Facebook, Reddit r/ibs. Erfahrungen teilen, Tipps bekommen, sich weniger allein fühlen.</div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge" style="background:var(--cream-dark);font-size:18px;">🧠</div>
+      <div>
+        <div class="phase-title">Psychologische Unterstützung</div>
+        <div class="phase-text">Gut-directed Hypnotherapy zeigt 70–80 % Symptomreduktion bei IBS. Kognitive Verhaltenstherapie für IBS ebenfalls evidenzbasiert. Keine Schwäche – sondern der klügste Schritt, den du machen kannst.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Du verdienst Unterstützung</div>
+    <div class="rose-box-text">Hilfe zu bitten ist nicht Schwäche. Es ist die reifste Form der Selbstfürsorge. Und es zeigt deinen Kindern, wie man sich um sich selbst kümmert – das wertvollste Vorbild, das du geben kannst.</div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 33 – HÄUFIGE FEHLER ═════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Häufige Fehler</div>
+  <h2 class="page-title">Die 6 größten Fehler von Müttern mit Reizdarm</h2>
+  <p class="page-intro">Diese Fehler machen fast alle – oft aus dem besten Motiv heraus. Das Erkennen ist der erste Schritt zur Veränderung.</p>
+  <div class="mistake-block">
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 1: Sich selbst immer zuletzt setzen</div>
+        <div class="mistake-text">Erst das Kind essen lassen, dann die Reste essen. Erst das Kind schlafen legen, dann schlafen. Dieser Reflex erschöpft dein Nervensystem täglich – und dein Darm ist der erste, der streikt.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 2: Schübe ignorieren und „durchhalten"</div>
+        <div class="mistake-text">Einen Schub mit Willenskraft zu überwältigen funktioniert nicht. Dein Darm braucht Ruhe, leichte Kost und Stressreduktion. Durchhalten verlängert den Schub um Tage.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 3: Koffein als einzige Energie-Strategie</div>
+        <div class="mistake-text">4 Tassen Kaffee nach einer schlechten Nacht stimulieren massiv die Darmperistaltik und erhöhen Cortisol. Bei IBS-D ist das ein Garant für einen schlechten Tag.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 4: Supplements vergessen</div>
+        <div class="mistake-text">Probiotika, Magnesium, Omega-3 – sie wirken nur bei täglicher Einnahme. „Manchmal wenn ich dran denke" reicht nicht. Feste Zeit etablieren: z.B. immer beim Frühstück.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 5: Kein Arzt mehr aufsuchen</div>
+        <div class="mistake-text">„Ich weiß ja, dass es Reizdarm ist" – aber Symptomveränderungen sollten immer ärztlich eingeschätzt werden. Besonders nach Geburten, bei neuen Symptomen oder anhaltender Verschlechterung.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 6: Alles alleine schaffen wollen</div>
+        <div class="mistake-text">Mütter mit Reizdarm, die Unterstützung ablehnen, haben häufiger und stärkere Schübe als jene, die ihr Netzwerk aktiv nutzen. Hilfe annehmen ist Teil der Therapie.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 34 – BONUS FAMILIENREZEPTE ══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus</div>
+  <h2 class="page-title">Familienrezepte – FODMAP-arm &amp; kinderfreundlich</h2>
+  <p class="page-intro">Diese drei Rezepte schmecken der ganzen Familie – kein doppeltes Kochen, kein Erklären.</p>
+
+  <div style="background:var(--rose-light);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;border:1px solid rgba(138,74,106,0.15);">
+    <span style="font-size:20px;">🍝</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Mamas Tomaten-Reispasta (4 Portionen)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Zubereitung 20 Min · Kinder-Liebling</div>
+    </div>
+  </div>
+  <div class="recipe-grid" style="margin-bottom:14px;">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--rose);">ZUTATEN</b><br>400 g Reisnudeln<br>400 g Rinderhack<br>2 Dosen Tomaten (stückig)<br>2 EL Knoblauchöl<br>1 TL Oregano<br>Salz, Parmesan</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Hack in Knoblauchöl anbraten, Tomaten dazu, 10 Min köcheln. Oregano, Salz. Pasta kochen. Fertig. Parmesan auf den Tisch – jeder nimmt selbst. Die Kinder merken keinen Unterschied zu normalem Spaghetti.</div>
+  </div>
+
+  <div style="background:var(--sage-light);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:20px;">🍲</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Hühnersuppe für alle (6 Portionen zum Einfrieren)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Zubereitung 40 Min · Grundrezept Woche</div>
+    </div>
+  </div>
+  <div class="recipe-grid" style="margin-bottom:14px;">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--rose);">ZUTATEN</b><br>1 kg Hühnerschenkel<br>2 Karotten<br>2 Kartoffeln<br>1 Zucchini<br>1 TL Salz<br>1 Lorbeerblatt<br>Glasnudeln optional</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Alles in einen großen Topf, mit Wasser bedecken, 35 Min köcheln. Huhn herausnehmen, Fleisch zupfen, zurück in die Suppe. In Portionen einfrieren. Dein Notfallessen für schlechte Tage.</div>
+  </div>
+
+  <div style="background:var(--amber-light);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:20px;">🥕</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Bunter Ofen-Lachs mit Gemüse (4 Portionen)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Zubereitung 5 Min aktiv · 20 Min Ofen</div>
+    </div>
+  </div>
+  <div class="recipe-grid">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--rose);">ZUTATEN</b><br>4 Lachsfilets<br>2 Karotten (in Scheiben)<br>2 Zucchini (gewürfelt)<br>1 rote Paprika<br>2 EL Olivenöl<br>Zitrone, Salz, Dill</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Gemüse auf Blech, Lachs darauf, alles mit Olivenöl beträufeln, würzen. 200°C, 20 Min. Fertig. Kinder nehmen gern Ketchup dazu (du lässt ihn weg). Kaum Abwasch.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 35 – WOCHENPLAN ══════════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Wochenplan</div>
+  <h2 class="page-title">Dein Mutter-Wochen-Mahlzeitenplan</h2>
+  <p class="page-intro">Ein realistischer Plan für eine typische Familienwoche – mit Meal-Prep-Tag Sonntag als Fundament.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--cream-border);">☀️ Montag</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.7;">🌅 <b>Früh:</b> Haferflocken + Banane<br>🥗 <b>Mittag:</b> Reisbowl (Meal Prep)<br>🍝 <b>Abend:</b> Reispasta mit Hack</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--cream-border);">☀️ Dienstag</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.7;">🌅 <b>Früh:</b> Reiswaffel + Erdnussbutter<br>🥗 <b>Mittag:</b> Hühnersuppe (Tiefkühl)<br>🍽️ <b>Abend:</b> Rührei-Reis-Bowl</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--cream-border);">☀️ Mittwoch</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.7;">🌅 <b>Früh:</b> Laktosefreier Joghurt + Blaubeeren<br>🥗 <b>Mittag:</b> Reisbowl (Meal Prep)<br>🐟 <b>Abend:</b> Ofen-Lachs mit Gemüse</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--cream-border);">☀️ Donnerstag</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.7;">🌅 <b>Früh:</b> GF-Toast + Ei<br>🥗 <b>Mittag:</b> Hühnersuppe (Rest)<br>🥚 <b>Abend:</b> Frittata aus dem Ofen</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--cream-border);">☀️ Freitag</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.7;">🌅 <b>Früh:</b> Bananen-Smoothie<br>🥗 <b>Mittag:</b> Reisbowl mit Gemüse<br>🍕 <b>Abend:</b> GF-Pizza selbstgemacht</div>
+    </div>
+    <div style="background:var(--rose-light);border-radius:10px;border:1px solid rgba(138,74,106,0.15);padding:12px 14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(138,74,106,0.2);">🌸 Wochenende</div>
+      <div style="font-size:10px;color:var(--text-body);line-height:1.7;">☕ <b>Brunch:</b> Gemeinsam kochen<br>🥘 <b>Mittag:</b> Familienessen (flexibel)<br>🛒 <b>Sonntag:</b> Meal Prep + Einkauf</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 36 – NOTFALLPLAN SCHLECHTE TAGE ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Notfallplan</div>
+  <h2 class="page-title">Mein Notfallplan für schlechte Tage</h2>
+  <p class="page-intro">Wenn der Schub kommt und die Kinder trotzdem versorgt werden müssen – dieser Plan funktioniert auch an deinen schlechtesten Tagen.</p>
+
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+    <div style="background:white;border-radius:10px;border:2px solid var(--rose-light);padding:13px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;">🔴 Akuter Schub – Was jetzt gilt</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:10px;color:var(--text-body);line-height:1.6;">
+        <div>✓ Tiefkühlsuppe auftauen (dein Essen)<br>✓ Kinder-Notessen: Reiswaffeln + Banane<br>✓ Medikamente nehmen (Buscopan / Loperamid)<br>✓ Wärmflasche auf den Bauch</div>
+        <div>✓ Hilfe rufen (die eingeweihte Person)<br>✓ Kinder-TV erlauben (kein schlechtes Gewissen!)<br>✓ Alle Termine absagen<br>✓ Liegen, atmen, nicht funktionieren</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--amber-light);padding:13px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--amber-dark);margin-bottom:6px;">🟡 Schlechter Tag – Minimum-Modus</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:10px;color:var(--text-body);line-height:1.6;">
+        <div>✓ Nur sichere Lebensmittel<br>✓ Kein Sport (nur Spaziergang wenn möglich)<br>✓ Alle nicht-dringlichen Aufgaben verschieben</div>
+        <div>✓ 20-Min-Nickerchen wenn Kind schläft<br>✓ Supplements nicht vergessen<br>✓ Früh ins Bett</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--sage-light);padding:13px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--sage-dark);margin-bottom:6px;">🟢 Tag nach dem Schub – Sanfter Aufbau</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:10px;color:var(--text-body);line-height:1.6;">
+        <div>✓ BRAT-Diät (Banane, Reis, Apfelmus, Toast GF)<br>✓ Viel Wasser + Elektrolyte<br>✓ Probiotika</div>
+        <div>✓ Sanfte Bewegung (10 Min Spaziergang)<br>✓ Magnesium abends<br>✓ Frühes Abendessen und früh ins Bett</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rose-box">
+    <div class="rose-box-label">Kinder-Notfall-Kühlschrankplan</div>
+    <div class="rose-box-text">Immer vorrätig für deine Kinder an deinen schlechten Tagen: Reiswaffeln · Bananenchips · Nusskernmischung · laktosefreier Joghurt · GF-Cracker · Erdnussbutter · Fruchtmus (ohne Zucker) · Käsescheiben. Das reicht für einen Tag, während du dich erholst.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 37 – TAGEBUCH-VORLAGE ═══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Vorlage</div>
+  <h2 class="page-title">Mein Mutter-Wochen-Tagebuch</h2>
+  <p class="page-intro" style="margin-bottom:10px;padding-bottom:10px;">Nur 3 Minuten pro Tag – dieser Mini-Check-in hilft dir, Muster zu erkennen und dich selbst nicht zu vergessen.</p>
+
+  <table class="tracker-table" style="font-size:9.5px;">
+    <thead>
+      <tr>
+        <th style="width:50px;">Tag</th>
+        <th>Schlaf (h)</th>
+        <th>Darm-Symptome (1–5)</th>
+        <th>Stress-Level (1–5)</th>
+        <th>Gegessen (kurz)</th>
+        <th>Für mich getan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="height:26px;font-weight:600;">Mo</td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:26px;font-weight:600;">Di</td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:26px;font-weight:600;">Mi</td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:26px;font-weight:600;">Do</td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:26px;font-weight:600;">Fr</td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:26px;font-weight:600;">Sa</td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:26px;font-weight:600;">So</td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:10px;background:var(--rose-light);border-radius:8px;padding:11px 14px;border:1px solid rgba(138,74,106,0.15);">
+    <div style="font-size:10px;font-weight:700;color:var(--rose-dark);margin-bottom:6px;">Meine Wochenreflexion</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px;color:var(--text-medium);">
+      <div>Was hat meinen Darm diese Woche ruhig gehalten: ________________</div>
+      <div>Was hat einen Schub ausgelöst: ________________</div>
+      <div>Mein schönster Moment diese Woche: ________________</div>
+      <div>Was ich nächste Woche anders mache: ________________</div>
+    </div>
+  </div>
+
+  <div style="margin-top:10px;background:var(--cream-dark);border-radius:8px;padding:10px 14px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Meine 3 Dinge, die gut gelaufen sind diese Woche</div>
+    <div style="font-size:10px;color:var(--text-medium);line-height:2;">1. _______________________________________________<br>2. _______________________________________________<br>3. _______________________________________________</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 38 – RESSOURCEN & APPS ═════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Ressourcen</div>
+  <h2 class="page-title">Deine besten Helfer im Mutteralltag</h2>
+  <p class="page-intro">Diese Apps, Tools und Anlaufstellen machen deinen Alltag als Mutter mit Reizdarm leichter.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">📱</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Monash FODMAP App</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">5.000+ Lebensmittel mit FODMAP-Werten. Beim Einkaufen live prüfen. Familiengerichte anpassen. Unverzichtbar.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · ~10 €</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">🚻</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Flush – Toilet Finder</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">200.000+ Toiletten weltweit. Für Ausflüge mit Kindern vorher scannen. Offline nutzbar.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · Kostenlos</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">🧘</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Insight Timer</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Kostenlose Meditationen, Atemübungen. Viele Kurzformate (3–5 Min) perfekt für Mutterpausen.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · Kostenlos</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">🌿</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">FODMAP Friendly App</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Alternative zu Monash, oft mit anderen Lebensmitteln. Besonders für Fertigprodukte und internationale Lebensmittel hilfreich.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · Kostenlos</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">🩺</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Doctolib / Jameda</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Gastroenterologen und FODMAP-Ernährungsberaterinnen in deiner Nähe finden. Online-Termine sparen Zeit.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">doctolib.de · Kostenlos</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">💛</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">vivoDarm Community</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Andere Mütter mit Reizdarm verstehen dich sofort. Tipps, Rezepte, gegenseitige Unterstützung ohne Erklärungen.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">vivodarm.de · Community</div>
+    </div>
+  </div>
+
+  <div class="rose-box" style="margin-top:0;">
+    <div class="rose-box-label">Professionelle Unterstützung suchen</div>
+    <div class="rose-box-text">Dein Recht: eine Gastroenterologin, die Mutterschaft und IBS zusammen denkt. Suchbegriff: „FODMAP-Ernährungsberaterin" + deine Stadt. Viele Krankenkassen übernehmen Ernährungsberatung.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 39 – BRIEF AN MICH SELBST ══════════════════════ -->
+<div class="page" style="background:var(--rose-light);padding:60px 68px;">
+  <div style="max-width:580px;margin:0 auto;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:20px;">Vorlage</div>
+    <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);line-height:1.35;margin-bottom:20px;">Brief an mich selbst – für schlechte Tage</div>
+    <p style="font-size:12px;color:var(--text-medium);margin-bottom:16px;font-style:italic;">Fülle diesen Brief aus, wenn es dir gut geht. Lies ihn, wenn du dich schlecht fühlst.</p>
+    <div style="background:white;border-radius:12px;padding:22px 24px;border:1px solid rgba(138,74,106,0.15);">
+      <p style="font-size:12px;color:var(--text-body);line-height:1.8;margin-bottom:12px;">Liebe _______________________,</p>
+      <p style="font-size:12px;color:var(--text-body);line-height:1.8;margin-bottom:16px;">wenn du diesen Brief liest, hast du gerade einen schweren Tag. Das ist in Ordnung. Du kämpfst täglich gegen etwas, das die meisten Menschen nicht sehen. Das macht dich nicht schwächer – es macht dich stärker.</p>
+      <p style="font-size:12px;color:var(--text-medium);margin-bottom:6px;">Was mir hilft, wenn alles zu viel wird:</p>
+      <div style="font-size:12px;color:var(--text-body);line-height:2.2;border-bottom:1px solid var(--cream-border);margin-bottom:12px;">
+        1. _______________________________________<br>
+        2. _______________________________________<br>
+        3. _______________________________________
+      </div>
+      <p style="font-size:12px;color:var(--text-medium);margin-bottom:6px;">Die Person, die ich jetzt anrufen kann:</p>
+      <div style="font-size:12px;color:var(--text-body);line-height:2.2;border-bottom:1px solid var(--cream-border);margin-bottom:12px;">_______________________________________</div>
+      <p style="font-size:12px;color:var(--text-medium);margin-bottom:6px;">Was ich an mir bewundere:</p>
+      <div style="font-size:12px;color:var(--text-body);line-height:2.2;margin-bottom:16px;">_______________________________________</div>
+      <p style="font-size:12px;color:var(--text-body);line-height:1.8;">Du bist eine gute Mutter. Nicht obwohl du Reizdarm hast. Auch mit ihm.</p>
+      <p style="font-size:12px;color:var(--rose-dark);margin-top:16px;font-style:italic;">In Liebe, _______________________</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 40 – CLOSING PAGE ═══════════════════════════════ -->
+<div class="page closing-page">
+  <div style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;opacity:0.18;">
+    <svg viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="400" cy="560" r="280" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <circle cx="400" cy="560" r="200" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+      <path d="M400,360 Q460,310 420,260 Q360,310 400,360Z" fill="rgba(255,255,255,0.6)"/>
+      <path d="M400,360 Q340,310 380,260 Q440,310 400,360Z" fill="rgba(255,255,255,0.4)"/>
+      <path d="M250,500 Q310,450 270,400 Q210,450 250,500Z" fill="rgba(255,255,255,0.4)"/>
+      <path d="M550,620 Q610,570 570,520 Q510,570 550,620Z" fill="rgba(255,255,255,0.4)"/>
+    </svg>
+  </div>
+  <div class="closing-content">
+    <div class="closing-label">Du bist nicht allein</div>
+    <h1 class="closing-title">Du bist eine<br>gute Mutter.</h1>
+    <p class="closing-subtitle">Auch an den Tagen, an denen du das selbst nicht glaubst. Auch wenn dein Darm streikt. Auch wenn du nur das Minimum schaffst. Gut genug ist gut genug – und du bist mehr als das.</p>
+
+    <div style="display:flex;gap:16px;justify-content:center;margin:20px 0;flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">💛</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Für dich sorgen</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">🌿</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Deinen Darm verstehen</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">🤝</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Unterstützung holen</div>
+      </div>
+    </div>
+
+    <div class="info-box" style="max-width:480px;margin:0 auto 20px;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">
+      <div class="info-box-label" style="color:rgba(255,255,255,0.9);">Medizinischer Hinweis</div>
+      <div class="info-box-text" style="color:rgba(255,255,255,0.72);">Dieser Ratgeber dient der allgemeinen Information und ersetzt keine individuelle ärztliche Beratung. Bei anhaltenden oder starken Beschwerden – besonders in Schwangerschaft und Stillzeit – wende dich bitte an deinen Arzt.</div>
+    </div>
+
+    <div class="closing-logo">vivoDarm</div>
+    <div style="font-size:10px;color:rgba(255,255,255,0.45);margin-top:4px;">© vivoDarm · Reizdarm &amp; Mutter sein · Alle Rechte vorbehalten</div>
+  </div>
+</div>
+
+
+<script>
+(function(KEY){
+  var n=0;
+  function gid(el){if(!el.dataset.iid)el.dataset.iid='i'+(n++);return el.dataset.iid;}
+
+  document.querySelectorAll('td').forEach(function(td){
+    if(td.children.length)return;
+    var t=td.innerText.trim();
+    var isEmpty=t===''||t===' ';
+    var isUnderscore=t.includes('_')&&!/[a-zA-Z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df]/.test(t);
+    var isSymbol=/^[\s\u2191\u2193=\/\u00b7]+$/.test(t)&&t.length>0;
+    if(isEmpty||isUnderscore||isSymbol){
+      td.contentEditable='true';
+      td.innerText='';
+      td.dataset.ph='\u2026';
+      gid(td);
+    }
+  });
+
+  document.querySelectorAll('div,p').forEach(function(el){
+    if(el.dataset.iid||el.getAttribute('contenteditable'))return;
+    var childEls=[].slice.call(el.children).filter(function(c){return c.tagName!=='BR';});
+    if(childEls.length)return;
+    var text=el.innerText.trim();
+    if(text.length<3||text.length>600)return;
+    if(!text.includes('__'))return;
+    el.contentEditable='true';
+    el.dataset.ph='Hier eingeben\u2026';
+    gid(el);
+    var ratio=(text.match(/_/g)||[]).length/Math.max(text.replace(/\n/g,'').length,1);
+    if(ratio>0.55)el.innerHTML='';
+  });
+
+  document.querySelectorAll('.check-box').forEach(function(cb,i){
+    cb.dataset.iid='cb'+i;
+    cb.addEventListener('click',function(){cb.classList.toggle('checked');save();});
+  });
+
+  function save(){
+    var s={};
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      if(el.getAttribute('contenteditable'))s[el.dataset.iid]=el.innerText;
+      else s[el.dataset.iid]=el.classList.contains('checked')?'1':'';
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  }
+  function load(){
+    var s;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+    if(!s)return;
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      var v=s[el.dataset.iid];
+      if(!v)return;
+      if(el.getAttribute('contenteditable'))el.innerText=v;
+      else if(v==='1')el.classList.add('checked');
+    });
+  }
+
+  document.addEventListener('input',function(e){if(e.target.dataset.iid)save();});
+  document.addEventListener('keydown',function(e){
+    if(!document.activeElement.dataset.iid)return;
+    if(e.key==='Enter'&&document.activeElement.tagName==='TD')e.preventDefault();
+    if(e.key==='Tab'){
+      e.preventDefault();
+      var all=[].slice.call(document.querySelectorAll('[data-iid][contenteditable]'));
+      var next=all[all.indexOf(document.activeElement)+(e.shiftKey?-1:1)];
+      if(next)next.focus();
+    }
+  });
+  document.addEventListener('paste',function(e){
+    if(!e.target.dataset.iid)return;
+    e.preventDefault();
+    document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));
+  });
+
+  load();
+})('vd_mutter_v1');
+</script>
+</body>
+</html>

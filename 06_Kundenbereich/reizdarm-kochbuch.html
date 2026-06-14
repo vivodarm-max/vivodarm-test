@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reizdarm Kochbuch – vivoDarm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#e8e4df;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;gap:24px;padding:32px 0;}
+
+:root{
+  --forest:#2c4a2e; --sage-dark:#4a7c5f; --sage-mid:#6a9e7f;
+  --sage-light:#eaf3ee; --sage-bg:#f5f9f6; --sage-text:#3a6b4f;
+  --cream:#faf8f5; --cream-dark:#f2ede6; --cream-border:#e8e0d6;
+  --amber:#c8842a; --amber-light:#fdf0e0; --amber-dark:#8a5a1a;
+  --text-dark:#1a2e1f; --text-body:#2d4a35; --text-medium:#5a7a60;
+  --text-muted:#7a9a80; --sage-muted:#8aaa90;
+  --spice:#8a3a20; --spice-light:#faeae4;
+}
+
+.page{width:794px;min-height:1123px;max-height:1123px;overflow:hidden;position:relative;background:var(--cream);box-shadow:0 4px 24px rgba(0,0,0,0.12);}
+.content-page{padding:50px 58px 46px;}
+.chapter-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;}
+.page-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:9px;}
+.page-intro{font-size:11.5px;line-height:1.7;color:var(--text-medium);margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid var(--cream-border);}
+
+/* COVER */
+.cover-page{background:linear-gradient(155deg,#1e3a20 0%,var(--forest) 50%,#3a5c2e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cover-deco{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:16px;position:relative;z-index:1;}
+.cover-title{font-family:'Playfair Display',serif;font-size:58px;font-weight:700;line-height:1.1;color:white;margin-bottom:10px;position:relative;z-index:1;}
+.cover-title em{font-style:italic;color:rgba(255,255,255,0.7);}
+.cover-sub{font-size:14px;color:rgba(255,255,255,0.6);max-width:420px;line-height:1.65;margin-bottom:36px;position:relative;z-index:1;}
+.cover-div{width:60px;height:2px;background:rgba(255,255,255,0.25);margin:0 auto 32px;position:relative;z-index:1;}
+.cover-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.cover-pill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);}
+.cover-logo{position:absolute;bottom:36px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:2px;z-index:1;}
+
+/* CHAPTER BREAK */
+.chapter-break{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cb-number{font-size:110px;font-weight:700;color:rgba(255,255,255,0.07);position:absolute;top:24px;left:50%;transform:translateX(-50%);line-height:1;font-family:'Playfair Display',serif;}
+.cb-label{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px;position:relative;z-index:1;}
+.cb-emoji{font-size:40px;margin-bottom:14px;position:relative;z-index:1;}
+.cb-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:white;line-height:1.2;max-width:480px;position:relative;z-index:1;}
+.cb-desc{font-size:12px;color:rgba(255,255,255,0.6);margin-top:14px;max-width:380px;line-height:1.6;position:relative;z-index:1;}
+.cb-recipes{display:flex;gap:10px;margin-top:24px;position:relative;z-index:1;}
+.cb-recipe-pill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:10px;color:rgba(255,255,255,0.7);}
+
+/* CLOSING */
+.closing-page{background:linear-gradient(155deg,#1e3a20 0%,var(--forest) 50%,#3a5c2e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.closing-content{position:relative;z-index:1;padding:56px;}
+.closing-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:3px;}
+
+/* RECIPE PAGE */
+.recipe-page{padding:44px 56px 40px;}
+.recipe-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:6px;}
+.recipe-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:6px;}
+.recipe-desc{font-size:11.5px;line-height:1.65;color:var(--text-medium);margin-bottom:12px;}
+.recipe-meta{display:flex;gap:10px;margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid var(--cream-border);}
+.meta-badge{background:var(--sage-light);border-radius:8px;padding:7px 13px;text-align:center;}
+.meta-badge-val{font-size:13px;font-weight:700;color:var(--forest);}
+.meta-badge-label{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
+.recipe-body{display:grid;grid-template-columns:200px 1fr;gap:20px;}
+.ingredient-box{background:var(--cream-dark);border-radius:10px;padding:14px 16px;}
+.ingredient-box-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:8px;}
+.ingredient{font-size:11px;line-height:2;color:var(--text-body);display:flex;align-items:baseline;gap:6px;}
+.ingredient::before{content:"·";color:var(--sage-mid);font-size:14px;flex-shrink:0;}
+.instruction-box{}
+.instruction-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:8px;}
+.instruction-step{display:grid;grid-template-columns:24px 1fr;gap:8px;margin-bottom:8px;align-items:start;}
+.step-dot{width:22px;height:22px;border-radius:50%;background:var(--forest);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.step-desc{font-size:11px;line-height:1.6;color:var(--text-body);}
+.recipe-tip{background:var(--sage-light);border-radius:8px;border-left:3px solid var(--sage-dark);padding:9px 13px;margin-top:10px;}
+.recipe-tip-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:3px;}
+.recipe-tip-text{font-size:10.5px;line-height:1.55;color:var(--text-body);}
+
+/* TWO-RECIPE PAGE (for shorter recipes side by side) */
+.two-recipe{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;}
+.mini-recipe{background:white;border-radius:12px;border:1px solid var(--cream-border);padding:14px 16px;}
+.mini-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--forest);margin-bottom:4px;}
+.mini-meta{font-size:9.5px;color:var(--text-muted);margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--cream-border);}
+.mini-ingredients{font-size:10px;line-height:1.8;color:var(--text-body);margin-bottom:7px;}
+.mini-steps{font-size:10px;line-height:1.65;color:var(--text-muted);}
+
+/* INFO / TIP BOXES */
+.tip-card{background:var(--sage-light);border-radius:10px;border-left:4px solid var(--sage-dark);padding:11px 15px;margin:10px 0;}
+.tip-card-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:4px;}
+.tip-card-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+.info-box{background:var(--cream-dark);border-radius:10px;border:1px solid var(--cream-border);padding:13px 17px;margin:10px 0;}
+.info-box-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:5px;}
+.info-box-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+.spice-box{background:var(--spice-light);border-radius:10px;border:1px solid rgba(138,58,32,0.18);padding:11px 15px;margin:10px 0;}
+.spice-box-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spice);margin-bottom:4px;}
+.spice-box-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+
+/* AMPEL TABLE */
+.ampel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0;}
+.ampel-col{border-radius:10px;padding:13px 14px;}
+.ampel-col.green{background:#e8f5ec;border:1px solid #a8d5b5;}
+.ampel-col.amber{background:var(--amber-light);border:1px solid rgba(200,132,42,0.25);}
+.ampel-col.red{background:#fdecea;border:1px solid rgba(192,57,43,0.2);}
+.ampel-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid rgba(0,0,0,0.07);}
+.ampel-col.green .ampel-title{color:#2d7a4f;}
+.ampel-col.amber .ampel-title{color:var(--amber-dark);}
+.ampel-col.red .ampel-title{color:#c0392b;}
+.ampel-item{font-size:10.5px;line-height:1.85;color:var(--text-body);}
+
+/* CHECKLIST */
+.checklist-item{font-size:10.5px;line-height:1.8;color:var(--text-body);display:flex;align-items:center;gap:7px;}
+.check-box{width:12px;height:12px;border:1.5px solid var(--sage-mid);border-radius:3px;flex-shrink:0;display:inline-block;}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;}
+.shop-cat{background:white;border-radius:8px;border:1px solid var(--cream-border);padding:11px 14px;}
+.shop-cat-title{font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--cream-border);}
+
+/* WOCHENPLAN */
+.week-row{display:grid;grid-template-columns:60px 1fr 1fr 1fr;gap:6px;margin-bottom:5px;align-items:center;}
+.week-day-label{font-size:10px;font-weight:700;color:var(--forest);}
+.week-cell{background:white;border-radius:6px;border:1px solid var(--cream-border);padding:5px 9px;font-size:9.5px;color:var(--text-body);min-height:28px;}
+.week-cell-header{background:var(--forest);color:white;border-radius:6px;padding:5px 9px;font-size:9.5px;font-weight:600;text-align:center;}
+
+/* ── INTERACTIVE ─────────────────────────────────── */
+.check-box{cursor:pointer;user-select:none;position:relative;}
+.check-box.checked{background:var(--forest) !important;border-color:var(--forest) !important;}
+.check-box.checked::after{content:'✓';color:white;font-size:9px;font-weight:700;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;}
+[contenteditable]{outline:none;cursor:text;}
+[contenteditable]:focus{background:rgba(74,124,95,0.07) !important;border-radius:3px;}
+[contenteditable]:empty::before{content:attr(data-ph);color:#bbb;font-style:italic;pointer-events:none;}
+.shop-line{display:flex;align-items:baseline;gap:5px;min-height:22px;}
+.shop-ck{cursor:pointer;flex-shrink:0;font-size:12px;line-height:1.8;}
+.shop-ck.done{color:var(--forest);}
+.shop-txt{flex:1;outline:none;border-bottom:1px solid var(--cream-border);font-size:9.5px;min-width:0;}
+.shop-txt:empty::before{content:'Eintragen…';color:#bbb;font-style:italic;pointer-events:none;}
+
+/* PRINT */
+@media print{
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+  html,body{display:block !important;background:white;padding:0;margin:0;width:100%;}
+  .page{position:relative;box-shadow:none;page-break-after:always;page-break-inside:avoid;break-after:page;break-inside:avoid;width:100%;height:100vh;min-height:100vh;max-height:100vh;overflow:hidden;}
+  [contenteditable]:empty::before{content:'';}
+  .shop-txt:empty::before{content:'';}
+  @page{size:A4;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SEITE 1 – COVER ════════════════════════════════════════ -->
+<div class="page cover-page">
+  <div class="cover-deco">
+    <svg viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="640" cy="220" r="230" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+      <circle cx="640" cy="220" r="160" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <circle cx="150" cy="900" r="200" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+      <path d="M100,350 Q170,270 150,190 Q80,270 100,350Z" fill="rgba(255,255,255,0.06)"/>
+      <path d="M100,350 Q30,270 50,190 Q120,270 100,350Z" fill="rgba(255,255,255,0.04)"/>
+      <path d="M694,720 Q764,640 744,560 Q674,640 694,720Z" fill="rgba(255,255,255,0.05)"/>
+      <path d="M694,720 Q624,640 644,560 Q714,640 694,720Z" fill="rgba(255,255,255,0.035)"/>
+      <circle cx="380" cy="880" r="2.5" fill="rgba(255,255,255,0.12)"/>
+      <circle cx="200" cy="650" r="2" fill="rgba(255,255,255,0.1)"/>
+      <circle cx="620" cy="500" r="3" fill="rgba(255,255,255,0.08)"/>
+    </svg>
+  </div>
+  <div class="cover-eyebrow">vivoDarm Premium Kochbuch</div>
+  <div class="cover-title">Das <em>Reizdarm</em><br>Kochbuch</div>
+  <div class="cover-sub">24 FODMAP-arme Rezepte für jeden Anlass – schnell, alltagstauglich und wirklich lecker</div>
+  <div class="cover-div"></div>
+  <div class="cover-pills">
+    <div class="cover-pill">40 Seiten</div>
+    <div class="cover-pill">24 Rezepte</div>
+    <div class="cover-pill">FODMAP-arm</div>
+    <div class="cover-pill">Gluten- &amp; laktosefrei möglich</div>
+  </div>
+  <div class="cover-logo">vivoDarm</div>
+</div>
+
+<!-- ══ SEITE 2 – ÜBER DIESES KOCHBUCH ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Einleitung</div>
+  <h2 class="page-title">Über dieses Kochbuch</h2>
+  <p class="page-intro">Essen mit Reizdarm soll nicht kompliziert sein. Dieses Kochbuch zeigt dir, wie du mit einfachen Zutaten und kurzen Zubereitungszeiten Mahlzeiten zauberst, die deinen Darm beruhigen – nicht aufwühlen.</p>
+
+  <p>Hinter jedem Rezept steckt eine klare Philosophie: <strong>FODMAP-arm, alltagstauglich, familienfreundlich.</strong> Keine exotischen Zutaten, die du im Bioladen suchen musst. Keine aufwendigen Techniken. Keine Rezepte, die länger als 30 Minuten dauern – außer wenn es sich lohnt.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:20px;margin-bottom:7px;">🌿</div>
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">7 Kapitel</div>
+      <div style="font-size:10.5px;line-height:1.55;color:var(--text-muted);">Frühstück · Suppen · Hauptgerichte · Salate · Snacks · Backen · Getränke</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:20px;margin-bottom:7px;">⏱</div>
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Schnell &amp; einfach</div>
+      <div style="font-size:10.5px;line-height:1.55;color:var(--text-muted);">Die meisten Rezepte sind in 20–30 Min fertig. Alle ohne Spezialkenntnisse umsetzbar.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:20px;margin-bottom:7px;">✅</div>
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">FODMAP-geprüft</div>
+      <div style="font-size:10.5px;line-height:1.55;color:var(--text-muted);">Alle Rezepte basieren auf der Monash University FODMAP-Datenbank und sind auf Verträglichkeit optimiert.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:20px;margin-bottom:7px;">🔄</div>
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Mit Variationen</div>
+      <div style="font-size:10.5px;line-height:1.55;color:var(--text-muted);">Jedes Rezept enthält Tipps zur Anpassung und Variationsmöglichkeiten für verschiedene Reizdarm-Typen.</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-label">Wichtiger Hinweis</div>
+    <div class="info-box-text">Portionsgrößen sind entscheidend. Viele Lebensmittel sind in kleinen Mengen FODMAP-arm, in großen Mengen jedoch problematisch. Die angegebenen Portionsgrößen in diesem Buch sind auf typische Verträglichkeit ausgerichtet. Deine individuelle Toleranz kann abweichen.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 3 – INHALTSVERZEICHNIS ══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Überblick</div>
+  <h2 class="page-title">Inhaltsverzeichnis</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--forest);border-radius:8px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">🌅 Kapitel 1 · Frühstück</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 5–8</span>
+    </div>
+    <div style="padding:7px 14px 9px;background:var(--sage-light);border-radius:8px;font-size:11px;color:var(--text-body);">Overnight Oats 3 Arten · Darm-Power-Porridge · Bananen-Pfannkuchen</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:3px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">🍲 Kapitel 2 · Suppen &amp; Eintöpfe</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 9–12</span>
+    </div>
+    <div style="padding:7px 14px 9px;background:var(--sage-light);border-radius:8px;font-size:11px;color:var(--text-body);">Goldene Hühnersuppe · Karotten-Ingwer-Suppe · Zucchini-Cremesuppe</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:3px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">🍽️ Kapitel 3 · Hauptgerichte</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 13–20</span>
+    </div>
+    <div style="padding:7px 14px 9px;background:var(--sage-light);border-radius:8px;font-size:11px;color:var(--text-body);">Lachs mit Süßkartoffel · Hähnchen-Bowl · Reispasta Bolognese · Tofu-Wok · Ofen-Hähnchen · Lachs-Teriyaki</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:3px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">🥗 Kapitel 4 · Salate &amp; leichte Kost</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 21–23</span>
+    </div>
+    <div style="padding:7px 14px 9px;background:var(--sage-light);border-radius:8px;font-size:11px;color:var(--text-body);">Gurken-Radieschen-Salat · Quinoa-Lachs-Bowl · Warmer Spinat-Kartoffel-Salat</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:3px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">🥜 Kapitel 5 · Snacks &amp; Dips</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 24–27</span>
+    </div>
+    <div style="padding:7px 14px 9px;background:var(--sage-light);border-radius:8px;font-size:11px;color:var(--text-body);">Erdnussbutter-Power-Balls · Energie-Riegel · Karotten-Ingwer-Dip</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:3px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">🧁 Kapitel 6 · Süßes &amp; Backen</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 28–31</span>
+    </div>
+    <div style="padding:7px 14px 9px;background:var(--sage-light);border-radius:8px;font-size:11px;color:var(--text-body);">Darm-Bananenbrot · Schoko-Kokos-Bällchen · Blaubeermuffins GF</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:3px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">🍵 Kapitel 7 · Getränke &amp; Tees</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 32–35</span>
+    </div>
+    <div style="padding:7px 14px 9px;background:var(--sage-light);border-radius:8px;font-size:11px;color:var(--text-body);">Ingwer-Zitronentee · Darm-Smoothie · Goldene Kurkuma-Milch</div>
+    <div style="padding:7px 14px 9px;background:var(--cream-dark);border-radius:8px;margin-top:3px;display:flex;justify-content:space-between;font-size:11px;color:var(--text-body);">
+      <span style="font-weight:600;">Extras: FODMAP-Ampel · Küchenhelfer · Wochenplan · Einkaufsliste</span>
+      <span style="color:var(--text-muted);">Seiten 36–40</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 4 – FODMAP EINFACH ERKLÄRT ══════════════════════ -->
+<div class="page" style="background:var(--sage-light);padding:64px 64px;">
+  <div style="max-width:580px;margin:0 auto;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:18px;">Das Wichtigste zuerst</div>
+    <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--forest);line-height:1.3;margin-bottom:18px;">FODMAP –<br>was steckt dahinter?</div>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:14px;"><strong>FODMAP</strong> steht für fermentierbare Oligosaccharide, Disaccharide, Monosaccharide und Polyole – kurz: bestimmte Zuckermoleküle, die im Dünndarm schlecht aufgenommen werden und im Dickdarm von Bakterien vergoren werden. Das produziert Gas und zieht Wasser in den Darm.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;">
+      <div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid var(--cream-border);">
+        <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;">Was FODMAPs auslösen</div>
+        <div style="font-size:10.5px;color:var(--text-body);line-height:1.7;">Blähungen · Bauchkrämpfe<br>Durchfall · Verstopfung<br>Bauchschmerzen · Übelkeit</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid var(--cream-border);">
+        <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;">Häufige FODMAP-Quellen</div>
+        <div style="font-size:10.5px;color:var(--text-body);line-height:1.7;">Zwiebeln · Knoblauch<br>Weizenprodukte · Milchzucker<br>Äpfel · Hülsenfrüchte</div>
+      </div>
+    </div>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:16px;">Die gute Nachricht: <strong>FODMAP-arme Ernährung muss nicht restriktiv sein.</strong> Dieses Kochbuch zeigt dir, dass du trotzdem vielfältig, lecker und sättigend essen kannst.</p>
+    <div style="border-left:3px solid var(--sage-dark);padding-left:18px;">
+      <p style="font-size:12px;font-style:italic;color:var(--sage-text);line-height:1.7;">"Kochen mit Reizdarm bedeutet nicht, auf Genuss zu verzichten. Es bedeutet, klüger einzukaufen und klüger zu würzen."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 5 – KAPITEL 1 BREAK: FRÜHSTÜCK ══════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,var(--forest) 0%,#3a6040 100%);">
+  <div class="cb-number">1</div>
+  <div class="cb-emoji">🌅</div>
+  <div class="cb-label">Kapitel Eins</div>
+  <div class="cb-title">Frühstück</div>
+  <div class="cb-desc">Der beste Start in den Tag – mit Mahlzeiten, die deinen Darm sanft aufwecken statt aufwühlen.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">Overnight Oats</div>
+    <div class="cb-recipe-pill">Porridge</div>
+    <div class="cb-recipe-pill">Pfannkuchen</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 6 – OVERNIGHT OATS 3 ARTEN ══════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Frühstück · Rezept 1</div>
+  <div class="recipe-title">Overnight Oats – 3 darmfreundliche Arten</div>
+  <div class="recipe-desc">Die Wunderwaffe für beschäftigte Morgen: abends 5 Minuten, morgens ein fertiges Frühstück. Alle drei Varianten sind FODMAP-arm und halten bis zu 3 Tage im Kühlschrank.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">5 Min</div><div class="meta-badge-label">Vorbereitung</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">1 Portion</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★★☆</div><div class="meta-badge-label">Einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">GF · LF</div><div class="meta-badge-label">Optionen</div></div>
+  </div>
+
+  <div class="two-recipe" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="mini-recipe">
+      <div class="mini-title">🫐 Blaubeer-Classic</div>
+      <div class="mini-meta">Lieblings-Variante für jeden Tag</div>
+      <div class="mini-ingredients">
+        60 g GF Haferflocken<br>
+        180 ml laktosefreie Milch<br>
+        1 EL Chiasamen<br>
+        1 TL Ahornsirup<br>
+        80 g Blaubeeren<br>
+        15 g Walnüsse
+      </div>
+      <div class="mini-steps">Alles außer Blaubeeren mischen. Kalt stellen. Morgens mit Blaubeeren toppen.</div>
+    </div>
+    <div class="mini-recipe">
+      <div class="mini-title">🍌 Bananen-Erdnuss</div>
+      <div class="mini-meta">Extra Sättigung fürs Training</div>
+      <div class="mini-ingredients">
+        60 g GF Haferflocken<br>
+        180 ml laktosefreie Milch<br>
+        1 TL Kakaopulver<br>
+        1 EL Erdnussbutter<br>
+        ½ Banane (in Scheiben)<br>
+        1 TL Ahornsirup
+      </div>
+      <div class="mini-steps">Haferflocken, Milch, Kakao, Ahornsirup vermengen. Kalt stellen. Morgens Erdnussbutter und Banane drauf.</div>
+    </div>
+    <div class="mini-recipe">
+      <div class="mini-title">🍓 Erdbeer-Vanille</div>
+      <div class="mini-meta">Leicht und erfrischend</div>
+      <div class="mini-ingredients">
+        60 g GF Haferflocken<br>
+        170 ml laktosefreier Joghurt<br>
+        2 EL Wasser<br>
+        ½ TL Vanille (gemahlen)<br>
+        80 g Erdbeeren<br>
+        1 TL Ahornsirup
+      </div>
+      <div class="mini-steps">Haferflocken mit Joghurt, Wasser, Vanille mischen. Kalt stellen. Morgens mit Erdbeeren und Sirup.</div>
+    </div>
+  </div>
+
+  <div class="recipe-tip">
+    <div class="recipe-tip-label">FODMAP-Tipp</div>
+    <div class="recipe-tip-text">Blaubeeren und Erdbeeren sind in Portionen bis 100 g FODMAP-arm. Himbeeren und Kiwi ebenfalls gute Alternativen. Äpfel, Birnen und Mango hingegen meiden.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 7 – DARM-POWER-PORRIDGE ════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Frühstück · Rezept 2</div>
+  <div class="recipe-title">Darm-Power-Porridge</div>
+  <div class="recipe-desc">Warmes Frühstück für Herbst und Winter – beruhigt den Darm durch Wärme und liefert gleichzeitig prebiotische Ballaststoffe aus dem Hafer.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">10 Min</div><div class="meta-badge-label">Gesamt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">2 Portionen</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★☆☆</div><div class="meta-badge-label">Sehr einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">GF möglich</div><div class="meta-badge-label">Option</div></div>
+  </div>
+  <div class="recipe-body">
+    <div class="ingredient-box">
+      <div class="ingredient-box-title">Zutaten</div>
+      <div class="ingredient">120 g GF Haferflocken</div>
+      <div class="ingredient">400 ml laktosefreie Milch</div>
+      <div class="ingredient">100 ml Wasser</div>
+      <div class="ingredient">1 reife Banane</div>
+      <div class="ingredient">1 EL Chiasamen</div>
+      <div class="ingredient">1 Prise Zimt</div>
+      <div class="ingredient">1 Prise Salz</div>
+      <div class="ingredient" style="margin-top:8px;font-style:italic;color:var(--text-muted);">Topping nach Wahl:</div>
+      <div class="ingredient">Walnüsse oder Macadamia</div>
+      <div class="ingredient">Blaubeeren oder Erdbeeren</div>
+      <div class="ingredient">Ahornsirup</div>
+    </div>
+    <div class="instruction-box">
+      <div class="instruction-title">Zubereitung</div>
+      <div class="instruction-step">
+        <div class="step-dot">1</div>
+        <div class="step-desc">Milch und Wasser in einem Topf erhitzen. Haferflocken einrühren und bei mittlerer Hitze unter Rühren 5–6 Min köcheln lassen bis zur gewünschten Konsistenz.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">2</div>
+        <div class="step-desc">Banane schälen und mit einer Gabel zu einer glatten Masse zerdrücken. Unter den Porridge rühren – das gibt natürliche Süße und sämige Textur ohne Zucker.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">3</div>
+        <div class="step-desc">Zimt und Chiasamen unterrühren. 2 Min stehen lassen damit Chiasamen quellen. In Schüsseln füllen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">4</div>
+        <div class="step-desc">Mit gewählten Toppings servieren. Walnüsse und Macadamia liefern gesunde Fette – Cashews und Pistazien hingegen meiden (hohe FODMAPs).</div>
+      </div>
+      <div class="recipe-tip">
+        <div class="recipe-tip-label">Für IBS-C</div>
+        <div class="recipe-tip-text">Chiasamen auf 2 EL erhöhen und 200 ml mehr Wasser trinken – der lösliche Ballaststoff reguliert die Darmpassage sanft. Morgens warm und regelmäßig essen.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 8 – BANANEN-PFANNKUCHEN ════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Frühstück · Rezept 3</div>
+  <div class="recipe-title">Bananen-Pfannkuchen (glutenfrei)</div>
+  <div class="recipe-desc">Das Wochenend-Frühstück, das alle lieben – auch Kinder. Nur 3 Hauptzutaten, 15 Minuten, kein Weizen, kein Laktose-Problem.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">15 Min</div><div class="meta-badge-label">Gesamt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">8–10 Stück</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★☆☆</div><div class="meta-badge-label">Sehr einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">GF · LF</div><div class="meta-badge-label">Von Natur aus</div></div>
+  </div>
+  <div class="recipe-body">
+    <div class="ingredient-box">
+      <div class="ingredient-box-title">Zutaten</div>
+      <div class="ingredient">2 reife Bananen</div>
+      <div class="ingredient">3 Eier (Größe M)</div>
+      <div class="ingredient">40 g Reismehl</div>
+      <div class="ingredient">½ TL Backpulver (GF)</div>
+      <div class="ingredient">1 Prise Zimt</div>
+      <div class="ingredient">Kokosöl zum Braten</div>
+      <div class="ingredient" style="margin-top:8px;font-style:italic;color:var(--text-muted);">Zum Servieren:</div>
+      <div class="ingredient">Frische Blaubeeren</div>
+      <div class="ingredient">Ahornsirup</div>
+      <div class="ingredient">Laktosefreier Joghurt</div>
+    </div>
+    <div class="instruction-box">
+      <div class="instruction-title">Zubereitung</div>
+      <div class="instruction-step">
+        <div class="step-dot">1</div>
+        <div class="step-desc">Bananen in einer Schüssel mit einer Gabel sehr gründlich zerdrücken – je glatter, desto besser die Pfannkuchen. Reife, braun gefleckte Bananen sind ideal.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">2</div>
+        <div class="step-desc">Eier aufschlagen und mit der Bananenmasse verquirlen. Reismehl, Backpulver und Zimt dazugeben und zu einem glatten Teig verrühren.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">3</div>
+        <div class="step-desc">Kokosöl in der Pfanne bei mittlerer Hitze erhitzen. Je 2 EL Teig als kleinen Pfannkuchen (ca. 7 cm) hineinlöffeln. 2–3 Min auf einer Seite backen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">4</div>
+        <div class="step-desc">Wenden wenn sich Bläschen bilden. Weitere 1–2 Min fertigbacken. Warm mit Blaubeeren, Joghurt und einem Schuss Ahornsirup servieren.</div>
+      </div>
+      <div class="recipe-tip">
+        <div class="recipe-tip-label">Variante</div>
+        <div class="recipe-tip-text">Einen EL Erdnussbutter in den Teig rühren für extra Protein und Sättigung. Kinder lieben die Schokovariante: 1 TL Kakaopulver in den Teig.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 9 – KAPITEL 2 BREAK: SUPPEN ════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#2a4030 0%,#3d6045 100%);">
+  <div class="cb-number">2</div>
+  <div class="cb-emoji">🍲</div>
+  <div class="cb-label">Kapitel Zwei</div>
+  <div class="cb-title">Suppen &amp; Eintöpfe</div>
+  <div class="cb-desc">Wärme von innen – Suppen sind das beste Essen bei Reizdarm-Schüben. Leicht, nährend, darmberuhigend.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">Hühnersuppe</div>
+    <div class="cb-recipe-pill">Karotten-Ingwer</div>
+    <div class="cb-recipe-pill">Zucchini-Creme</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 10 – GOLDENE HÜHNERSUPPE ═══════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Suppen · Rezept 4</div>
+  <div class="recipe-title">Goldene Hühnersuppe</div>
+  <div class="recipe-desc">Das Ur-Rezept der Darmberuhigung. Studien belegen: Hühnersuppe hat entzündungshemmende Eigenschaften. Ideal bei Schüben, nach Infekten und als wärmende Seele-Nahrung.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">45 Min</div><div class="meta-badge-label">Gesamt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">6 Portionen</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★☆☆</div><div class="meta-badge-label">Sehr einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">Einfrierbar</div><div class="meta-badge-label">3 Monate</div></div>
+  </div>
+  <div class="recipe-body">
+    <div class="ingredient-box">
+      <div class="ingredient-box-title">Zutaten</div>
+      <div class="ingredient">1 kg Hühnerschenkel</div>
+      <div class="ingredient">3 Karotten</div>
+      <div class="ingredient">2 Kartoffeln</div>
+      <div class="ingredient">1 Zucchini</div>
+      <div class="ingredient">1 TL Kurkuma</div>
+      <div class="ingredient">1 TL Ingwer (gemahlen)</div>
+      <div class="ingredient">2 Lorbeerblätter</div>
+      <div class="ingredient">1 TL Salz</div>
+      <div class="ingredient">1,5 L Wasser</div>
+      <div class="ingredient" style="margin-top:6px;">Optional: Glasnudeln</div>
+      <div class="ingredient">Schnittlauch zum Garnieren</div>
+    </div>
+    <div class="instruction-box">
+      <div class="instruction-title">Zubereitung</div>
+      <div class="instruction-step">
+        <div class="step-dot">1</div>
+        <div class="step-desc">Hühnerschenkel in einem großen Topf mit kaltem Wasser aufsetzen. Aufkochen, Schaum abschöpfen. Hitze reduzieren.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">2</div>
+        <div class="step-desc">Karotten und Kartoffeln schälen und in Stücke schneiden. Mit Zucchini, Kurkuma, Ingwer und Lorbeer in den Topf geben.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">3</div>
+        <div class="step-desc">30 Min bei niedriger Hitze köcheln lassen. Hühnerschenkel herausnehmen, Fleisch von den Knochen lösen und zupfen, zurück in die Suppe geben.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">4</div>
+        <div class="step-desc">Mit Salz abschmecken. Bei Bedarf Glasnudeln 5 Min mitkochen. Mit Schnittlauch servieren.</div>
+      </div>
+      <div class="recipe-tip">
+        <div class="recipe-tip-label">Meal Prep</div>
+        <div class="recipe-tip-text">Immer eine doppelte Portion kochen. In 300-ml-Portionen einfrieren. An schlechten Tagen in 10 Min aufgetaut und serviert – dein persönlicher Notfallplan.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 11 – ZWEI SUPPEN ════════════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Suppen · Rezepte 5 &amp; 6</div>
+  <div class="recipe-title">Karotten-Ingwer-Suppe &amp; Zucchini-Cremesuppe</div>
+  <div class="recipe-desc">Zwei schnelle Cremesuppen für die Wochenmitte – beruhigend, wärmend und in unter 25 Minuten fertig.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">20–25 Min</div><div class="meta-badge-label">Je Rezept</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">4 Portionen</div><div class="meta-badge-label">Je Rezept</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★★☆</div><div class="meta-badge-label">Einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">Vegan möglich</div><div class="meta-badge-label">Option</div></div>
+  </div>
+  <div class="two-recipe">
+    <div class="mini-recipe">
+      <div class="mini-title">🥕 Karotten-Ingwer-Suppe</div>
+      <div class="mini-meta">Entzündungshemmend · wärmend</div>
+      <div class="mini-ingredients" style="font-size:10.5px;">
+        <strong>Zutaten:</strong> 600 g Karotten · 1 EL Knoblauchöl · 1 TL Ingwer (frisch/gemahlen) · ½ TL Kurkuma · 700 ml Gemüsebrühe (ohne Zwiebeln) · 100 ml Kokosmilch (light) · Salz · Limette
+      </div>
+      <div class="mini-steps" style="font-size:10.5px;line-height:1.7;">
+        <strong>Zubereitung:</strong><br>
+        1. Karotten würfeln, in Knoblauchöl 3 Min anschwitzen.<br>
+        2. Ingwer, Kurkuma dazu, kurz rösten.<br>
+        3. Brühe angießen, 15 Min köcheln.<br>
+        4. Mit Kokosmilch pürieren. Mit Limette und Salz abschmecken.
+      </div>
+    </div>
+    <div class="mini-recipe">
+      <div class="mini-title">🥒 Zucchini-Cremesuppe</div>
+      <div class="mini-meta">Leicht · ideal nach dem Sport</div>
+      <div class="mini-ingredients" style="font-size:10.5px;">
+        <strong>Zutaten:</strong> 4 Zucchini · 2 Kartoffeln · 1 EL Knoblauchöl · 700 ml Gemüsebrühe · 3 EL laktosefreie Sahne · frischer Schnittlauch · Salz · Pfeffer
+      </div>
+      <div class="mini-steps" style="font-size:10.5px;line-height:1.7;">
+        <strong>Zubereitung:</strong><br>
+        1. Zucchini und Kartoffeln würfeln, in Knoblauchöl anschwitzen.<br>
+        2. Brühe angießen, 15 Min weichkochen.<br>
+        3. Mit Sahne pürieren bis cremig.<br>
+        4. Mit Schnittlauch, Salz und Pfeffer servieren.
+      </div>
+    </div>
+  </div>
+  <div class="recipe-tip" style="margin-top:14px;">
+    <div class="recipe-tip-label">FODMAP-Hinweis zu Gemüsebrühe</div>
+    <div class="recipe-tip-text">Viele Fertig-Gemüsebrühen enthalten Zwiebeln und Knoblauch. Selbstgemachte Brühe oder spezielle Low-FODMAP-Brühen (z.B. von FODY) verwenden. Alternativ: 1 TL Gemüsebrühe-Pulver ohne Zwiebeln.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 12 – KAPITEL 3 BREAK: HAUPTGERICHTE ════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#2c4a2e 0%,#4a7040 100%);">
+  <div class="cb-number">3</div>
+  <div class="cb-emoji">🍽️</div>
+  <div class="cb-label">Kapitel Drei</div>
+  <div class="cb-title">Hauptgerichte</div>
+  <div class="cb-desc">Die Herzstücke des Kochbuchs – sättigend, ausgewogen und so lecker, dass niemand merkt, dass es darmfreundlich ist.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">Lachs</div>
+    <div class="cb-recipe-pill">Hähnchen-Bowl</div>
+    <div class="cb-recipe-pill">Reispasta</div>
+    <div class="cb-recipe-pill">Tofu-Wok</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 13 – LACHS MIT SÜSSKARTOFFEL ═══════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Hauptgerichte · Rezept 7</div>
+  <div class="recipe-title">Lachs mit Süßkartoffel-Püree</div>
+  <div class="recipe-desc">Ein Powerpaket: Omega-3 aus dem Lachs reduziert Darmentzündungen, die Süßkartoffel liefert langsam verfügbare Energie und ist FODMAP-arm in normalen Portionen.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">25 Min</div><div class="meta-badge-label">Gesamt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">2 Portionen</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★★☆</div><div class="meta-badge-label">Einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">GF · LF</div><div class="meta-badge-label">Von Natur aus</div></div>
+  </div>
+  <div class="recipe-body">
+    <div class="ingredient-box">
+      <div class="ingredient-box-title">Zutaten</div>
+      <div class="ingredient">2 Lachsfilets (à 150 g)</div>
+      <div class="ingredient">2 mittelgroße Süßkartoffeln</div>
+      <div class="ingredient">2 EL Olivenöl</div>
+      <div class="ingredient">1 TL Zitronensaft</div>
+      <div class="ingredient">½ TL Dill (getrocknet)</div>
+      <div class="ingredient">Salz, weißer Pfeffer</div>
+      <div class="ingredient" style="margin-top:6px;">Für das Püree:</div>
+      <div class="ingredient">1 EL laktosefreie Butter</div>
+      <div class="ingredient">2 EL laktosefreie Milch</div>
+      <div class="ingredient">Prise Muskatnuss</div>
+      <div class="ingredient" style="margin-top:6px;">Beilage:</div>
+      <div class="ingredient">100 g Spinat (frisch)</div>
+    </div>
+    <div class="instruction-box">
+      <div class="instruction-title">Zubereitung</div>
+      <div class="instruction-step">
+        <div class="step-dot">1</div>
+        <div class="step-desc">Süßkartoffeln schälen, würfeln und in Salzwasser 15 Min weichkochen. Abgießen und mit Butter, Milch und Muskatnuss zu cremigem Püree stampfen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">2</div>
+        <div class="step-desc">Lachs mit Olivenöl, Zitronensaft, Dill, Salz und Pfeffer einreiben. In einer beschichteten Pfanne bei mittlerer Hitze 4 Min pro Seite braten.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">3</div>
+        <div class="step-desc">Spinat in der Restbutterflüssigkeit der Pfanne 1–2 Min zusammenfallen lassen, leicht salzen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">4</div>
+        <div class="step-desc">Püree anrichten, Lachs darauf, Spinat daneben. Mit einem Spritzer Zitrone servieren.</div>
+      </div>
+      <div class="recipe-tip">
+        <div class="recipe-tip-label">Portionsgröße Süßkartoffel</div>
+        <div class="recipe-tip-text">Süßkartoffeln sind in Portionen bis 100 g FODMAP-arm. Bei dieser Rezeptgröße pro Person ca. 150 g – für die meisten gut verträglich, bei Empfindlichkeit Portion reduzieren.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 14 – HÄHNCHEN-BOWL ══════════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Hauptgerichte · Rezept 8</div>
+  <div class="recipe-title">Hähnchen-Rice-Bowl</div>
+  <div class="recipe-desc">Die vielseitigste Mahlzeit des Buches – anpassbar an jeden Reizdarm-Typ, sättigend durch Protein und Reis, und in 20 Minuten auf dem Tisch.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">20 Min</div><div class="meta-badge-label">Gesamt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">2 Portionen</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★☆☆</div><div class="meta-badge-label">Sehr einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">Meal-Prep</div><div class="meta-badge-label">3 Tage</div></div>
+  </div>
+  <div class="recipe-body">
+    <div class="ingredient-box">
+      <div class="ingredient-box-title">Zutaten</div>
+      <div class="ingredient">300 g Hähnchenbrust</div>
+      <div class="ingredient">200 g weißer Reis</div>
+      <div class="ingredient">1 rote Paprika</div>
+      <div class="ingredient">1 Zucchini</div>
+      <div class="ingredient">2 EL Knoblauchöl</div>
+      <div class="ingredient">2 EL Tamari (GF Sojasoße)</div>
+      <div class="ingredient">1 TL Sesamöl</div>
+      <div class="ingredient">1 TL Ingwer (frisch gerieben)</div>
+      <div class="ingredient">Sesam zum Garnieren</div>
+      <div class="ingredient">Schnittlauch</div>
+    </div>
+    <div class="instruction-box">
+      <div class="instruction-title">Zubereitung</div>
+      <div class="instruction-step">
+        <div class="step-dot">1</div>
+        <div class="step-desc">Reis nach Packungsanweisung kochen (ca. 15 Min). Hähnchenbrust in dünne Streifen schneiden.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">2</div>
+        <div class="step-desc">Knoblauchöl in der Pfanne erhitzen. Hähnchen bei mittlerer-hoher Hitze 5–6 Min goldbraun braten bis gar. Herausnehmen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">3</div>
+        <div class="step-desc">Paprika und Zucchini in mundgerechte Stücke schneiden. Im gleichen Öl 3–4 Min anschwitzen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">4</div>
+        <div class="step-desc">Tamari, Sesamöl und Ingwer verrühren. Hähnchen zurück in die Pfanne, Soße dazu und 1 Min schwenken.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">5</div>
+        <div class="step-desc">Reis in Bowls geben, Hähnchen-Gemüse-Mix drauf, mit Sesam und Schnittlauch garnieren.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 15 – REISPASTA BOLOGNESE ═══════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Hauptgerichte · Rezept 9</div>
+  <div class="recipe-title">Reispasta Bolognese</div>
+  <div class="recipe-desc">Der Klassiker neu gedacht: Reisnudeln statt Weizennudeln, Knoblauchöl statt Zwiebeln – und trotzdem die volle Tomatensauce-Tiefe, die alle lieben.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">25 Min</div><div class="meta-badge-label">Gesamt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">4 Portionen</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★☆☆</div><div class="meta-badge-label">Sehr einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">Familienrezept</div><div class="meta-badge-label">★</div></div>
+  </div>
+  <div class="recipe-body">
+    <div class="ingredient-box">
+      <div class="ingredient-box-title">Zutaten</div>
+      <div class="ingredient">400 g Reisnudeln</div>
+      <div class="ingredient">500 g Rinderhack</div>
+      <div class="ingredient">2 Dosen Tomaten (stückig, 400 g)</div>
+      <div class="ingredient">3 EL Knoblauchöl</div>
+      <div class="ingredient">2 EL Tomatenmark</div>
+      <div class="ingredient">1 TL Oregano</div>
+      <div class="ingredient">1 TL Basilikum</div>
+      <div class="ingredient">½ TL Zucker</div>
+      <div class="ingredient">Salz, Pfeffer</div>
+      <div class="ingredient">Parmesan zum Servieren</div>
+    </div>
+    <div class="instruction-box">
+      <div class="instruction-title">Zubereitung</div>
+      <div class="instruction-step">
+        <div class="step-dot">1</div>
+        <div class="step-desc">Knoblauchöl in einem großen Topf erhitzen. Rinderhack bei hoher Hitze anbraten bis es braun und krümelig ist (ca. 5 Min). Mit Salz und Pfeffer würzen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">2</div>
+        <div class="step-desc">Tomatenmark kurz mitrösten (1 Min). Dosentomaten, Oregano, Basilikum und Zucker dazugeben. Umrühren und 10–12 Min bei mittlerer Hitze köcheln.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">3</div>
+        <div class="step-desc">Parallel Reisnudeln nach Packungsanweisung kochen (meist 6–8 Min). Gut abgießen.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">4</div>
+        <div class="step-desc">Soße abschmecken, über die Nudeln geben. Mit Parmesan servieren. Sauce hält 3 Tage im Kühlschrank und friert gut ein.</div>
+      </div>
+      <div class="recipe-tip">
+        <div class="recipe-tip-label">Knoblauchöl selbst machen</div>
+        <div class="recipe-tip-text">2 Knoblauchzehen in 100 ml Olivenöl erhitzen bis goldgelb – dann Knoblauch herausnehmen. Das Öl enthält das Aroma, aber keine FODMAPs. Hält 2 Wochen im Kühlschrank.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 16 – TOFU-GEMÜSE-WOK ═══════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Hauptgerichte · Rezept 10</div>
+  <div class="recipe-title">Knuspriger Tofu-Gemüse-Wok</div>
+  <div class="recipe-desc">Die vegane Option – und die leckerste. Das Geheimnis: fester Tofu muss trocken gepresst werden bevor er wirklich knusprig wird. 5 Minuten Vorbereitung, Ergebnis wie im Restaurant.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">25 Min</div><div class="meta-badge-label">Gesamt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">2 Portionen</div><div class="meta-badge-label">Ergibt</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★★☆</div><div class="meta-badge-label">Einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">Vegan · GF</div><div class="meta-badge-label">Von Natur aus</div></div>
+  </div>
+  <div class="recipe-body">
+    <div class="ingredient-box">
+      <div class="ingredient-box-title">Zutaten</div>
+      <div class="ingredient">400 g fester Tofu</div>
+      <div class="ingredient">1 rote Paprika</div>
+      <div class="ingredient">1 Karotte</div>
+      <div class="ingredient">1 Zucchini</div>
+      <div class="ingredient">100 g Blattspinat</div>
+      <div class="ingredient">2 EL Knoblauchöl</div>
+      <div class="ingredient">3 EL Tamari</div>
+      <div class="ingredient">1 EL Reisessig</div>
+      <div class="ingredient">1 TL Sesamöl</div>
+      <div class="ingredient">1 TL Ingwer (frisch)</div>
+      <div class="ingredient">Sesam · Schnittlauch</div>
+      <div class="ingredient">200 g Jasminreis</div>
+    </div>
+    <div class="instruction-box">
+      <div class="instruction-title">Zubereitung</div>
+      <div class="instruction-step">
+        <div class="step-dot">1</div>
+        <div class="step-desc">Tofu aus der Verpackung nehmen, in Küchentücher wickeln und 10 Min mit einem Topf beschweren. Je trockener, desto knuspriger. In 2 cm-Würfel schneiden.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">2</div>
+        <div class="step-desc">Knoblauchöl in einer heißen Pfanne erhitzen. Tofu bei hoher Hitze von allen Seiten 6–8 Min goldbraun braten ohne zu rühren (erst wenden wenn sich Kruste bildet).</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">3</div>
+        <div class="step-desc">Gemüse in Streifen schneiden. Tofu herausnehmen, Gemüse 3–4 Min scharf anbraten.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-dot">4</div>
+        <div class="step-desc">Tamari, Reisessig, Sesamöl und Ingwer vermengen. Tofu zurück in die Pfanne, Soße dazu, kurz schwenken. Spinat zugeben, 1 Min zusammenfallen lassen. Über Reis servieren.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 17 – ZWEI HAUPTGERICHTE ════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Hauptgerichte · Rezepte 11 &amp; 12</div>
+  <div class="recipe-title">Ofen-Hähnchen &amp; Lachs-Teriyaki</div>
+  <div class="recipe-desc">Zwei unkomplizierte Abendessen – das Hähnchen macht der Ofen fast von allein, der Teriyaki-Lachs ist in 15 Minuten fertig.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">15–35 Min</div><div class="meta-badge-label">Je Rezept</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">2–4 Port.</div><div class="meta-badge-label">Je Rezept</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★☆☆</div><div class="meta-badge-label">Sehr einfach</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">Familientaugl.</div><div class="meta-badge-label">★★★</div></div>
+  </div>
+  <div class="two-recipe">
+    <div class="mini-recipe">
+      <div class="mini-title">🍗 Ofen-Hähnchen provençalisch</div>
+      <div class="mini-meta">35 Min · 4 Portionen · Einfrierbar</div>
+      <div class="mini-ingredients" style="font-size:10.5px;margin-bottom:8px;">
+        <strong>Zutaten:</strong> 4 Hähnchenschenkel · 2 Zucchini · 2 Paprika (rot) · 400 g Dosentomaten · 3 EL Knoblauchöl · 1 TL Oregano · 1 TL Thymian · Salz · Pfeffer
+      </div>
+      <div class="mini-steps" style="font-size:10.5px;line-height:1.7;">
+        <strong>Zubereitung:</strong><br>
+        1. Ofen auf 200°C vorheizen.<br>
+        2. Gemüse grob schneiden, in Auflaufform geben.<br>
+        3. Hähnchen würzen, auf Gemüse setzen.<br>
+        4. Dosentomaten + Knoblauchöl + Kräuter drüber.<br>
+        5. 30–35 Min backen bis Hähnchen durch und goldbraun.
+      </div>
+    </div>
+    <div class="mini-recipe">
+      <div class="mini-title">🐟 Lachs-Teriyaki mit Sesam-Reis</div>
+      <div class="mini-meta">15 Min · 2 Portionen · FODMAP-arm</div>
+      <div class="mini-ingredients" style="font-size:10.5px;margin-bottom:8px;">
+        <strong>Zutaten:</strong> 2 Lachsfilets · 3 EL Tamari · 1 EL Ahornsirup · 1 TL Sesamöl · 1 TL Ingwer · Sesam · 200 g Jasminreis
+      </div>
+      <div class="mini-steps" style="font-size:10.5px;line-height:1.7;">
+        <strong>Zubereitung:</strong><br>
+        1. Tamari, Ahornsirup, Sesamöl, Ingwer mischen.<br>
+        2. Lachs 5 Min in der Marinade ziehen lassen.<br>
+        3. In der Pfanne 4 Min/Seite braten, Marinade dazu.<br>
+        4. Über Jasminreis mit Sesam und Schnittlauch servieren.
+      </div>
+    </div>
+  </div>
+  <div class="recipe-tip" style="margin-top:12px;">
+    <div class="recipe-tip-label">Teriyaki &amp; FODMAPs</div>
+    <div class="recipe-tip-text">Klassisches Teriyaki enthält Honig (hohe Fruktose) und normales Soja (enthält Weizen). Ersatz: Ahornsirup statt Honig, Tamari (glutenfreie Sojasoße) statt normaler Sojasauce. Gleicher Geschmack, keine FODMAPs.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 18 – KAPITEL 4 BREAK: SALATE ═══════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1e4030 0%,#305a38 100%);">
+  <div class="cb-number">4</div>
+  <div class="cb-emoji">🥗</div>
+  <div class="cb-label">Kapitel Vier</div>
+  <div class="cb-title">Salate &amp; leichte Kost</div>
+  <div class="cb-desc">Leicht, frisch und voll mit Nährstoffen – diese Salate sind die perfekte Mittags-Option oder leichte Abendmahlzeit.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">Gurken-Radieschen</div>
+    <div class="cb-recipe-pill">Quinoa-Bowl</div>
+    <div class="cb-recipe-pill">Spinat-Kartoffel</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 19 – DREI SALATE ═══════════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Salate · Rezepte 13, 14 &amp; 15</div>
+  <div class="recipe-title">Drei darmfreundliche Salate</div>
+  <div class="recipe-desc">Von leicht und frisch bis warm und sättigend – diese drei Salate passen zu jeder Tageszeit und jedem Reizdarm-Typ.</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">10–20 Min</div><div class="meta-badge-label">Je Rezept</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">2 Portionen</div><div class="meta-badge-label">Je Rezept</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★☆☆</div><div class="meta-badge-label">Sehr einfach</div></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:4px;">🥒 Gurken-Radieschen-Salat mit Dill</div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:14px;">
+        <div style="font-size:10.5px;line-height:1.8;color:var(--text-body);"><strong>Zutaten:</strong><br>1 Salatgurke · 6 Radieschen · 3 EL laktosefreier Joghurt · 1 TL Dill · 1 TL Zitronensaft · Schnittlauch · Salz</div>
+        <div style="font-size:10.5px;line-height:1.7;color:var(--text-muted);">Gurke dünn hobeln, Radieschen in Scheiben. Joghurt, Dill, Zitrone zu Dressing verrühren. Alles mischen, mit Schnittlauch garnieren. Sofort servieren oder 30 Min kühlen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:4px;">🌾 Quinoa-Lachs-Bowl</div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:14px;">
+        <div style="font-size:10.5px;line-height:1.8;color:var(--text-body);"><strong>Zutaten:</strong><br>150 g Quinoa · 150 g Räucherlachs · 1 Avocado (½ pro Port.) · Gurkenwürfel · Zitrone · Olivenöl · Salz · Schnittlauch</div>
+        <div style="font-size:10.5px;line-height:1.7;color:var(--text-muted);">Quinoa 15 Min kochen, abkühlen lassen. Mit Lachs, Avocado (max. ½ pro Portion – FODMAP!), Gurke anrichten. Olivenöl, Zitrone als Dressing.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:4px;">🥬 Warmer Spinat-Kartoffel-Salat</div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:14px;">
+        <div style="font-size:10.5px;line-height:1.8;color:var(--text-body);"><strong>Zutaten:</strong><br>300 g Kartoffeln · 100 g Spinat · 2 Eier (hartgekocht) · 2 EL Knoblauchöl · 1 EL Weißweinessig · Senf · Salz</div>
+        <div style="font-size:10.5px;line-height:1.7;color:var(--text-muted);">Kartoffeln kochen, halbieren. In Knoblauchöl leicht anbraten. Spinat und Eier dazu. Dressing aus Essig, Senf, Salz. Warm servieren.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 20 – KAPITEL 5 BREAK: SNACKS ════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#3a4020 0%,#5a6030 100%);">
+  <div class="cb-number">5</div>
+  <div class="cb-emoji">🥜</div>
+  <div class="cb-label">Kapitel Fünf</div>
+  <div class="cb-title">Snacks &amp; Dips</div>
+  <div class="cb-desc">Zwischen den Hauptmahlzeiten: schnelle, sättigende Snacks die den Blutzucker stabilisieren und den Darm in Ruhe lassen.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">Power-Balls</div>
+    <div class="cb-recipe-pill">Energie-Riegel</div>
+    <div class="cb-recipe-pill">Karotten-Dip</div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 21 – ERDNUSSBUTTER-POWER-BALLS ══════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Rezept 16 · Snacks</div>
+  <div class="recipe-title">Erdnussbutter-Power-Balls</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">15 Min</div><div class="meta-badge-label">Zubereitung</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">20 Stk</div><div class="meta-badge-label">Portionen</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">glutenfrei</div><div class="meta-badge-label">Option</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">★★★</div><div class="meta-badge-label">Beliebtheit</div></div>
+  </div>
+  <div class="recipe-body">
+    <div>
+      <div class="ingredient-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:10px;">Zutaten</div>
+        <div class="ingredient">200 g Haferflocken (GF)</div>
+        <div class="ingredient">120 g Erdnussbutter (natural)</div>
+        <div class="ingredient">3 EL Ahornsirup</div>
+        <div class="ingredient">2 EL Chiasamen</div>
+        <div class="ingredient">1 TL Vanilleextrakt</div>
+        <div class="ingredient">Prise Salz</div>
+        <div class="ingredient">Optional: 30 g dunkle Schokolade (gehackt)</div>
+      </div>
+      <div class="recipe-tip" style="margin-top:12px;">
+        <div style="font-size:9px;font-weight:700;color:var(--sage-dark);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Darm-Tipp</div>
+        <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Haferflocken liefern lösliche Ballaststoffe (Beta-Glucan) – präbiotisch und gut verträglich in kleinen Mengen.</div>
+      </div>
+    </div>
+    <div>
+      <div class="instruction-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:12px;">Zubereitung</div>
+        <div class="instruction-step"><div class="step-dot">1</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Haferflocken, Chiasamen und Salz in einer großen Schüssel vermischen.</div></div>
+        <div class="instruction-step"><div class="step-dot">2</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Erdnussbutter, Ahornsirup und Vanilleextrakt hinzufügen und gut vermengen.</div></div>
+        <div class="instruction-step"><div class="step-dot">3</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Wer möchte, die gehackte Schokolade unterrühren.</div></div>
+        <div class="instruction-step"><div class="step-dot">4</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Masse 20 Minuten kühlen, dann zu walnussgroßen Bällchen formen.</div></div>
+        <div class="instruction-step"><div class="step-dot">5</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Im Kühlschrank in einer Dose bis zu 2 Wochen haltbar.</div></div>
+      </div>
+      <div style="background:var(--spice-light);border-radius:8px;padding:10px 13px;margin-top:12px;border-left:3px solid var(--spice);">
+        <div style="font-size:9px;font-weight:700;color:var(--spice);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Variation</div>
+        <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Mandelbutter statt Erdnussbutter · Sonnenblumenkerne für extra Knack · Mit Kokosraspeln rollen für ein Tropical-Feeling.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 22 – ZWEI SNACKS ═════════════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Rezepte 17 &amp; 18 · Snacks</div>
+  <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);margin-bottom:13px;padding-bottom:12px;border-bottom:1px solid var(--cream-border);">Energie-Riegel &amp; Karotten-Ingwer-Dip</div>
+  <div class="two-recipe">
+    <div class="mini-recipe">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spice);margin-bottom:6px;">Rezept 17</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:8px;">Hafer-Dattel-Riegel</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">20 Min</div>
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">8 Riegel</div>
+      </div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;">Zutaten</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">150 g Haferflocken · 80 g Datteln (eingeweicht, püriert) · 2 EL Mandelbutter · 1 EL Sonnenblumenkerne · 1 TL Zimt · Prise Salz</div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin:9px 0 7px;">Zubereitung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">Alle Zutaten vermengen → in eine mit Backpapier ausgelegte Form drücken → 30 Min kühlen → in 8 Riegel schneiden. Im Kühlschrank 1 Woche haltbar.</div>
+      <div style="background:var(--sage-light);border-radius:6px;padding:7px 10px;margin-top:9px;font-size:10px;line-height:1.5;color:var(--text-medium);">💡 Max. 2 Datteln pro Portion – bei mehr FODMAP-Empfindlichkeit Datteln durch Bananenmus ersetzen.</div>
+    </div>
+    <div class="mini-recipe">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spice);margin-bottom:6px;">Rezept 18</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:8px;">Karotten-Ingwer-Dip</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">10 Min</div>
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">4 Portionen</div>
+      </div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;">Zutaten</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">3 Karotten (gedämpft) · 1 TL frischer Ingwer · 2 EL Olivenöl · 1 TL Zitronensaft · Salz &amp; Pfeffer · Optional: 1 TL Tahini</div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin:9px 0 7px;">Zubereitung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">Karotten weich dämpfen → mit allen Zutaten pürieren → abschmecken. Mit Reiskräckern, Gurkensticks oder als Aufstrich servieren. Hält 4 Tage im Kühlschrank.</div>
+      <div style="background:var(--sage-light);border-radius:6px;padding:7px 10px;margin-top:9px;font-size:10px;line-height:1.5;color:var(--text-medium);">💡 Ingwer wirkt antientzündlich und kann Übelkeit lindern – ideal bei Reizdarm-Schüben.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 23 – KAPITEL 6 BREAK: SÜSSES ═══════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#4a2a3a 0%,#7a4a5a 100%);">
+  <div class="cb-number">6</div>
+  <div class="cb-emoji">🍫</div>
+  <div class="cb-label">Kapitel Sechs</div>
+  <div class="cb-title">Süßes &amp; Backen</div>
+  <div class="cb-desc">Genuss ohne Reue: glutenfreie Backwaren und darmfreundliche Süßigkeiten, die wirklich sättigen – ohne Blähungen.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">Bananenbrot</div>
+    <div class="cb-recipe-pill">Kokos-Bällchen</div>
+    <div class="cb-recipe-pill">GF-Muffins</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 24 – DARM-BANANENBROT ══════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Rezept 19 · Backen</div>
+  <div class="recipe-title">Darm-Bananenbrot (glutenfrei)</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">10 Min</div><div class="meta-badge-label">Vorbereitung</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">50 Min</div><div class="meta-badge-label">Backzeit</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">10 Scheiben</div><div class="meta-badge-label">Portionen</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">GF · LF</div><div class="meta-badge-label">Optionen</div></div>
+  </div>
+  <div class="recipe-body">
+    <div>
+      <div class="ingredient-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:10px;">Zutaten</div>
+        <div class="ingredient">3 reife Bananen (sehr reif)</div>
+        <div class="ingredient">2 Eier</div>
+        <div class="ingredient">60 ml Kokosöl (geschmolzen)</div>
+        <div class="ingredient">3 EL Ahornsirup</div>
+        <div class="ingredient">1 TL Vanilleextrakt</div>
+        <div class="ingredient">200 g GF-Mehlmischung</div>
+        <div class="ingredient">1 TL Backpulver (GF)</div>
+        <div class="ingredient">½ TL Zimt · Prise Salz</div>
+        <div class="ingredient">Optional: 40 g Walnüsse</div>
+      </div>
+    </div>
+    <div>
+      <div class="instruction-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:12px;">Zubereitung</div>
+        <div class="instruction-step"><div class="step-dot">1</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Ofen auf 175 °C vorheizen. Kastenform (ca. 25 cm) einfetten und bemehlen.</div></div>
+        <div class="instruction-step"><div class="step-dot">2</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Bananen in einer Schüssel mit einer Gabel zu einem glatten Mus zerdrücken.</div></div>
+        <div class="instruction-step"><div class="step-dot">3</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Eier, Kokosöl, Ahornsirup und Vanille unter das Bananenmus rühren.</div></div>
+        <div class="instruction-step"><div class="step-dot">4</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Mehl, Backpulver, Zimt und Salz separat mischen, dann unterheben – nicht übermischen.</div></div>
+        <div class="instruction-step"><div class="step-dot">5</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Walnüsse unterheben, Teig in die Form füllen und 50 Min backen (Stäbchentest!).</div></div>
+        <div class="instruction-step"><div class="step-dot">6</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">10 Min in der Form abkühlen, dann auf einem Gitter vollständig auskühlen lassen.</div></div>
+      </div>
+      <div class="recipe-tip">
+        <div style="font-size:9px;font-weight:700;color:var(--sage-dark);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Darm-Tipp</div>
+        <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Sehr reife Bananen (mit braunen Flecken) haben weniger resistente Stärke und sind besser verträglich. Je reifer, desto süßer und bekömmlicher.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 25 – KOKOS-BÄLLCHEN & MUFFINS ═══════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Rezepte 20 &amp; 21 · Backen</div>
+  <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);margin-bottom:13px;padding-bottom:12px;border-bottom:1px solid var(--cream-border);">Schoko-Kokos-Bällchen &amp; Blaubeer-Muffins</div>
+  <div class="two-recipe">
+    <div class="mini-recipe">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spice);margin-bottom:6px;">Rezept 20</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:8px;">Schoko-Kokos-Bällchen</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">15 Min</div>
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">16 Stück</div>
+      </div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">100 g Kokosraspeln · 60 g Mandelbutter · 3 EL Kakaopulver (ungesüßt) · 2 EL Ahornsirup · 1 TL Vanille · Prise Salz</div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin:9px 0 7px;">Zubereitung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">Alle Zutaten verkneten bis eine formbare Masse entsteht → zu Bällchen formen → optional in extra Kokosraspeln wälzen → 1 Std kühlen. Im Kühlschrank 2 Wochen haltbar.</div>
+      <div style="background:var(--sage-light);border-radius:6px;padding:7px 10px;margin-top:9px;font-size:10px;color:var(--text-medium);">💡 Kakaopulver hat wenig FODMAPs – gute Nachricht für Schoko-Fans!</div>
+    </div>
+    <div class="mini-recipe">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spice);margin-bottom:6px;">Rezept 21</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:8px;">Blaubeer-Muffins (GF)</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">25 Min</div>
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">12 Muffins</div>
+      </div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">180 g GF-Mehlmischung · 2 Eier · 80 ml Reismilch · 60 ml Kokosöl · 60 g Ahornsirup · 1 TL Backpulver (GF) · 100 g Blaubeeren (frisch)</div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin:9px 0 7px;">Zubereitung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">Trockene und nasse Zutaten getrennt mischen → zusammenführen, kurz rühren → Blaubeeren vorsichtig unterheben → in gefettete Muffinform füllen → 175 °C, 22 Min backen.</div>
+      <div style="background:var(--sage-light);border-radius:6px;padding:7px 10px;margin-top:9px;font-size:10px;color:var(--text-medium);">💡 Blaubeeren sind in kleinen Mengen FODMAP-arm (max. 20 Stück/Portion).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 26 – KAPITEL 7 BREAK: GETRÄNKE ══════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1a3a4a 0%,#2a6a8a 100%);">
+  <div class="cb-number">7</div>
+  <div class="cb-emoji">🍵</div>
+  <div class="cb-label">Kapitel Sieben</div>
+  <div class="cb-title">Getränke &amp; Tees</div>
+  <div class="cb-desc">Die richtigen Getränke können den Unterschied machen: entzündungshemmende Tees, nährende Smoothies und beruhigende Elixiere.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">Ingwer-Tee</div>
+    <div class="cb-recipe-pill">Darm-Smoothie</div>
+    <div class="cb-recipe-pill">Kurkuma-Milch</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 27 – INGWER-ZITRONENTEE ════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Rezept 22 · Getränke</div>
+  <div class="recipe-title">Heilender Ingwer-Zitronen-Tee</div>
+  <div class="recipe-meta">
+    <div class="meta-badge"><div class="meta-badge-val">5 Min</div><div class="meta-badge-label">Zubereitung</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">1–2 Tassen</div><div class="meta-badge-label">Portionen</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">täglich</div><div class="meta-badge-label">Empfehlung</div></div>
+    <div class="meta-badge"><div class="meta-badge-val">antientz.</div><div class="meta-badge-label">Wirkung</div></div>
+  </div>
+  <div class="recipe-body">
+    <div>
+      <div class="ingredient-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:10px;">Zutaten</div>
+        <div class="ingredient">3–4 Scheiben frischer Ingwer</div>
+        <div class="ingredient">½ Zitrone (Saft)</div>
+        <div class="ingredient">250 ml heißes Wasser (nicht kochend)</div>
+        <div class="ingredient">1 TL Ahornsirup (optional)</div>
+        <div class="ingredient">1 Zweig frische Minze</div>
+        <div class="ingredient">Optional: Prise Kurkuma</div>
+        <div class="ingredient">Optional: ½ TL geriebene Orange</div>
+      </div>
+      <div class="recipe-tip" style="margin-top:12px;">
+        <div style="font-size:9px;font-weight:700;color:var(--sage-dark);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Wann trinken?</div>
+        <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Morgens auf nüchternen Magen – regt die Verdauung an. Oder 30 Min vor der Mahlzeit – bereitet den Magen vor.</div>
+      </div>
+    </div>
+    <div>
+      <div class="instruction-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:12px;">Zubereitung</div>
+        <div class="instruction-step"><div class="step-dot">1</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Ingwer schälen und in dünne Scheiben schneiden.</div></div>
+        <div class="instruction-step"><div class="step-dot">2</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Ingwer in eine Tasse geben und mit heißem (nicht kochendem) Wasser übergießen.</div></div>
+        <div class="instruction-step"><div class="step-dot">3</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">5 Minuten ziehen lassen, damit sich die Wirkstoffe lösen.</div></div>
+        <div class="instruction-step"><div class="step-dot">4</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Zitronensaft hinzufügen – erst jetzt, damit Vitamin C erhalten bleibt.</div></div>
+        <div class="instruction-step"><div class="step-dot">5</div><div style="font-size:11px;line-height:1.6;color:var(--text-body);">Nach Wunsch süßen und mit Minze garnieren.</div></div>
+      </div>
+      <div style="background:var(--spice-light);border-radius:8px;padding:10px 13px;margin-top:12px;border-left:3px solid var(--spice);">
+        <div style="font-size:9px;font-weight:700;color:var(--spice);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Warum Ingwer?</div>
+        <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Gingerol in Ingwer hat nachweislich entzündungshemmende Eigenschaften, fördert die Magenentleerung und kann Übelkeit sowie Blähungen reduzieren.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 28 – ZWEI GETRÄNKE ══════════════════════════════ -->
+<div class="page recipe-page">
+  <div class="recipe-eyebrow">Rezepte 23 &amp; 24 · Getränke</div>
+  <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);margin-bottom:13px;padding-bottom:12px;border-bottom:1px solid var(--cream-border);">Darm-Smoothie &amp; Goldene Kurkuma-Milch</div>
+  <div class="two-recipe">
+    <div class="mini-recipe">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spice);margin-bottom:6px;">Rezept 23</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:8px;">Grüner Darm-Smoothie</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">5 Min</div>
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">1 Portion</div>
+      </div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">1 reife Banane · 1 Handvoll Babyspinat · 200 ml Reismilch · 1 EL Chiasamen · ½ TL Ingwer (gerieben) · 1 TL Ahornsirup · Eiswürfel optional</div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin:9px 0 7px;">Zubereitung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">Alle Zutaten in einen Hochleistungsmixer geben und 60 Sekunden cremig mixen. Sofort trinken für optimale Nährstoffe.</div>
+      <div style="background:var(--sage-light);border-radius:6px;padding:7px 10px;margin-top:9px;font-size:10px;color:var(--text-medium);">💡 Spinat ist FODMAP-arm und liefert Magnesium – gut für die Darmmotilität.</div>
+    </div>
+    <div class="mini-recipe">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spice);margin-bottom:6px;">Rezept 24</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:8px;">Goldene Kurkuma-Milch</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">5 Min</div>
+        <div style="background:var(--sage-light);border-radius:6px;padding:4px 10px;font-size:9px;color:var(--forest);">1 Tasse</div>
+      </div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">250 ml Mandelmilch (ungesüßt) · 1 TL Kurkuma · ¼ TL Zimt · Prise schwarzer Pfeffer · 1 TL Kokosöl · 1 TL Ahornsirup</div>
+      <div style="font-size:10px;font-weight:700;color:var(--sage-mid);letter-spacing:1.5px;text-transform:uppercase;margin:9px 0 7px;">Zubereitung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">Alle Zutaten in einem Topf bei mittlerer Hitze erwärmen (nicht kochen), dabei rühren. Aufschäumen nach Wunsch. Abends trinken für beste Wirkung.</div>
+      <div style="background:var(--sage-light);border-radius:6px;padding:7px 10px;margin-top:9px;font-size:10px;color:var(--text-medium);">💡 Schwarzer Pfeffer erhöht die Bioverfügbarkeit von Curcumin um bis zu 2000 %.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 29 – EXTRAS INTRO ═══════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#2a3a2a 0%,var(--forest) 100%);">
+  <div class="cb-number" style="font-size:90px;">✦</div>
+  <div class="cb-emoji">📚</div>
+  <div class="cb-label">Bonus-Kapitel</div>
+  <div class="cb-title">Dein FODMAP-Werkzeugkasten</div>
+  <div class="cb-desc">Alles, was du brauchst um erfolgreich und dauerhaft darmfreundlich zu kochen: Tabellen, Vorlagen und praktische Übersichten.</div>
+  <div class="cb-recipes">
+    <div class="cb-recipe-pill">FODMAP-Ampel</div>
+    <div class="cb-recipe-pill">Wochenplan</div>
+    <div class="cb-recipe-pill">Einkaufsliste</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 30 – FODMAP-PHASEN ERKLÄRT ══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Grundlagen</div>
+  <div class="page-title">Die 3 Phasen der FODMAP-Ernährung</div>
+  <div class="page-intro">Das FODMAP-Konzept ist kein lebenslanger Verzicht – es ist ein strukturierter Prozess in drei Phasen, der dir hilft, deine persönlichen Auslöser zu identifizieren.</div>
+  <div style="display:grid;grid-template-columns:1fr;gap:11px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid #c0392b;padding:14px 18px;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;">
+      <div style="width:36px;height:36px;border-radius:50%;background:#c0392b;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;font-family:'Playfair Display',serif;">1</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Eliminierungsphase – 4–6 Wochen</div>
+        <div style="font-size:10.5px;line-height:1.6;color:var(--text-medium);">Alle hochFODMAP-Lebensmittel werden konsequent gemieden. Ziel: Symptome beruhigen und eine saubere Ausgangslage schaffen. Viele erleben bereits in dieser Phase deutliche Erleichterung.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--amber);padding:14px 18px;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;font-family:'Playfair Display',serif;">2</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Wiedereinführungsphase – 6–8 Wochen</div>
+        <div style="font-size:10.5px;line-height:1.6;color:var(--text-medium);">Einzelne FODMAP-Gruppen werden systematisch wieder eingeführt – immer eine Gruppe auf einmal, jeweils 3 Tage testen, dann 3 Tage Pause. So erkennst du, welche Gruppen du verträgst.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--sage-dark);padding:14px 18px;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--sage-dark);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;font-family:'Playfair Display',serif;">3</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Personalisierte Langzeiternährung</div>
+        <div style="font-size:10.5px;line-height:1.6;color:var(--text-medium);">Du weißt jetzt, was du verträgst. Die Ernährung wird so wenig eingeschränkt wie möglich gehalten – nur deine persönlichen Auslöser werden dauerhaft reduziert oder gemieden.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:13px 16px;margin-top:14px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Wichtiger Hinweis</div>
+    <div style="font-size:10.5px;line-height:1.6;color:var(--text-medium);">Die FODMAP-Diät ersetzt keine ärztliche Diagnose. Arbeite am besten mit einem Ernährungsberater oder Gastroenterologen zusammen, besonders bei der Wiedereinführungsphase. Jeder Darm ist individuell – was für andere funktioniert, muss nicht für dich gelten.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 31 – HÄUFIGE FEHLER ════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Tipps</div>
+  <div class="page-title">Häufige Fehler beim FODMAP-Kochen</div>
+  <div class="page-intro">Auch bei bester Absicht passieren Fehler – diese sind die häufigsten und wie du sie vermeidest.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid #c0392b;padding:13px 15px;">
+      <div style="font-size:13px;margin-bottom:7px;">❌</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Zu grosse Portionen</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Viele Lebensmittel sind bei kleinen Mengen FODMAP-arm, bei grossen Portionen aber problematisch. Immer die angegebenen Portionsgrößen beachten.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid #c0392b;padding:13px 15px;">
+      <div style="font-size:13px;margin-bottom:7px;">❌</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Versteckte FODMAPs</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Fertigprodukte, Brühen, Gewürzmischungen und Soßen enthalten oft Zwiebel- oder Knoblauchpulver. Immer die Zutatenliste lesen.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--amber);padding:13px 15px;">
+      <div style="font-size:13px;margin-bottom:7px;">⚠️</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">FODMAP-Stapeln</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Mehrere FODMAP-arme Lebensmittel in einer Mahlzeit können sich addieren und trotzdem Symptome auslösen. Mahlzeiten ausgewogen zusammenstellen.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--amber);padding:13px 15px;">
+      <div style="font-size:13px;margin-bottom:7px;">⚠️</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Knoblauch-/Zwiebelöl vergessen</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">FODMAPs aus Knoblauch/Zwiebel sind wasserlöslich, nicht fettlöslich. Das bedeutet: Knoblauchöl ohne Knoblauchstücke ist verträglich!</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--sage-dark);padding:13px 15px;">
+      <div style="font-size:13px;margin-bottom:7px;">✅</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Nicht alles meiden</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Viele essen aus Angst zu wenig Vielfalt. Das führt zu Nährstoffmangel. Nutze die FODMAP-Ampel um zu sehen, wie viel du tatsächlich essen kannst.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--sage-dark);padding:13px 15px;">
+      <div style="font-size:13px;margin-bottom:7px;">✅</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Vorbereitung schlägt Improvisation</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Plane deine Mahlzeiten im Voraus. Spontane Ernährungsentscheidungen enden oft mit FODMAP-Fallen. Wochenpläne und Meal Prep sind deine besten Freunde.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 32 – AUSTAUSCH-TABELLE ══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Küche</div>
+  <div class="page-title">FODMAP-Austausch-Tabelle</div>
+  <div class="page-intro">Diese Tabelle hilft dir, klassische Rezepte einfach umzustellen. Ersetze problematische Zutaten durch FODMAP-arme Alternativen ohne Geschmacksverlust.</div>
+  <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+    <thead>
+      <tr style="background:var(--forest);color:white;">
+        <th style="padding:9px 12px;text-align:left;border-radius:6px 0 0 0;font-weight:600;">Austauschen …</th>
+        <th style="padding:9px 12px;text-align:left;font-weight:600;">… gegen</th>
+        <th style="padding:9px 12px;text-align:left;border-radius:0 6px 0 0;font-weight:600;">Hinweis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:white;"><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Knoblauch (frisch)</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Knoblauchöl (Öl ohne Stücke)</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">FODMAPs sind wasserlöslich</td></tr>
+      <tr style="background:var(--cream-dark);"><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Zwiebeln (alle Arten)</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Frühlingszwiebeln (nur grüner Teil)</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">Weißer Teil meiden</td></tr>
+      <tr style="background:white;"><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Weizenmehl</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Reismehl, Hafermehl (GF), Maismehl</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">1:1 oft möglich</td></tr>
+      <tr style="background:var(--cream-dark);"><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Kuhmilch</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Reismilch, Mandelmilch, Hafermilch</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">Ungesüßt bevorzugen</td></tr>
+      <tr style="background:white;"><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Joghurt (Kuh)</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Laktosefreier Joghurt, Kokosjoghurt</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">Hartkäse oft ok</td></tr>
+      <tr style="background:var(--cream-dark);"><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Honig</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Ahornsirup, Reissirup</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">Honig ist hoch in Fruktose</td></tr>
+      <tr style="background:white;"><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Linsen (Dose)</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-body);">Linsen gut abgespült, ½ Tasse max.</td><td style="padding:8px 12px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">Kochflüssigkeit wegschwemmen</td></tr>
+      <tr style="background:var(--cream-dark);"><td style="padding:8px 12px;color:var(--text-body);">Apfel, Birne, Mango</td><td style="padding:8px 12px;color:var(--text-body);">Banane, Kiwi, Erdbeeren, Trauben</td><td style="padding:8px 12px;color:var(--text-muted);">Portionsgröße beachten</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ SEITE 33 – FODMAP-AMPEL ═══════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Übersicht</div>
+  <div class="page-title">Die FODMAP-Ampel</div>
+  <div class="page-intro" style="margin-bottom:12px;padding-bottom:11px;">Eine schnelle Orientierung für den Alltag – diese Lebensmittel sind gut verträglich, bedingt verträglich oder sollten bei Reizdarm gemieden werden.</div>
+  <div class="ampel-grid">
+    <div style="background:rgba(39,174,96,0.08);border-radius:10px;border:1px solid rgba(39,174,96,0.25);padding:13px 14px;">
+      <div style="font-size:11px;font-weight:700;color:#1a7a40;margin-bottom:9px;padding-bottom:7px;border-bottom:2px solid rgba(39,174,96,0.3);display:flex;align-items:center;gap:7px;"><span>🟢</span> Grün – oft ok</div>
+      <div style="font-size:10px;line-height:2;color:var(--text-body);">Reis (alle Sorten) · Kartoffeln · Süßkartoffeln · Banane · Erdbeeren · Kiwi · Trauben · Zitrusfrüchte · Karotten · Zucchini · Paprika · Gurke · Spinat · Grünkohl · Haferflocken (GF) · Quinoa · Hirse · Tofu (fest) · Tempeh · Eier · Huhn · Rind · Schwein · Fisch · Lachs · Walnüsse · Mandeln (max. 10 Stk) · Erdnüsse · Reismilch · Mandelmilch (max. 240 ml)</div>
+    </div>
+    <div style="background:rgba(243,156,18,0.08);border-radius:10px;border:1px solid rgba(243,156,18,0.25);padding:13px 14px;">
+      <div style="font-size:11px;font-weight:700;color:#a0600a;margin-bottom:9px;padding-bottom:7px;border-bottom:2px solid rgba(243,156,18,0.3);display:flex;align-items:center;gap:7px;"><span>🟡</span> Gelb – Menge beachten</div>
+      <div style="font-size:10px;line-height:2;color:var(--text-body);">Hafer (1 Tasse max.) · Brokkoli (½ Tasse) · Weißkohl (1 Tasse) · Avocado (⅛ Frucht) · Blaubeeren (20 Stk) · Kirschen (3 Stk) · Banane (reif, 1 mittel) · Dosen-Linsen (½ Tasse, gespült) · Dosen-Kichererbsen (¼ Tasse) · Tofu (weich, 170 g) · Camembert · Brie · Hartkäse (30 g) · Laktosefreie Milch · Kokosmilch (120 ml) · Leinsamen (1 EL)</div>
+    </div>
+    <div style="background:rgba(192,57,43,0.08);border-radius:10px;border:1px solid rgba(192,57,43,0.25);padding:13px 14px;">
+      <div style="font-size:11px;font-weight:700;color:#8a1a0a;margin-bottom:9px;padding-bottom:7px;border-bottom:2px solid rgba(192,57,43,0.3);display:flex;align-items:center;gap:7px;"><span>🔴</span> Rot – meiden</div>
+      <div style="font-size:10px;line-height:2;color:var(--text-body);">Zwiebeln (alle) · Knoblauch (frisch) · Weizen, Roggen, Gerste · Kuhmilch · Joghurt (Kuh) · Sahne · Weichkäse · Äpfel · Birnen · Mango · Wassermelone · Honig · Fruktosesirup (HFCS) · Sorbit, Xylit, Maltit · Pilze · Spargel · Artischocken · Hülsenfrüchte (große Mengen) · Cashews · Pistazien · Fertigsuppen mit Zwiebel</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 34 – KÜCHENHELFER ═══════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Küche</div>
+  <div class="page-title">Dein FODMAP-Küchen-Setup</div>
+  <div class="page-intro">Mit der richtigen Ausstattung und ein paar Grundprinzipien wird FODMAP-Kochen zum unkomplizierten Alltag.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">Unverzichtbare Küchengeräte</div>
+      <div style="display:grid;gap:7px;">
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;display:flex;gap:10px;align-items:center;"><span style="font-size:16px;">🥣</span><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">Hochleistungsmixer</div><div style="font-size:9.5px;color:var(--text-muted);">Für Smoothies, Suppen, Dips</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;display:flex;gap:10px;align-items:center;"><span style="font-size:16px;">🍚</span><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">Reiskocher</div><div style="font-size:9.5px;color:var(--text-muted);">Perfekter Reis ohne Aufwand</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;display:flex;gap:10px;align-items:center;"><span style="font-size:16px;">🥄</span><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">Küchenwaage</div><div style="font-size:9.5px;color:var(--text-muted);">Portionsgrößen präzise einhalten</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;display:flex;gap:10px;align-items:center;"><span style="font-size:16px;">🫙</span><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">Vorratsgläser</div><div style="font-size:9.5px;color:var(--text-muted);">Meal Prep übersichtlich lagern</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">Immer vorrätig halten</div>
+      <div style="display:grid;gap:7px;">
+        <div style="background:var(--cream-dark);border-radius:8px;padding:9px 12px;"><div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:3px;">Getreide &amp; Kohlenhydrate</div><div style="font-size:10px;color:var(--text-medium);">Reis, Reispasta, GF-Haferflocken, Quinoa, Maismehl</div></div>
+        <div style="background:var(--cream-dark);border-radius:8px;padding:9px 12px;"><div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:3px;">Fette &amp; Öle</div><div style="font-size:10px;color:var(--text-medium);">Knoblauchöl, Olivenöl, Kokosöl, Sesamöl</div></div>
+        <div style="background:var(--cream-dark);border-radius:8px;padding:9px 12px;"><div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:3px;">Würzen &amp; Süßen</div><div style="font-size:10px;color:var(--text-medium);">Ahornsirup, Tamari (GF-Sojasoße), Reisessig, Kurkuma, Ingwer</div></div>
+        <div style="background:var(--cream-dark);border-radius:8px;padding:9px 12px;"><div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:3px;">Milchalternativen</div><div style="font-size:10px;color:var(--text-medium);">Reismilch, Mandelmilch (ungesüßt), laktosefreier Joghurt</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:12px 16px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Nützliche Apps</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div style="background:white;border-radius:8px;padding:6px 12px;font-size:10px;color:var(--text-body);border:1px solid var(--cream-border);">Monash FODMAP App (offizielle Datenbank)</div>
+      <div style="background:white;border-radius:8px;padding:6px 12px;font-size:10px;color:var(--text-body);border:1px solid var(--cream-border);">Fig – FODMAP-Lebensmittelscanner</div>
+      <div style="background:white;border-radius:8px;padding:6px 12px;font-size:10px;color:var(--text-body);border:1px solid var(--cream-border);">MySymptoms – Symptom-Tracker</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 35 – WOCHENSPEISEPLAN VORLAGE ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Planung</div>
+  <div class="page-title">Wochenspeiseplan – Vorlage Woche 1</div>
+  <div class="page-intro" style="margin-bottom:10px;padding-bottom:9px;">Trage hier deine geplanten Mahlzeiten ein. Plane immer 3 Hauptmahlzeiten + 1–2 Snacks pro Tag.</div>
+  <table style="width:100%;border-collapse:collapse;font-size:9.5px;">
+    <thead>
+      <tr style="background:var(--forest);color:white;">
+        <th style="padding:7px 10px;text-align:left;font-weight:600;width:80px;">Tag</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Frühstück</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Mittagessen</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Abendessen</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;width:90px;">Snack</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Mo</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:var(--cream-dark);height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Di</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Mi</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:var(--cream-dark);height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Do</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Fr</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:var(--cream-dark);height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Sa</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;font-weight:600;color:var(--forest);">So</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">____________</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:var(--sage-light);border-radius:8px;padding:10px 13px;">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Notizen zur Woche</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.1;">_________________________________<br>_________________________________<br>_________________________________</div>
+    </div>
+    <div style="background:var(--spice-light);border-radius:8px;border-left:3px solid var(--spice);padding:10px 13px;">
+      <div style="font-size:10px;font-weight:700;color:var(--spice);margin-bottom:5px;">Symptome diese Woche</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.1;">_________________________________<br>_________________________________<br>_________________________________</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 36 – WOCHENSPEISEPLAN VORLAGE 2 ═════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Planung</div>
+  <div class="page-title">Wochenspeiseplan – Vorlage Woche 2</div>
+  <div class="page-intro" style="margin-bottom:10px;padding-bottom:9px;">Zweite Vorlage für die Folgewoche – ideal für die Wiedereinführungsphase, um Muster zu erkennen.</div>
+  <table style="width:100%;border-collapse:collapse;font-size:9.5px;">
+    <thead>
+      <tr style="background:var(--forest);color:white;">
+        <th style="padding:7px 10px;text-align:left;font-weight:600;width:80px;">Tag</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Frühstück</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Mittagessen</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Abendessen</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;width:90px;">Neue Zutat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Mo</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:var(--cream-dark);height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Di</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Mi</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:var(--cream-dark);height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Do</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Fr</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:var(--cream-dark);height:38px;"><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--forest);">Sa</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">____________</td></tr>
+      <tr style="background:white;height:38px;"><td style="padding:6px 10px;font-weight:600;color:var(--forest);">So</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">________________</td><td style="padding:6px 10px;color:var(--text-muted);font-size:9px;">____________</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:var(--sage-light);border-radius:8px;padding:10px 13px;">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Eingeführte Zutat & Reaktion</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.1;">_________________________________<br>_________________________________<br>_________________________________</div>
+    </div>
+    <div style="background:var(--spice-light);border-radius:8px;border-left:3px solid var(--spice);padding:10px 13px;">
+      <div style="font-size:10px;font-weight:700;color:var(--spice);margin-bottom:5px;">Vertragen / Nicht vertragen</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.1;">✅ _____________________________<br>❌ _____________________________<br>❓ _____________________________</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 37 – EINKAUFSLISTE ══════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Planung</div>
+  <div class="page-title">Meine FODMAP-Einkaufsliste</div>
+  <div class="page-intro" style="margin-bottom:12px;padding-bottom:11px;">Drucke diese Seite aus und nimm sie mit zum Einkaufen – oder fotografiere sie als Vorlage für dein Handy.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+    <div>
+      <div style="background:var(--forest);color:white;border-radius:8px 8px 0 0;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🥦 Gemüse & Obst</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:10px 12px;">
+        <div style="font-size:9.5px;line-height:2.5;color:var(--text-muted);">☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________</div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--sage-dark);color:white;border-radius:8px 8px 0 0;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🍗 Protein</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:10px 12px;">
+        <div style="font-size:9.5px;line-height:2.5;color:var(--text-muted);">☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________</div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--amber-dark);color:white;border-radius:8px 8px 0 0;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🛒 Trocken & Sonstiges</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:10px 12px;">
+        <div style="font-size:9.5px;line-height:2.5;color:var(--text-muted);">☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 38 – EINKAUFSLISTE SEITE 2 ══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus-Kapitel · Planung</div>
+  <div class="page-title">Einkaufsliste – Kühlregal &amp; Extras</div>
+  <div class="page-intro" style="margin-bottom:12px;padding-bottom:11px;">Zweite Seite für Kühlprodukte, Tiefkühlkost und Spezialprodukte.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div>
+      <div style="background:var(--forest);color:white;border-radius:8px 8px 0 0;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🥛 Kühlregal</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:10px 12px;">
+        <div style="font-size:9.5px;line-height:2.5;color:var(--text-muted);">☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________</div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--sage-dark);color:white;border-radius:8px 8px 0 0;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">❄️ Tiefkühl</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:10px 12px;">
+        <div style="font-size:9.5px;line-height:2.5;color:var(--text-muted);">☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div>
+      <div style="background:var(--spice);color:white;border-radius:8px 8px 0 0;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🌿 Gewürze & Kräuter</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:10px 12px;">
+        <div style="font-size:9.5px;line-height:2.5;color:var(--text-muted);">☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________</div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--amber-dark);color:white;border-radius:8px 8px 0 0;padding:7px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🫙 Spezialprodukte</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:10px 12px;">
+        <div style="font-size:9.5px;line-height:2.5;color:var(--text-muted);">☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________<br>☐ ________________</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 39 – MEINE LIEBLINGSREZEPTE ═════════════════════ -->
+<div class="page content-page" style="background:var(--spice-light);">
+  <div class="chapter-label" style="color:var(--spice);">Dein Kochbuch · Persönlich</div>
+  <div class="page-title">Meine Lieblingsrezepte &amp; Notizen</div>
+  <div style="font-size:11.5px;line-height:1.7;color:var(--text-medium);margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid rgba(138,58,32,0.15);">Diese Seite gehört dir – trage hier ein, was für dich besonders gut funktioniert hat.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+    <div style="background:white;border-radius:10px;border:1px solid rgba(138,58,32,0.15);padding:14px 16px;">
+      <div style="font-size:10px;font-weight:700;color:var(--spice);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">⭐ Meine Top-5-Rezepte</div>
+      <div style="font-size:9.5px;line-height:2.8;color:var(--text-muted);">1. ________________________________<br>2. ________________________________<br>3. ________________________________<br>4. ________________________________<br>5. ________________________________</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid rgba(138,58,32,0.15);padding:14px 16px;">
+      <div style="font-size:10px;font-weight:700;color:var(--spice);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">❌ Diese Rezepte vertrage ich nicht</div>
+      <div style="font-size:9.5px;line-height:2.8;color:var(--text-muted);">1. ________________________________<br>2. ________________________________<br>3. ________________________________<br>4. ________________________________<br>5. ________________________________</div>
+    </div>
+  </div>
+  <div style="background:white;border-radius:10px;border:1px solid rgba(138,58,32,0.15);padding:14px 16px;margin-bottom:13px;">
+    <div style="font-size:10px;font-weight:700;color:var(--spice);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">💡 Meine persönlichen Erkenntnisse &amp; Anpassungen</div>
+    <div style="font-size:9.5px;line-height:2.8;color:var(--text-muted);">________________________________________________________________________________________<br>________________________________________________________________________________________<br>________________________________________________________________________________________<br>________________________________________________________________________________________</div>
+  </div>
+  <div style="background:white;border-radius:10px;border:1px solid rgba(138,58,32,0.15);padding:14px 16px;">
+    <div style="font-size:10px;font-weight:700;color:var(--spice);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">🛒 Meine bewährten Einkaufstipps</div>
+    <div style="font-size:9.5px;line-height:2.8;color:var(--text-muted);">________________________________________________________________________________________<br>________________________________________________________________________________________<br>________________________________________________________________________________________</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 40 – CLOSING ════════════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(155deg,#1e3a20 0%,var(--forest) 50%,#3a5c2e 100%);">
+  <svg class="cover-deco" viewBox="0 0 794 1123" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="200" r="280" fill="rgba(255,255,255,0.025)"/><circle cx="700" cy="900" r="340" fill="rgba(255,255,255,0.02)"/><circle cx="750" cy="120" r="180" fill="rgba(255,255,255,0.015)"/></svg>
+  <div style="font-size:50px;margin-bottom:24px;position:relative;z-index:1;">🌿</div>
+  <div style="font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;position:relative;z-index:1;">vivoDarm · Reizdarm Kochbuch</div>
+  <div style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:white;line-height:1.3;max-width:500px;text-align:center;margin-bottom:16px;position:relative;z-index:1;">Dein Darm dankt dir<br><em style="font-style:italic;color:rgba(255,255,255,0.7);">für jeden achtsamen Bissen.</em></div>
+  <div style="width:60px;height:2px;background:rgba(255,255,255,0.25);margin:0 auto 20px;position:relative;z-index:1;"></div>
+  <div style="font-size:12px;color:rgba(255,255,255,0.6);max-width:420px;line-height:1.8;text-align:center;margin-bottom:32px;position:relative;z-index:1;">Du hast jetzt 24 darmfreundliche Rezepte, eine FODMAP-Ampel, Wochenpläne und persönliche Vorlagen, um dauerhaft beschwerdeärmer zu leben. Schritt für Schritt, Mahlzeit für Mahlzeit.</div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;">
+    <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);">24 Rezepte</div>
+    <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);">FODMAP-geprüft</div>
+    <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);">Darmfreundlich</div>
+  </div>
+  <div style="position:absolute;bottom:40px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:2px;z-index:1;">vivoDarm</div>
+</div>
+
+
+<script>
+(function(KEY){
+  var n=0;
+  function gid(el){if(!el.dataset.iid)el.dataset.iid='i'+(n++);return el.dataset.iid;}
+
+  // 1. Convert ☐ shopping list divs to interactive line items
+  document.querySelectorAll('div').forEach(function(div){
+    if(div.children.length)return;
+    var html=div.innerHTML;
+    if(!html.includes('\u2610'))return; // ☐
+    var lines=html.split(/<br\s*\/?>/i).map(function(l){return l.trim();}).filter(Boolean);
+    div.innerHTML='';
+    lines.forEach(function(line){
+      var row=document.createElement('div');
+      row.className='shop-line';
+      var first=line.charAt(0);
+      if(first==='\u2610'||first==='\u2611'||first==='\u2705'||first==='\u274c'||first==='\u2753'){
+        var ck=document.createElement('span');
+        ck.className='shop-ck';
+        ck.dataset.iid='sk'+(n++);
+        ck.textContent='\u2610';
+        ck.addEventListener('click',function(){
+          var done=ck.classList.toggle('done');
+          ck.textContent=done?'\u2611':'\u2610';
+          save();
+        });
+        var txt=document.createElement('span');
+        txt.className='shop-txt';
+        txt.contentEditable='true';
+        txt.dataset.iid='st'+(n++);
+        var content=line.slice(1).trim().replace(/^_+\s*/,'');
+        if(content)txt.innerText=content;
+        row.appendChild(ck);
+        row.appendChild(txt);
+      } else {
+        row.textContent=line;
+      }
+      div.appendChild(row);
+    });
+  });
+
+  // 2. Table cells
+  document.querySelectorAll('td').forEach(function(td){
+    if(td.children.length)return;
+    var t=td.innerText.trim();
+    var isEmpty=t===''||t===' ';
+    var isUnderscore=t.includes('_')&&!/[a-zA-Z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df]/.test(t);
+    var isSymbol=/^[\s\u2191\u2193=\/\u00b7]+$/.test(t)&&t.length>0;
+    if(isEmpty||isUnderscore||isSymbol){
+      td.contentEditable='true';
+      td.innerText='';
+      td.dataset.ph='\u2026';
+      gid(td);
+    }
+  });
+
+  // 3. Underscore divs/p
+  document.querySelectorAll('div,p').forEach(function(el){
+    if(el.dataset.iid||el.getAttribute('contenteditable'))return;
+    var childEls=[].slice.call(el.children).filter(function(c){return c.tagName!=='BR'&&c.tagName!=='SPAN';});
+    if(childEls.length)return;
+    var text=el.innerText.trim();
+    if(text.length<3||text.length>600)return;
+    if(!text.includes('__'))return;
+    el.contentEditable='true';
+    el.dataset.ph='Hier eingeben\u2026';
+    gid(el);
+    var ratio=(text.match(/_/g)||[]).length/Math.max(text.replace(/\n/g,'').length,1);
+    if(ratio>0.55)el.innerHTML='';
+  });
+
+  // 4. Checkboxes
+  document.querySelectorAll('.check-box').forEach(function(cb,i){
+    cb.dataset.iid='cb'+i;
+    cb.addEventListener('click',function(){cb.classList.toggle('checked');save();});
+  });
+
+  // Save / Load
+  function save(){
+    var s={};
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      if(el.getAttribute('contenteditable'))s[el.dataset.iid]=el.innerText;
+      else if(el.classList.contains('shop-ck'))s[el.dataset.iid]=el.classList.contains('done')?'1':'';
+      else s[el.dataset.iid]=el.classList.contains('checked')?'1':'';
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  }
+  function load(){
+    var s;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+    if(!s)return;
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      var v=s[el.dataset.iid];
+      if(!v)return;
+      if(el.getAttribute('contenteditable'))el.innerText=v;
+      else if(el.classList.contains('shop-ck')&&v==='1'){el.classList.add('done');el.textContent='\u2611';}
+      else if(v==='1')el.classList.add('checked');
+    });
+  }
+
+  document.addEventListener('input',function(e){if(e.target.dataset.iid)save();});
+  document.addEventListener('keydown',function(e){
+    if(!document.activeElement.dataset.iid)return;
+    if(e.key==='Enter'&&document.activeElement.tagName==='TD')e.preventDefault();
+    if(e.key==='Tab'){
+      e.preventDefault();
+      var all=[].slice.call(document.querySelectorAll('[data-iid][contenteditable]'));
+      var next=all[all.indexOf(document.activeElement)+(e.shiftKey?-1:1)];
+      if(next)next.focus();
+    }
+  });
+  document.addEventListener('paste',function(e){
+    if(!e.target.dataset.iid)return;
+    e.preventDefault();
+    document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));
+  });
+
+  load();
+})('vd_kochbuch_v1');
+</script>
+</body>
+</html>

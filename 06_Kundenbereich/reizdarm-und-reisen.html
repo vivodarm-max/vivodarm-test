@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reizdarm & Reisen – vivoDarm Ratgeber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5f1eb; --cream-dark: #ece6da; --cream-border: #ddd5c8;
+  --forest: #1c3518; --sage-bg: #cdd9c8; --sage-light: #e4ede1;
+  --sage-mid: #9eb99a; --sage-dark: #4e6b4a; --sage-text: #3a5236;
+  --sage-muted: #7a9476; --sage-deep: #243f20;
+  --amber: #b8772c; --amber-light: #f5e8d3; --amber-dark: #8a5820;
+  --ocean: #2a5a7a; --ocean-light: #ddeef7; --ocean-mid: #5a8fa8;
+  --text-dark: #1a2818; --text-body: #2e2e2e; --text-muted: #666;
+  --border: rgba(78,107,74,0.18);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #c8cdd0; font-family: 'Inter', sans-serif; }
+.page { width: 794px; min-height: 1123px; max-height: 1123px; overflow: hidden; position: relative; margin: 0 auto 32px; background: var(--cream); }
+
+/* COVER */
+.cover { background: var(--forest); display: flex; flex-direction: column; justify-content: space-between; padding: 0; overflow: hidden; }
+.cover-deco { position: absolute; top:0;left:0;right:0;bottom:0; pointer-events:none; z-index:0; }
+.cover-inner { position:relative; z-index:1; display:flex; flex-direction:column; justify-content:space-between; height:1123px; padding:56px 72px 52px; }
+.cover-brand { display:flex; align-items:center; gap:10px; }
+.cover-brand-dot { width:8px;height:8px;border-radius:50%;background:var(--sage-mid); }
+.cover-brand-name { font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid); }
+.cover-badge { display:inline-block;background:rgba(205,217,200,0.15);border:1px solid rgba(205,217,200,0.35);color:var(--sage-mid);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:2px;margin-bottom:24px; }
+.cover-title { font-family:'Playfair Display',serif;font-size:72px;font-weight:700;line-height:1.0;color:var(--cream);margin-bottom:8px; }
+.cover-title-amp { color:var(--sage-mid);font-style:italic; }
+.cover-subtitle { font-size:18px;font-weight:300;color:rgba(245,241,235,0.75);line-height:1.5;max-width:520px;letter-spacing:0.3px; }
+.cover-divider { width:64px;height:2px;background:var(--sage-mid);margin:28px 0; }
+.cover-chapters { display:flex;flex-direction:column;gap:6px; }
+.cover-chapter-item { font-size:12px;color:rgba(245,241,235,0.55);letter-spacing:0.5px; }
+.cover-chapter-item span { color:var(--sage-mid);margin-right:8px;font-weight:600; }
+.cover-bottom { display:flex;align-items:flex-end;justify-content:space-between; }
+.cover-author { font-size:13px;color:rgba(245,241,235,0.55);letter-spacing:1px; }
+.cover-author strong { color:var(--sage-mid);font-weight:600; }
+.cover-edition { font-size:11px;color:rgba(245,241,235,0.35);letter-spacing:1.5px;text-transform:uppercase; }
+
+/* CHAPTER BREAK */
+.chapter-break { background:var(--sage-dark);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 80px;position:relative;overflow:hidden; }
+.chapter-break.light { background:var(--sage-bg); }
+.chapter-break.ocean { background:var(--ocean); }
+.chapter-break-num { font-family:'Playfair Display',serif;font-size:160px;font-weight:700;line-height:1;color:rgba(255,255,255,0.08);position:absolute;right:56px;bottom:40px;letter-spacing:-4px;user-select:none; }
+.chapter-break.light .chapter-break-num { color:rgba(78,107,74,0.15); }
+.chapter-label { font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:20px; }
+.chapter-break.light .chapter-label { color:var(--sage-muted); }
+.chapter-break-title { font-family:'Playfair Display',serif;font-size:52px;font-weight:700;line-height:1.15;color:var(--cream);max-width:560px;margin-bottom:28px; }
+.chapter-break.light .chapter-break-title { color:var(--forest); }
+.chapter-break-desc { font-size:16px;line-height:1.7;color:rgba(255,255,255,0.65);max-width:480px; }
+.chapter-break.light .chapter-break-desc { color:var(--sage-text); }
+.chapter-break-line { width:56px;height:3px;background:var(--sage-mid);margin-bottom:28px; }
+.chapter-break.light .chapter-break-line { background:var(--sage-dark); }
+.chapter-icon { width:64px;height:64px;margin-bottom:32px;opacity:0.7; }
+
+/* CONTENT PAGES */
+.content-page { padding:56px 60px;display:flex;flex-direction:column;height:1123px;position:relative; }
+.page-header { display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:28px; }
+.page-chapter { font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--sage-muted); }
+.page-brand { font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sage-muted); }
+.section-label { font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:10px; }
+.content-title { font-family:'Playfair Display',serif;font-size:34px;font-weight:700;line-height:1.2;color:var(--forest);margin-bottom:20px; }
+.content-title em { font-style:italic;color:var(--sage-dark); }
+.body-text { font-size:14px;line-height:1.75;color:var(--text-body); }
+
+/* STATS */
+.stat-row { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0; }
+.stat-box { background:var(--sage-light);border-radius:8px;padding:18px 16px;text-align:center;border:1px solid var(--border); }
+.stat-number { font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--sage-dark);line-height:1;margin-bottom:6px; }
+.stat-label { font-size:11px;line-height:1.45;color:var(--sage-text);font-weight:500; }
+
+/* CARDS & BOXES */
+.tip-card { background:var(--sage-light);border-left:4px solid var(--sage-dark);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0; }
+.tip-card-label { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:5px; }
+.tip-card-text { font-size:13px;line-height:1.65;color:var(--sage-text); }
+.warning-card { background:var(--amber-light);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0; }
+.warning-card-label { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber-dark);margin-bottom:5px; }
+.warning-card-text { font-size:13px;line-height:1.65;color:#5a3b12; }
+.insight-box { background:var(--cream-dark);border:1px solid var(--cream-border);border-radius:10px;padding:18px 22px;margin:14px 0; }
+.insight-box-label { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:6px; }
+.insight-box-text { font-size:13px;line-height:1.65;color:var(--text-body); }
+.ocean-box { background:var(--ocean-light);border:1px solid rgba(42,90,122,0.2);border-radius:10px;padding:16px 20px;margin:14px 0; }
+.ocean-box-label { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ocean);margin-bottom:6px; }
+.ocean-box-text { font-size:13px;line-height:1.65;color:#1a3a52; }
+
+/* PULL QUOTE */
+.pull-quote { border-top:2px solid var(--sage-dark);border-bottom:2px solid var(--sage-dark);padding:20px 24px;margin:22px 0;position:relative; }
+.pull-quote-text { font-family:'Playfair Display',serif;font-size:19px;font-style:italic;line-height:1.55;color:var(--sage-text);text-align:center; }
+.pull-quote-deco { font-family:'Playfair Display',serif;font-size:72px;line-height:0.5;color:var(--sage-mid);position:absolute;top:14px;left:16px;opacity:0.5; }
+
+/* GRIDS */
+.two-col { display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0; }
+.three-col { display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0; }
+
+/* ITEM BLOCKS */
+.item-list { display:flex;flex-direction:column;gap:10px;margin:14px 0; }
+.item-block { display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:flex-start;padding:14px 18px;background:white;border-radius:8px;border:1px solid var(--cream-border); }
+.item-icon { width:36px;height:36px;background:var(--sage-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.item-title { font-size:13px;font-weight:700;color:var(--forest);margin-bottom:3px; }
+.item-desc { font-size:12px;line-height:1.6;color:var(--text-muted); }
+
+/* TRIGGER ITEMS */
+.trigger-list { display:flex;flex-direction:column;gap:8px; }
+.trigger-item { padding:13px 18px;background:white;border-radius:8px;border:1px solid var(--cream-border);border-left:4px solid var(--sage-mid); }
+.trigger-title { font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px; }
+.trigger-desc { font-size:12px;line-height:1.55;color:var(--text-muted); }
+
+/* TYPE CARDS */
+.type-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0; }
+.type-card { background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px; }
+.type-badge { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:inline-block;padding:3px 10px;border-radius:4px;margin-bottom:8px; }
+.type-title { font-size:13px;font-weight:700;color:var(--forest);margin-bottom:5px; }
+.type-list { font-size:11px;line-height:1.65;color:var(--text-muted); }
+.type-strategy { font-size:11px;line-height:1.55;color:var(--sage-text);border-top:1px solid var(--cream-border);padding-top:8px;margin-top:8px; }
+
+/* TOC */
+.toc-list { display:flex;flex-direction:column;gap:0; }
+.toc-group { margin-bottom:6px; }
+.toc-chapter { display:flex;align-items:center;gap:14px;padding:12px 0 10px;border-bottom:1px solid var(--cream-border); }
+.toc-chapter-num { width:32px;height:32px;background:var(--sage-dark);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--cream);flex-shrink:0; }
+.toc-chapter-title { font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--forest);flex:1; }
+.toc-chapter-sub { font-size:11px;color:var(--sage-muted);margin-top:1px; }
+.toc-dots { flex:none;border-bottom:1.5px dotted var(--cream-border);width:40px; }
+.toc-page { font-size:11px;font-weight:600;color:var(--sage-muted);min-width:20px;text-align:right; }
+.toc-bonus { margin-top:14px;padding:14px 18px;background:var(--ocean-light);border-radius:8px;border:1px solid rgba(42,90,122,0.15); }
+.toc-bonus-label { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ocean);margin-bottom:4px; }
+.toc-bonus-items { font-size:12px;color:#1a3a52;line-height:1.7; }
+
+/* EMERGENCY CARDS */
+.emergency-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0; }
+.emergency-card { background:white;border-radius:10px;border:1px solid var(--cream-border);padding:16px 18px; }
+.emergency-card-head { display:flex;align-items:center;gap:8px;margin-bottom:10px; }
+.emergency-dot { width:10px;height:10px;border-radius:50%;background:var(--sage-dark);flex-shrink:0; }
+.emergency-title { font-size:13px;font-weight:700;color:var(--forest); }
+.emergency-steps { display:flex;flex-direction:column;gap:5px; }
+.emergency-step { font-size:11px;line-height:1.5;color:var(--text-muted);padding-left:12px;position:relative; }
+.emergency-step::before { content:'→';position:absolute;left:0;color:var(--sage-mid);font-size:11px; }
+
+/* DRAWER GRID */
+.drawer-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0; }
+.drawer-item { background:white;border-radius:8px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center; }
+.drawer-icon { font-size:22px;margin-bottom:6px; }
+.drawer-name { font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px; }
+.drawer-note { font-size:10px;color:var(--text-muted);line-height:1.4; }
+
+/* MEAL OPTIONS */
+.meal-options { display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0; }
+.meal-option { background:white;border-radius:10px;border:1px solid var(--cream-border);padding:16px 14px;text-align:center; }
+.meal-option-icon { font-size:28px;margin-bottom:8px; }
+.meal-option-title { font-size:12px;font-weight:700;color:var(--forest);margin-bottom:5px; }
+.meal-option-desc { font-size:11px;line-height:1.55;color:var(--text-muted); }
+.meal-option-tag { display:inline-block;margin-top:7px;background:var(--sage-light);color:var(--sage-dark);font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px; }
+
+/* SNACK GRID */
+.snack-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0; }
+.snack-card { background:white;border-radius:8px;border:1px solid var(--cream-border);padding:13px 15px; }
+.snack-header { display:flex;align-items:center;gap:8px;margin-bottom:6px; }
+.snack-dot { width:8px;height:8px;border-radius:50%;flex-shrink:0; }
+.snack-dot.green { background:var(--sage-dark); }
+.snack-dot.amber { background:var(--amber); }
+.snack-dot.red { background:#c0392b; }
+.snack-name { font-size:12px;font-weight:700;color:var(--forest); }
+.snack-desc { font-size:11px;line-height:1.55;color:var(--text-muted); }
+
+/* MISTAKE ROWS */
+.mistake-block { display:flex;flex-direction:column;gap:9px;margin:12px 0; }
+.mistake-row { background:white;border-radius:8px;border:1px solid var(--cream-border);border-left:4px solid var(--amber);padding:12px 16px; }
+.mistake-row-title { font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px; }
+.mistake-row-desc { font-size:12px;line-height:1.55;color:var(--text-muted); }
+.mistake-row-fix { font-size:11px;color:var(--sage-dark);font-weight:600;margin-top:4px; }
+.mistake-item { background:white;border-radius:8px;border:1px solid var(--cream-border);border-left:4px solid var(--amber);padding:10px 14px;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start; }
+.mistake-icon { font-size:14px;font-weight:700;color:#c0392b;line-height:1.6; }
+.mistake-body { }
+.mistake-title { font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px; }
+.mistake-text { font-size:10px;line-height:1.5;color:var(--text-muted); }
+
+/* PACKING CHECKLIST */
+.packing-cat-title { font-size:10px;font-weight:700;color:var(--forest);margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid var(--cream-border); }
+.checklist-item { font-size:10px;line-height:1.8;color:var(--text-body);display:flex;align-items:center;gap:6px;cursor:pointer; }
+.check-box { width:12px;height:12px;border:1.5px solid var(--sage-mid);border-radius:3px;flex-shrink:0;display:inline-block; }
+
+/* SUPPLEMENT CARDS */
+.supp-card { background:white;border-radius:8px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:8px; }
+.supp-name { font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px; }
+.supp-desc { font-size:11px;line-height:1.5;color:var(--text-muted); }
+.supp-badge { font-size:10px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:nowrap; }
+.supp-badge.high { background:var(--sage-light);color:var(--sage-dark); }
+.supp-badge.med { background:var(--cream-dark);color:var(--sage-muted); }
+.supp-badge.amber { background:var(--amber-light);color:var(--amber-dark); }
+
+/* SCRIPT BLOCKS */
+.script-block { background:var(--cream-dark);border-radius:10px;border:1px solid var(--cream-border);padding:16px 20px;margin:12px 0; }
+.script-label { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:8px; }
+.script-text { font-size:13px;font-style:italic;line-height:1.7;color:var(--text-body);border-left:3px solid var(--sage-mid);padding-left:14px; }
+
+/* LANGUAGE CARDS */
+.language-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0; }
+.language-card { background:white;border-radius:10px;border:1px solid var(--cream-border);overflow:hidden; }
+.language-head { padding:10px 14px;display:flex;align-items:center;gap:8px; }
+.language-flag { font-size:20px; }
+.language-name { font-size:12px;font-weight:700;color:var(--forest); }
+.language-body { padding:10px 14px; }
+.language-phrase { margin-bottom:8px; }
+.language-label { font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:2px; }
+.language-text { font-size:12px;line-height:1.5;color:var(--text-body); }
+.language-text.foreign { font-style:italic;color:var(--sage-text); }
+
+/* COUNTRY CARDS */
+.country-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0; }
+.country-card { background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px; }
+.country-head { display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--cream-border); }
+.country-flag { font-size:20px; }
+.country-name { font-size:13px;font-weight:700;color:var(--forest); }
+.country-rating { font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px; }
+.country-rating.easy { background:var(--sage-light);color:var(--sage-dark); }
+.country-rating.medium { background:var(--amber-light);color:var(--amber-dark); }
+.country-rating.hard { background:#fdecea;color:#c0392b; }
+.country-safe { font-size:11px;line-height:1.6;color:var(--text-muted); }
+.country-avoid { font-size:11px;line-height:1.6;color:#8a3a20;margin-top:4px; }
+
+/* PACKING LIST */
+.packing-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0; }
+.packing-cat { background:white;border-radius:8px;border:1px solid var(--cream-border);padding:13px 16px; }
+.packing-cat-head { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--cream-border); }
+.packing-item { font-size:12px;line-height:1.8;color:var(--text-body);display:flex;align-items:center;gap:6px; }
+.packing-check { width:13px;height:13px;border:1.5px solid var(--sage-mid);border-radius:3px;flex-shrink:0; }
+
+/* TRACKER */
+.tracker-wrap { margin:12px 0; }
+.tracker-table { width:100%;border-collapse:separate;border-spacing:4px; }
+.tracker-table th { background:var(--sage-dark);color:var(--cream);font-size:10px;font-weight:600;letter-spacing:0.5px;padding:7px 6px;border-radius:4px;text-align:left;white-space:nowrap; }
+.tracker-table td { background:white;border:1px solid var(--cream-border);border-radius:4px;padding:5px 6px;font-size:10px;color:var(--text-muted);height:30px;vertical-align:top; }
+.tracker-table tr.ex td { background:var(--sage-light);color:var(--sage-text);font-style:italic; }
+
+/* RECIPE */
+.recipe-block { background:white;border-radius:12px;border:1px solid var(--cream-border);overflow:hidden;margin-bottom:14px; }
+.recipe-header { background:var(--sage-light);padding:14px 20px;display:flex;align-items:center;justify-content:space-between; }
+.recipe-title { font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--forest); }
+.recipe-meta { display:flex;gap:12px; }
+.recipe-meta-item { text-align:center; }
+.recipe-meta-val { font-size:13px;font-weight:700;color:var(--sage-dark);display:block; }
+.recipe-meta-key { font-size:10px;color:var(--sage-muted); }
+.recipe-body { padding:14px 20px;display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+.recipe-section-label { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:7px; }
+.recipe-ingredients li,.recipe-steps li { font-size:12px;line-height:1.65;color:var(--text-body);padding:2px 0;padding-left:14px;position:relative; }
+.recipe-ingredients li::before { content:'—';position:absolute;left:0;color:var(--sage-mid);font-size:10px; }
+.recipe-steps { list-style:decimal;padding-left:16px; }
+.recipe-steps li::marker { color:var(--sage-dark);font-weight:700;font-size:12px; }
+.recipe-tag { display:inline-block;margin-top:8px;background:var(--amber-light);color:var(--amber-dark);font-size:10px;font-weight:600;padding:3px 10px;border-radius:4px; }
+
+/* WEEK PROTOCOL */
+.day-block { background:white;border-radius:10px;border:1px solid var(--cream-border);overflow:hidden;margin-bottom:10px; }
+.day-header { background:var(--sage-dark);padding:10px 18px;display:flex;align-items:center;gap:12px; }
+.day-name { font-size:13px;font-weight:700;color:var(--cream);letter-spacing:0.5px; }
+.day-theme { font-size:11px;color:rgba(245,241,235,0.65);font-style:italic; }
+.day-body { padding:12px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+.day-slot { border-radius:6px;padding:9px 12px;background:var(--cream);border:1px solid var(--cream-border); }
+.day-slot-time { font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:3px; }
+.day-slot-action { font-size:11px;font-weight:600;color:var(--forest);line-height:1.4; }
+.day-slot-note { font-size:10px;color:var(--text-muted);line-height:1.4;margin-top:2px; }
+
+/* RESOURCE CARDS */
+.resource-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0; }
+.resource-card { background:white;border-radius:8px;border:1px solid var(--cream-border);padding:14px 16px; }
+.resource-type { font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-muted);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--cream-border); }
+.resource-item { font-size:12px;line-height:1.75;color:var(--text-body); }
+.resource-item strong { color:var(--forest); }
+
+/* EXERCISE CARDS */
+.exercise-list { display:flex;flex-direction:column;gap:10px;margin:14px 0; }
+.exercise-card { display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:flex-start;background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 18px; }
+.exercise-num { width:44px;height:44px;background:var(--sage-dark);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cream);flex-shrink:0; }
+.exercise-title { font-size:13px;font-weight:700;color:var(--forest);margin-bottom:3px; }
+.exercise-desc { font-size:12px;line-height:1.55;color:var(--text-muted); }
+.exercise-time { font-size:11px;font-weight:600;color:var(--sage-dark);background:var(--sage-light);padding:4px 10px;border-radius:20px;white-space:nowrap;margin-top:2px; }
+
+/* VORWORT */
+.vorwort-page { background:var(--sage-bg); }
+.vorwort-content { padding:56px 60px;height:1123px;display:flex;flex-direction:column;justify-content:center; }
+.vorwort-quote { font-family:'Playfair Display',serif;font-size:22px;font-style:italic;line-height:1.6;color:var(--forest);margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(78,107,74,0.25); }
+.vorwort-text { font-size:14px;line-height:1.85;color:var(--sage-text);margin-bottom:16px; }
+.vorwort-signature { margin-top:24px;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--sage-dark); }
+.vorwort-name { font-size:12px;color:var(--sage-muted);margin-top:4px;letter-spacing:0.5px; }
+
+/* INTRO PAGE */
+.intro-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0; }
+.intro-item { background:white;border-radius:8px;border:1px solid var(--cream-border);padding:14px 16px;display:flex;gap:12px;align-items:flex-start; }
+.intro-num { width:28px;height:28px;background:var(--sage-dark);border-radius:6px;font-size:13px;font-weight:700;color:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.intro-item-title { font-size:12px;font-weight:700;color:var(--forest);margin-bottom:3px; }
+.intro-item-desc { font-size:11px;line-height:1.55;color:var(--text-muted); }
+
+/* CLOSING */
+.closing-page { background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 72px;text-align:center; }
+.closing-icon { width:56px;height:56px;margin-bottom:24px;opacity:0.7; }
+.closing-title { font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--cream);line-height:1.25;margin-bottom:20px; }
+.closing-text { font-size:15px;line-height:1.8;color:rgba(245,241,235,0.7);max-width:500px;margin-bottom:16px; }
+.closing-handle { font-family:'Playfair Display',serif;font-size:22px;font-style:italic;color:var(--sage-mid);margin:20px 0; }
+.closing-divider { width:56px;height:2px;background:rgba(255,255,255,0.15);margin:20px auto; }
+.closing-disclaimer { margin-top:24px;padding:14px 20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;max-width:500px; }
+.closing-disclaimer-label { font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(245,241,235,0.4);margin-bottom:5px; }
+.closing-disclaimer-text { font-size:11px;line-height:1.6;color:rgba(245,241,235,0.4); }
+
+/* CERTIFICATE */
+.certificate-box { background:white;border:2px solid var(--cream-border);border-radius:10px;padding:24px 28px;margin:14px 0; }
+.certificate-title { font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--forest);text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--cream-border); }
+.certificate-text { font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:12px; }
+.certificate-field { border-bottom:1px solid var(--cream-border);margin:8px 0;padding-bottom:4px;font-size:12px;color:var(--text-muted); }
+.certificate-lang { font-size:11px;color:var(--sage-muted);font-style:italic;margin-top:14px;padding-top:10px;border-top:1px solid var(--cream-border); }
+
+/* ── INTERACTIVE ─────────────────────────────────── */
+.check-box{cursor:pointer;user-select:none;position:relative;}
+.check-box.checked{background:var(--sage-dark) !important;border-color:var(--sage-dark) !important;}
+.check-box.checked::after{content:'✓';color:white;font-size:8px;font-weight:700;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;}
+[contenteditable]{outline:none;cursor:text;}
+[contenteditable]:focus{background:rgba(78,107,74,0.07) !important;border-radius:3px;}
+[contenteditable]:empty::before{content:attr(data-ph);color:#bbb;font-style:italic;pointer-events:none;}
+
+@media print {
+  body { background:white; }
+  .page { margin:0;page-break-after:always;break-after:page; }
+  [contenteditable]:empty::before{content:'';}
+  @page { size:A4;margin:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SEITE 1 – COVER ══════════════════════════════════════════ -->
+<div class="page cover">
+  <svg class="cover-deco" viewBox="0 0 794 1123" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Wave shapes -->
+    <path d="M0 800 Q200 750 400 800 Q600 850 794 800 L794 1123 L0 1123 Z" fill="rgba(78,107,74,0.08)"/>
+    <path d="M0 860 Q200 820 400 860 Q600 900 794 860 L794 1123 L0 1123 Z" fill="rgba(78,107,74,0.06)"/>
+    <!-- Compass rose hint -->
+    <circle cx="650" cy="200" r="90" stroke="rgba(158,185,154,0.1)" stroke-width="1" fill="none"/>
+    <circle cx="650" cy="200" r="60" stroke="rgba(158,185,154,0.08)" stroke-width="1" fill="none"/>
+    <line x1="650" y1="110" x2="650" y2="290" stroke="rgba(158,185,154,0.12)" stroke-width="1"/>
+    <line x1="560" y1="200" x2="740" y2="200" stroke="rgba(158,185,154,0.12)" stroke-width="1"/>
+    <line x1="586" y1="136" x2="714" y2="264" stroke="rgba(158,185,154,0.08)" stroke-width="1"/>
+    <line x1="714" y1="136" x2="586" y2="264" stroke="rgba(158,185,154,0.08)" stroke-width="1"/>
+    <!-- Stars/dots -->
+    <circle cx="120" cy="180" r="2" fill="rgba(158,185,154,0.3)"/>
+    <circle cx="180" cy="140" r="1.5" fill="rgba(158,185,154,0.2)"/>
+    <circle cx="90" cy="240" r="1" fill="rgba(158,185,154,0.25)"/>
+    <circle cx="220" cy="200" r="1.5" fill="rgba(158,185,154,0.2)"/>
+    <circle cx="300" cy="120" r="2" fill="rgba(158,185,154,0.15)"/>
+  </svg>
+  <div class="cover-inner">
+    <div class="cover-brand"><div class="cover-brand-dot"></div><div class="cover-brand-name">vivoDarm · Ratgeber</div></div>
+    <div>
+      <div class="cover-badge">Praxisratgeber</div>
+      <div class="cover-title">Reizdarm<br><span class="cover-title-amp">&amp;</span><br>Reisen</div>
+      <div class="cover-divider"></div>
+      <div class="cover-subtitle">Dein persönlicher Leitfaden für entspannte Reisen trotz Reizdarm – mit konkreten Strategien für Vorbereitung, Ernährung, Stressmanagement und Notfallplan.</div>
+      <div style="margin-top:32px;" class="cover-chapters">
+        <div class="cover-chapter-item"><span>01</span> Die Reise-Herausforderung verstehen</div>
+        <div class="cover-chapter-item"><span>02</span> Vorbereitung &amp; Reiseapotheke</div>
+        <div class="cover-chapter-item"><span>03</span> Unterwegs essen: Flug, Hotel, Restaurant</div>
+        <div class="cover-chapter-item"><span>04</span> Strand, Stadt &amp; Fernreisen</div>
+        <div class="cover-chapter-item"><span>05</span> Stressmanagement &amp; Toilettenangst</div>
+        <div class="cover-chapter-item"><span>06</span> Dein Reise-Notfallplan</div>
+        <div class="cover-chapter-item"><span>07</span> Rückkehr &amp; Regeneration</div>
+        <div class="cover-chapter-item"><span>+</span> Länder-Guide, Kommunikationskarten, Packliste</div>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-author">Von <strong>vivoDarm</strong> · Darmgesundheit im Alltag</div>
+      <div class="cover-edition">Erste Ausgabe · 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 2 – ÜBER DIESEN RATGEBER ══════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Über diesen Ratgeber</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Einführung</div>
+  <div class="content-title">Was dich <em>erwartet</em></div>
+  <p class="body-text">Reizdarm und Reisen – das klingt für viele nach einem Widerspruch. Tatsächlich verzichten Studien zufolge bis zu 70% der Reizdarm-Betroffenen auf Reisen oder schränken sie stark ein. Dieses Buch beendet diesen Kompromiss. Du bekommst kein allgemeines Gesundheitsbuch – sondern ein konkretes System für alle Reisesituationen.</p>
+  <div class="intro-grid" style="margin-top:14px;">
+    <div class="intro-item"><div class="intro-num">01</div><div><div class="intro-item-title">Vorbereitung &amp; Apotheke</div><div class="intro-item-desc">Was du packen musst, wie du deinen Darm vor der Reise stabilisierst und was du mit dem Arzt besprechen solltest.</div></div></div>
+    <div class="intro-item"><div class="intro-num">02</div><div><div class="intro-item-title">Essen unterwegs</div><div class="intro-item-desc">Flugzeug-Mahlzeiten, Hotel-Frühstück, Kantine, Restaurants weltweit – mit konkreten Bestelltipps und sicheren Optionen.</div></div></div>
+    <div class="intro-item"><div class="intro-num">03</div><div><div class="intro-item-title">Reisearten &amp; Szenarien</div><div class="intro-item-desc">Strand, Städtereise, Fernreise, Kreuzfahrt, Camping – jede Reiseart hat eigene Herausforderungen und eigene Lösungen.</div></div></div>
+    <div class="intro-item"><div class="intro-num">04</div><div><div class="intro-item-title">Stressmanagement</div><div class="intro-item-desc">Diskrete Vagus-Techniken im Flugzeug, Toilettenangst überwinden, Reiseangst reduzieren – ohne aufzufallen.</div></div></div>
+    <div class="intro-item"><div class="intro-num">05</div><div><div class="intro-item-title">Notfallplan &amp; Hilfe weltweit</div><div class="intro-item-desc">Was tun wenn ein Schub kommt? Arzt im Ausland finden, Apotheke kommunizieren, Notsituation meistern.</div></div></div>
+    <div class="intro-item"><div class="intro-num">06</div><div><div class="intro-item-title">Länder-Guide &amp; Kommunikation</div><div class="intro-item-desc">IBS-sicher essen in Mittelmeer, Asien, Amerika &amp; mehr. Übersetzungskarten für 4 Sprachen inklusive.</div></div></div>
+  </div>
+  <div class="tip-card">
+    <div class="tip-card-label">So nutzt du diesen Ratgeber</div>
+    <div class="tip-card-text">Lies Kapitel 1–2 vollständig für das Grundverständnis. Kapitel 3–4 je nach Reiseart. Der Notfallplan (Kap. 6) gehört fotografiert und aufs Handy. Die Packliste (Bonus) drucken und abhaken.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 3 – INHALTSVERZEICHNIS ════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Inhaltsverzeichnis</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Übersicht</div>
+  <div class="content-title">Inhalt</div>
+  <div class="toc-list">
+    <div class="toc-group"><div class="toc-chapter"><div class="toc-chapter-num">01</div><div><div class="toc-chapter-title">Die Reise-Herausforderung</div><div class="toc-chapter-sub">Warum Reisen den Darm stresst · Reizdarm-Typ auf Reisen · Das Reise-Mikrobiom</div></div><div class="toc-dots"></div><div class="toc-page">6</div></div></div>
+    <div class="toc-group"><div class="toc-chapter"><div class="toc-chapter-num">02</div><div><div class="toc-chapter-title">Vorbereitung ist alles</div><div class="toc-chapter-sub">Reiseapotheke · Darm-Vorbereitung · Medizinische Abklärung</div></div><div class="toc-dots"></div><div class="toc-page">10</div></div></div>
+    <div class="toc-group"><div class="toc-chapter"><div class="toc-chapter-num">03</div><div><div class="toc-chapter-title">Unterwegs essen</div><div class="toc-chapter-sub">Flugzeug, Zug &amp; Auto · Im Hotel · Restaurants weltweit</div></div><div class="toc-dots"></div><div class="toc-page">14</div></div></div>
+    <div class="toc-group"><div class="toc-chapter"><div class="toc-chapter-num">04</div><div><div class="toc-chapter-title">Verschiedene Reisearten</div><div class="toc-chapter-sub">Strand &amp; All-Inclusive · Städtereisen · Fernreisen</div></div><div class="toc-dots"></div><div class="toc-page">18</div></div></div>
+    <div class="toc-group"><div class="toc-chapter"><div class="toc-chapter-num">05</div><div><div class="toc-chapter-title">Stressmanagement unterwegs</div><div class="toc-chapter-sub">Vagus auf Reisen · Toilettenangst überwinden</div></div><div class="toc-dots"></div><div class="toc-page">22</div></div></div>
+    <div class="toc-group"><div class="toc-chapter"><div class="toc-chapter-num">06</div><div><div class="toc-chapter-title">Dein Reise-Notfallplan</div><div class="toc-chapter-sub">Notfallszenarien · Wenn's gar nicht klappt</div></div><div class="toc-dots"></div><div class="toc-page">25</div></div></div>
+    <div class="toc-group"><div class="toc-chapter"><div class="toc-chapter-num">07</div><div><div class="toc-chapter-title">Rückkehr &amp; Regeneration</div><div class="toc-chapter-sub">Darm-Erholung nach der Reise · Langzeitreisen &amp; Nomaden</div></div><div class="toc-dots"></div><div class="toc-page">28</div></div></div>
+  </div>
+  <div class="toc-bonus">
+    <div class="toc-bonus-label">Vertiefung &amp; Bonus</div>
+    <div class="toc-bonus-items">Länder-Guide (5 Regionen) · FODMAPs international · Kommunikationskarten (4 Sprachen) · Häufige Fehler · Reise-Snacks &amp; Rezepte · Vollständige Packliste · Reise-Tagebuch · 7-Tage-Urlaubsprotokoll · Ärztliches Attest (Vorlage) · Ressourcen &amp; Apps</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 4 – VORWORT ════════════════════════════════════════ -->
+<div class="page vorwort-page">
+  <div class="vorwort-content">
+    <div class="section-label" style="color:var(--sage-dark);margin-bottom:14px;">Vorwort</div>
+    <div class="vorwort-quote">„Ich habe aufgehört zu reisen, weil ich Angst vor meinem eigenen Darm hatte." – Das ändert sich heute.</div>
+    <p class="vorwort-text">Reizdarm bedeutet nicht, zu Hause bleiben zu müssen. Es bedeutet, anders zu planen. Und das ist der Unterschied zwischen einem beschwerlichen Urlaub und einer echten Erholung.</p>
+    <p class="vorwort-text">Die Herausforderungen auf Reisen sind real: fremde Küchen, unregelmäßige Esszeiten, unbekannte Toilettensituationen, Reisestress und das Microbiom, das auf jede neue Umgebung reagiert. Viele Reizdarm-Betroffene kennen diesen Kreislauf: Vorfreude → Angst → Schub → Enttäuschung → nächste Reise absagen.</p>
+    <p class="vorwort-text">Dieser Ratgeber durchbricht diesen Kreislauf. Er basiert auf dem aktuellen Stand der Darm-Hirn-Forschung, praktischen Strategien aus dem Reisealltag und dem tiefen Verständnis, was Reizdarm-Betroffene wirklich brauchen – nicht auf der Reise, sondern schon Wochen vorher.</p>
+    <p class="vorwort-text">Du wirst nicht perfekt reisen. Aber du wirst sicherer, entspannter und informierter reisen. Und das ist genug, um wieder anzufangen.</p>
+    <div class="vorwort-signature">Dein vivoDarm-Team</div>
+    <div class="vorwort-name">vivoDarm · Reizdarm verstehen, Alltag zurückgewinnen</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 5 – CHAPTER BREAK 01 ══════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="chapter-break-num">01</div>
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 40 L24 16 L40 40" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 40 L56 24" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="56" cy="24" r="4" stroke="rgba(205,217,200,0.6)" stroke-width="2" fill="rgba(205,217,200,0.1)"/>
+    <path d="M8 52 L56 52" stroke="rgba(205,217,200,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M16 40 Q24 36 32 40 Q40 44 48 40" stroke="rgba(205,217,200,0.4)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="chapter-label">Kapitel 01</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Die Reise-<br>Herausforderung</div>
+  <div class="chapter-break-desc">Warum macht Reisen den Darm verrückt – auch wenn du dich eigentlich freust? In diesem Kapitel erfährst du die biologischen und psychologischen Mechanismen, die auf Reisen deinen Darm belasten, und was dein Reizdarm-Typ auf Reisen bedeutet.</div>
+</div>
+
+<!-- ══ SEITE 6 – WARUM REISEN DEN DARM STRESST ═════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 01 · Die Reise-Herausforderung</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Der Mechanismus</div>
+  <div class="content-title">Warum Reisen den<br>Darm aus dem <em>Takt</em> bringt</div>
+  <p class="body-text" style="margin-bottom:14px;">Reisen ist physiologischer Stress – selbst wenn er sich gut anfühlt. Der Körper verlässt seinen gewohnten Rhythmus: andere Schlafzeiten, andere Esszeiten, andere Umgebungsbakterien, anderes Wasser. Für einen gesunden Darm ist das lösbar. Für einen Reizdarm ist es ein Triggerbündel.</p>
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-number">70%</div><div class="stat-label">der IBS-Betroffenen schränken Reisen ein oder verzichten ganz</div></div>
+    <div class="stat-box"><div class="stat-number">40%</div><div class="stat-label">erleben einen Reizdarm-Schub innerhalb der ersten 48h</div></div>
+    <div class="stat-box"><div class="stat-number">3×</div><div class="stat-label">höheres Traveler's-Diarrhea-Risiko bei IBS-Betroffenen</div></div>
+  </div>
+  <div class="trigger-list">
+    <div class="trigger-item"><div class="trigger-title">Zerstörter Schlaf-Wach-Rhythmus</div><div class="trigger-desc">Der Darm hat eine eigene innere Uhr, die mit dem zirkadianen Rhythmus synchronisiert ist. Andere Schlafzeiten, Jetlag oder nächtliche Flüge bringen diese Uhr durcheinander – mit direkten Auswirkungen auf Motilität und Schmerzwahrnehmung.</div></div>
+    <div class="trigger-item"><div class="trigger-title">Unbekanntes Essen ohne Kontrolle über Zutaten</div><div class="trigger-desc">Restaurants, Buffets und lokale Küchen verwenden Zwiebeln, Knoblauch, Hülsenfrüchte und Laktose oft versteckt. Die fehlende Kontrolle ist sowohl biologisch als auch psychologisch belastend.</div></div>
+    <div class="trigger-item"><div class="trigger-title">Antizipationsangst und sozialer Druck</div><div class="trigger-desc">Die Angst vor Symptomen auf Reisen erzeugt selbst Kortisol – und löst damit genau die Symptome aus, die du vermeiden wolltest. Ein klassischer Reizdarm-Kreislauf, der sich auf Reisen besonders verschärft.</div></div>
+    <div class="trigger-item"><div class="trigger-title">Fremde Mikrobiom-Umgebung</div><div class="trigger-desc">Anderes Trinkwasser, andere lokale Bakterien, andere Kühlkettensicherheit: Das Reise-Mikrobiom reagiert auf jede neue Umgebung mit einer Anpassungsphase. Diese dauert 3–7 Tage – und fällt oft genau mit dem Urlaub zusammen.</div></div>
+  </div>
+  <div class="tip-card" style="margin-top:8px;">
+    <div class="tip-card-label">Der Schlüssel: Vorhersehbarkeit schaffen</div>
+    <div class="tip-card-text">Reisen mit Reizdarm gelingt nicht durch Vermeidung – sondern durch Struktur. Wer Esszeiten, Schlafzeiten und Routinen auf Reisen so weit wie möglich beibehält, reduziert Trigger systematisch.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 7 – REIZDARM-TYP AUF REISEN ══════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 01 · Die Reise-Herausforderung</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Dein Reise-Profil</div>
+  <div class="content-title">Dein Reizdarm-Typ<br>auf <em>Reisen</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Je nach Reizdarm-Typ sind die spezifischen Herausforderungen auf Reisen unterschiedlich – und damit auch die Strategien. Erkenne dein Profil und passe deinen Plan entsprechend an.</p>
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="type-badge" style="background:#fdecea;color:#c0392b;">IBS-D</div>
+      <div class="type-title">Diarrhoe-dominant</div>
+      <div class="type-list">Hauptrisiko: Unbekanntes Essen, fremdes Wasser, Stress · Häufige Toilettengänge mit Dringlichkeit · Angst in Situationen ohne Toilettenzugang (Flug, Bus, Tour)</div>
+      <div class="type-strategy"><strong>Strategie:</strong> Immodium® als Notfall-Reserve · Toiletten vorab kartieren · Spezialmahlzeit im Flug bestellen · FODMAP-Reduktion konsequent beibehalten · Präventiv 4-7-8 Atemübung vor Stresssituationen</div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge" style="background:var(--amber-light);color:var(--amber-dark);">IBS-C</div>
+      <div class="type-title">Verstopfungs-dominant</div>
+      <div class="type-list">Hauptrisiko: Weniger Bewegung (Flug, Strand), anderer Alltag, dehydrierung · Verstopfung nimmt durch Reise oft zu · Blähbauch durch neue Lebensmittel</div>
+      <div class="type-strategy"><strong>Strategie:</strong> Viel stilles Wasser · Magnesium täglich · Spaziergänge priorisieren · Ballaststoffreiche sichere Optionen wählen · Laktuloseanteil als Notfall mitführen</div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge" style="background:var(--sage-light);color:var(--sage-dark);">IBS-M</div>
+      <div class="type-title">Gemischter Typ</div>
+      <div class="type-list">Hauptrisiko: Unberechenbarkeit, beide Szenarien möglich · Reisestress kann in beide Richtungen triggern · Schwer vorherzusagen</div>
+      <div class="type-strategy"><strong>Strategie:</strong> Beide Notfallmedikamente mitführen · Reise-Tagebuch konsequent führen · Trigger systematisch aufzeichnen · Flexible Tagesplanung mit Puffer</div>
+    </div>
+  </div>
+  <div class="insight-box" style="margin-top:12px;">
+    <div class="insight-box-label">Wichtig: Reise-Modus ist anders</div>
+    <div class="insight-box-text">Dein Darm-Verhalten auf Reisen ist oft anders als zu Hause – selbst wenn du dieselbe Ernährung beibehältst. Verstehe das nicht als Versagen deiner Strategie, sondern als normale Mikrobiom-Anpassung. Nach 3–5 Tagen stabilisiert sich der Darm meist, wenn Esszeiten und Schlaf stabil bleiben.</div>
+  </div>
+  <div class="tip-card" style="margin-top:8px;">
+    <div class="tip-card-label">Vor jeder Reise: Dein Basis-Check</div>
+    <div class="tip-card-text">Wie ist dein Darm gerade in Form? Notiere 5 Tage vor der Reise täglich Symptome und Stresslevel. So weißt du, ob du mit stabilem oder instabilem Darm reist – und kannst deine Strategie entsprechend anpassen.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 8 – DAS REISE-MIKROBIOM ══════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 01 · Die Reise-Herausforderung</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Dein inneres Ökosystem auf Reisen</div>
+  <div class="content-title">Was mit deinem<br><em>Mikrobiom</em> passiert</div>
+  <p class="body-text" style="margin-bottom:14px;">Dein Mikrobiom ist hochsensibel gegenüber Veränderungen in Ernährung, Umgebung und Rhythmus. Reisen setzt es allen drei gleichzeitig aus. Das erklärt, warum selbst Menschen, die daheim gut eingestellt sind, auf Reisen Schübe erleben.</p>
+  <div class="two-col">
+    <div>
+      <div class="warning-card" style="margin:0;">
+        <div class="warning-card-label">Was sich auf Reisen verändert</div>
+        <div class="warning-card-text">
+          <strong>Anderes Trinkwasser:</strong> Anderer Mineralgehalt, andere lokale Bakterienstämme → Darm-Irritation in den ersten Tagen<br><br>
+          <strong>Traveler's Diarrhea:</strong> Enterotoxische E.coli und andere Keime sind in vielen Ländern im Leitungswasser oder rohem Gemüse präsent – für IBS-Betroffene riskanter<br><br>
+          <strong>Klimaveränderung:</strong> Hitze fördert Dehydrierung, die direkt die Stuhlkonsistenz beeinflusst
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tip-card" style="margin:0;">
+        <div class="tip-card-label">Mikrobiom schützen auf Reisen</div>
+        <div class="tip-card-text">
+          <strong>2 Wochen vorher:</strong> Probiotika starten (Lactobacillus/Bifidobacterium)<br><br>
+          <strong>Unterwegs:</strong> Nur Flaschenwasser trinken (auch für Zähneputzen in Risikoländern) · Fermentiertes meiden (lokale Varianten unbekannt) · Rohe Salate in Hochrisikoländern meiden<br><br>
+          <strong>Täglich:</strong> Präbiotische Lebensmittel (Hafer, Banane) als Anker
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stat-row" style="margin-top:14px;">
+    <div class="stat-box"><div class="stat-number">3–7</div><div class="stat-label">Tage braucht das Mikrobiom zur Anpassung an neue Umgebung</div></div>
+    <div class="stat-box"><div class="stat-number">80%</div><div class="stat-label">der Traveler's Diarrhea-Fälle durch rohes Gemüse/Wasser</div></div>
+    <div class="stat-box"><div class="stat-number">2 Wo.</div><div class="stat-label">Probiotika vorab reduzieren das TD-Risiko signifikant</div></div>
+  </div>
+  <div class="insight-box" style="margin-top:10px;">
+    <div class="insight-box-label">Die Anpassungsphase annehmen</div>
+    <div class="insight-box-text">Die ersten 3 Tage einer Reise sind mikrobiologisch gesehen die kritischsten. Plant du Reisen so, dass die ersten 2–3 Tage weniger intensiv sind (weniger Restaurantbesuche, mehr eigene Snacks), gibt du deinem Mikrobiom Zeit, sich anzupassen, bevor die stressigeren Aktivitäten beginnen.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 9 – CHAPTER BREAK 02 ══════════════════════════════ -->
+<div class="page chapter-break light">
+  <div class="chapter-break-num">02</div>
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="12" y="20" width="40" height="32" rx="4" stroke="var(--sage-dark)" stroke-width="2" fill="rgba(78,107,74,0.08)"/>
+    <path d="M22 20V16C22 13.8 23.8 12 26 12H38C40.2 12 42 13.8 42 16V20" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20 34H44" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M20 40H36" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="46" cy="44" r="8" fill="var(--sage-dark)" fill-opacity="0.15" stroke="var(--sage-dark)" stroke-width="1.5"/>
+    <path d="M43 44L45 46L49 42" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="chapter-label">Kapitel 02</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Vorbereitung<br>ist alles</div>
+  <div class="chapter-break-desc">Die meisten Reise-Schübe kommen nicht auf der Reise – sie werden durch mangelnde Vorbereitung erst möglich. In diesem Kapitel bekommst du deine Reiseapotheke, die optimale Darmvorbereitung und einen Leitfaden für das Arztgespräch.</div>
+</div>
+
+<!-- ══ SEITE 10 – REISEAPOTHEKE & CHECKLISTE ═══════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 02 · Vorbereitung ist alles</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Dein Reise-Notfallset</div>
+  <div class="content-title">Die IBS-<em>Reiseapotheke</em></div>
+  <p class="body-text" style="margin-bottom:12px;">Diese Apotheke gehört in jede Reisetasche – unabhängig vom Reiseziel. Teile sie auf: ein Set im Handgepäck, ein Set im Koffer. Doppelt ist sicherer.</p>
+  <div class="drawer-grid">
+    <div class="drawer-item"><div class="drawer-icon">💊</div><div class="drawer-name">Buscopan®</div><div class="drawer-note">Butylscopolamin – bei Krämpfen, sofort wirksam, rezeptfrei</div></div>
+    <div class="drawer-item"><div class="drawer-icon">🌿</div><div class="drawer-name">IBgard® Kapseln</div><div class="drawer-note">Pfefferminzöl magensaftresistent, Low-FODMAP-konform</div></div>
+    <div class="drawer-item"><div class="drawer-icon">💉</div><div class="drawer-name">Immodium® akut</div><div class="drawer-note">Loperamid – für IBS-D-Notfälle, max. 2x tägl.</div></div>
+    <div class="drawer-item"><div class="drawer-icon">🫧</div><div class="drawer-name">Simethicon</div><div class="drawer-note">Bei starken Blähungen, schnell wirkend, kein Rezept</div></div>
+    <div class="drawer-item"><div class="drawer-icon">🧫</div><div class="drawer-name">Probiotika (Kapseln)</div><div class="drawer-note">Kühlkettenfrei z.B. Kijimea® K53, täglich nehmen</div></div>
+    <div class="drawer-item"><div class="drawer-icon">🪨</div><div class="drawer-name">Smecta® / Kohle</div><div class="drawer-note">Adsorbens bei Traveler's Diarrhea oder Vergiftung</div></div>
+    <div class="drawer-item"><div class="drawer-icon">🔆</div><div class="drawer-name">Magnesium 300mg</div><div class="drawer-note">Abends – IBS-C, Schlafförderung, Stressreduktion</div></div>
+    <div class="drawer-item"><div class="drawer-icon">🌡️</div><div class="drawer-name">Wärmepflaster</div><div class="drawer-note">ThermaCare® – diskret unter Kleidung bei Krämpfen</div></div>
+    <div class="drawer-item"><div class="drawer-icon">🫖</div><div class="drawer-name">Pfefferminztee</div><div class="drawer-note">10 Teebeutel – überall verfügbar, Darmmuskel entspannend</div></div>
+  </div>
+  <div class="two-col" style="margin-top:10px;">
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Handgepäck-Must-Haves</div>
+      <div class="tip-card-text">Buscopan · IBgard · Immodium · Probiotika · 2 Teebeutel · Wärmepflaster · eigene Snacks (Reiswaffeln, Mandelmus) · stilles Wasser 500ml</div>
+    </div>
+    <div class="warning-card" style="margin:0;">
+      <div class="warning-card-label">Flüssigkeiten &amp; Zoll</div>
+      <div class="warning-card-text">Flüssige Medikamente (Simethicon-Tropfen) im 100ml-Behälter transportieren oder aufgeben. Tabletten und Kapseln sind im Handgepäck uneingeschränkt erlaubt. Originalverpackung behalten für Zollkontrolle.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 11 – DARM-VORBEREITUNG VOR DER REISE ══════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 02 · Vorbereitung ist alles</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Vor der Abreise</div>
+  <div class="content-title">Deinen Darm auf die<br><em>Reise vorbereiten</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Die beste Reisevorbereitung beginnt 2 Wochen vor der Abreise. Ein stabiler Darm reist besser als ein instabiler – diese Phase entscheidet, wie gut dein Mikrobiom mit der neuen Umgebung umgeht.</p>
+  <div class="item-list">
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M9 6v3l2 2"/></svg></div>
+      <div><div class="item-title">2 Wochen vorher: Probiotika starten</div><div class="item-desc">Beginne mit einem hochwertigen Multispecies-Probiotikum (≥10⁹ KBE, Lactobacillus + Bifidobacterium). Es braucht 10–14 Tage, um im Darm anzukommen. Kijimea® K53 oder Vivomixx® sind reiseerprobt und kühlkettenfrei verfügbar.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M9 3C6 3 4 5 4 8c0 4 5 7 5 7s5-3 5-7c0-3-2-5-5-5z"/></svg></div>
+      <div><div class="item-title">1 Woche vorher: Ernährung stabilisieren</div><div class="item-desc">Keine neuen Lebensmittel in der Woche vor der Reise. Bleibe bei bewährten, sicheren Mahlzeiten. Vermeide High-FODMAP-Experimente und Alkohol. Schlaf stabilisieren – gleiche Schlafzeiten wie geplant auf der Reise.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M3 9h12M9 3l3 6-3 6"/></svg></div>
+      <div><div class="item-title">3 Tage vorher: Low-FODMAP strenger einhalten</div><div class="item-desc">Reduziere die FODMAP-Last in den letzten 3 Tagen vor Abreise. Ein ruhiger Darm startet besser. Leichte Kost, viel stilles Wasser, bekannte Rezepte.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="12" height="10" rx="2"/><path d="M6 4V3M12 4V3"/></svg></div>
+      <div><div class="item-title">Abreisetag: Bewusster Start</div><div class="item-desc">Iss vor der Abreise zu Hause – was du kennst und verträgst. Kein Experiment am Flughafen. Nimm genug sichere Snacks mit. Erste große Mahlzeit erst wenn du angekommen bist und dich sicher fühlst.</div></div>
+    </div>
+  </div>
+  <div class="insight-box" style="margin-top:8px;">
+    <div class="insight-box-label">Der erste Urlaubstag</div>
+    <div class="insight-box-text">Plane den ersten Tag nach Ankunft bewusst ruhig ein. Kein intensives Sightseeing, kein Buffet-Marathon, kein lokales Street Food. Lass dem Darm 24 Stunden Zeit anzukommen. Das ist keine Schwäche – das ist Strategie.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 12 – MEDIZINISCHE VORBEREITUNG ════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 02 · Vorbereitung ist alles</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Arztgespräch &amp; Dokumentation</div>
+  <div class="content-title">Medizinische<br><em>Vorbereitung</em></div>
+  <p class="body-text" style="margin-bottom:12px;">4–6 Wochen vor einer längeren Reise (besonders Fernreisen) lohnt sich ein kurzes Gespräch mit dem behandelnden Arzt. Hier ist, was du besprechen und mitbringen solltest.</p>
+  <div class="script-block">
+    <div class="script-label">Was du deinen Arzt fragen solltest</div>
+    <div class="script-text">„Ich plane eine Reise nach [Ziel] für [Dauer]. Ich habe Reizdarmsyndrom. Können wir besprechen, welche Medikamente ich für den Notfall mitnehmen sollte und ob es spezifische Risiken für dieses Reiseziel gibt?"</div>
+  </div>
+  <div class="two-col" style="margin-top:12px;">
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Bitte darum mitzubekommen</div>
+      <div class="tip-card-text">
+        · Kurzer Arztbrief auf Englisch (Diagnose, Medikamente)<br>
+        · Rezept für Notfallmedikamente (Immodium, Buscopan hochdosiert)<br>
+        · Ggf. Antibiotikum für Traveler's Diarrhea (Rifaximin® oder Azithromycin)<br>
+        · Liste deiner aktuellen Medikamente mit INN-Namen (internationale Bezeichnungen)
+      </div>
+    </div>
+    <div class="insight-box" style="margin:0;">
+      <div class="insight-box-label">Reiseimpfungen &amp; IBS</div>
+      <div class="insight-box-text">Manche Reiseimpfungen (besonders orale Cholera-Impfung, Typhus-Schluckimpfung) können den Darm vorübergehend belasten. Platziere Impfungen mindestens 2 Wochen vor Abreise. Hepatitis-A-Impfung ist für Fernreisen mit IBS besonders empfohlen – sie schützt vor einem der häufigsten Darm-Auslöser im Ausland.</div>
+    </div>
+  </div>
+  <div class="warning-card" style="margin-top:12px;">
+    <div class="warning-card-label">Fernreisen: Rotes-Kreuz-Apotheke</div>
+    <div class="warning-card-text">Für Reisen in Länder mit eingeschränkter medizinischer Versorgung (Teile Asiens, Afrikas, Südamerikas): Lass dir vom Arzt ein Notfall-Antibiotikum (Rifaximin® wirkt lokal im Darm, kaum systemisch) mitgeben. Es ist nur für echte Notfälle – aber es kann eine Reise retten.</div>
+  </div>
+  <div class="tip-card" style="margin-top:10px;">
+    <div class="tip-card-label">Digitales Notfall-Dokument erstellen</div>
+    <div class="tip-card-text">Foto des Arztbriefs, Medikamentenliste und Notfallkontakt (Hausarzt + Gastroenterologe) im Handy als Screenshot speichern. In der Apotheken-App „Mediteo" oder „MyTherapy" kannst du dein Medikamentenprofil hinterlegen – auch offline verfügbar.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 13 – CHAPTER BREAK 03 ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="chapter-break-num">03</div>
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 32 L20 20 L32 28 L44 16 L56 24" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="32" cy="44" r="10" stroke="rgba(205,217,200,0.6)" stroke-width="2" fill="rgba(205,217,200,0.08)"/>
+    <path d="M29 44 L31 46 L35 42" stroke="rgba(205,217,200,0.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="chapter-label">Kapitel 03</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Unterwegs<br>essen</div>
+  <div class="chapter-break-desc">Im Flugzeug, im Hotel, im Restaurant in der Fremde – überall lauern potenzielle Trigger. In diesem Kapitel bekommst du konkrete Strategien für jede Situation: was du bestellen kannst, was du vermeidest und wie du kommunizierst.</div>
+</div>
+
+<!-- ══ SEITE 14 – FLUGZEUG, ZUG & AUTO ════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 03 · Unterwegs essen</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Transport-Ernährung</div>
+  <div class="content-title">Flugzeug, Zug<br>&amp; <em>Auto</em></div>
+  <div class="meal-options">
+    <div class="meal-option">
+      <div class="meal-option-icon">✈️</div>
+      <div class="meal-option-title">Im Flugzeug</div>
+      <div class="meal-option-desc">Spezialmahlzeiten 24–48h vorher bestellen: „Low Fat/Low Fibre Meal" (LFLM) oder „Gluten Free Meal" (GFML) sind meist IBS-sicherer als Standard. Eigene Snacks ins Handgepäck.</div>
+      <div class="meal-option-tag">Vorab bestellen!</div>
+    </div>
+    <div class="meal-option">
+      <div class="meal-option-icon">🚂</div>
+      <div class="meal-option-title">Im Zug</div>
+      <div class="meal-option-desc">Bordbistro meist ungünstig (Weißbrot, Snacks mit Süßstoffen). Eigene Lunchbox mitnehmen. Pfefferminztee im Thermobecher. Reiswaffeln + Mandelmus als Reserve.</div>
+      <div class="meal-option-tag">Eigenes mitbringen</div>
+    </div>
+    <div class="meal-option">
+      <div class="meal-option-icon">🚗</div>
+      <div class="meal-option-title">Im Auto</div>
+      <div class="meal-option-desc">Ideal: maximale Kontrolle. Kühlbox mit eigenen Mahlzeiten. Pausen alle 2h einplanen (Verdauung + Bewegung). Keine großen Autobahn-Raststätten-Mahlzeiten.</div>
+      <div class="meal-option-tag">Kühlbox empfohlen</div>
+    </div>
+  </div>
+  <div class="snack-grid">
+    <div class="snack-card"><div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Reiswaffeln (natur)</div></div><div class="snack-desc">Überall mitnehmbar, Low-FODMAP, nicht pürierend</div></div>
+    <div class="snack-card"><div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Mandelmus-Portionspäckchen</div></div><div class="snack-desc">Protein + gesunde Fette, kein Kühlen nötig</div></div>
+    <div class="snack-card"><div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Gekochte Eier (hart)</div></div><div class="snack-desc">Bis 4h ohne Kühlung haltbar, sättigend</div></div>
+    <div class="snack-card"><div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Reife Banane</div></div><div class="snack-desc">Low-FODMAP (reif), eigene Verpackung, einfach</div></div>
+    <div class="snack-card"><div class="snack-header"><div class="snack-dot amber"></div><div class="snack-name">Flughafen-Sandwiches</div></div><div class="snack-desc">Oft Weizen + Zwiebeln – prüfe Etikett oder meide</div></div>
+    <div class="snack-card"><div class="snack-header"><div class="snack-dot red"></div><div class="snack-name">Protein-Riegel (Kette)</div></div><div class="snack-desc">Meist Sorbitol/Maltitol – häufiger IBS-Auslöser</div></div>
+  </div>
+  <div class="tip-card" style="margin-top:8px;">
+    <div class="tip-card-label">Flugzeug-Sondermahlzeit bestellen (IATA-Codes)</div>
+    <div class="tip-card-text">LFLM = Low Fat/Low Fibre · GFML = Glutenfrei · DBML = Diabetiker-Mahlzeit (oft weniger FODMAP) · Anruf/Online beim Airline-Check-in, spätestens 24h vor Flug.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 15 – IM HOTEL ═════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 03 · Unterwegs essen</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Hotel-Strategie</div>
+  <div class="content-title">Im Hotel:<br><em>sicher frühstücken</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Das Hotel-Frühstück ist oft das IBS-freundlichste Essen des Tages – wenn du weißt, worauf du achten musst. Und mit ein paar Tricks wird auch das Hotelzimmer zum Ernährungs-Vorteil.</p>
+  <div class="item-list">
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M6 9l2 2 4-4"/></svg></div>
+      <div><div class="item-title">Sicher am Frühstücksbuffet</div><div class="item-desc">Rührei oder Spiegelei (einfach, ohne Zwiebeln) · Gekochter Reis oder Weißbrot (Low-FODMAP in kleinen Mengen) · Frischer Aufschnitt ohne Würste/Marinaden · Melone oder Trauben · Schwarztee oder Kaffee (wenn du ihn verträgst)</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M9 3l1.5 4h4l-3.5 2.5 1.5 4L9 11l-3.5 2.5 1.5-4L3.5 7h4z"/></svg></div>
+      <div><div class="item-title">Meide am Frühstücksbuffet</div><div class="item-desc">Muesli mit getrockneten Früchten · Normale Milch / Joghurt (Laktose) · Fertige Rührei-Mischungen (Zwiebeln, Paprika) · Würstchen und verarbeitete Fleischprodukte · Fruchtsäfte und Smoothies · Gebäck mit Schokolade/Nüssen</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M9 7v4M7 9h4"/></svg></div>
+      <div><div class="item-title">Minikühlschrank strategisch nutzen</div><div class="item-desc">Frage bei Check-in nach dem Minikühlschrank. Kaufe im nächsten Supermarkt: Laktosefreier Joghurt, reife Bananen, Reiswaffeln, stilles Wasser. So hast du immer eine sichere Option – auch wenn Frühstück oder Restaurantessen schiefläuft.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M5 9C5 7 7 5 9 5s4 2 4 4-2 4-4 4-4-2-4-4z"/><path d="M9 5V3M9 15v-2"/></svg></div>
+      <div><div class="item-title">Wasserkocher im Zimmer</div><div class="item-desc">Die meisten Hotels haben einen. Nutze ihn für Pfefferminztee am Morgen (Darmmuskel-Entspannung) und für heißes Wasser bei Blähungen. Teebeutel in dein Handgepäck packen.</div></div>
+    </div>
+  </div>
+  <div class="tip-card" style="margin-top:8px;">
+    <div class="tip-card-label">Beim Check-in anfragen</div>
+    <div class="tip-card-text">„Ich habe eine Lebensmittelunverträglichkeit. Kann mir die Küche beim Frühstück auf Anfrage Rührei ohne Zwiebeln und Paprika machen?" – Diese Bitte wird in 90% der Hotels erfüllt. Du musst keine Diagnose nennen.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 16 – RESTAURANT IM AUSLAND ═══════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 03 · Unterwegs essen</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Restaurant-Strategie</div>
+  <div class="content-title">Restaurants weltweit<br><em>sicher navigieren</em></div>
+  <p class="body-text" style="margin-bottom:12px;">In einem fremden Restaurant in einer fremden Sprache IBS-sicher zu bestellen, ist eine eigene Kunst. Hier sind die universellen Regeln – unabhängig vom Reiseziel.</p>
+  <div class="two-col">
+    <div>
+      <div class="tip-card" style="margin:0;margin-bottom:10px;">
+        <div class="tip-card-label">Universell sichere Optionen</div>
+        <div class="tip-card-text">✓ Gegrilltes Fleisch oder Fisch (einfach gewürzt)<br>✓ Gedünstetes oder gedämpftes Gemüse<br>✓ Reis, Kartoffeln (nicht frittiert)<br>✓ Klare Brühen und Suppen<br>✓ Hartgekochte Eier<br>✓ Olivenöl + Zitrone als Dressing</div>
+      </div>
+      <div class="warning-card" style="margin:0;">
+        <div class="warning-card-label">Universell problematisch</div>
+        <div class="warning-card-text">✗ Saucen &amp; Dips (versteckte Zwiebeln/Knoblauch)<br>✗ Frittiertes in unbekanntem Öl<br>✗ Hülsenfrüchte aller Art<br>✗ Lokale Desserts (meist viel Laktose/Fruktose)<br>✗ Große Portionen unter Zeitdruck</div>
+      </div>
+    </div>
+    <div>
+      <div class="script-block" style="margin:0;">
+        <div class="script-label">Universelle Bestellformel (auf Englisch)</div>
+        <div class="script-text">„I have a digestive condition. Could I have grilled [chicken/fish] with steamed vegetables and rice, without onions, garlic or creamy sauces? Thank you so much."</div>
+      </div>
+      <div class="insight-box" style="margin:10px 0 0;">
+        <div class="insight-box-label">Restaurant vorab prüfen</div>
+        <div class="insight-box-text">Google Maps · Yelp · TheFork: Speisekarte online prüfen, bevor du hingehst. Restaurants mit einfacher Karte (gegrillte Gerichte, klare Saucen) bevorzugen. Komplexe Fusionküche und Tapas-Restaurants sind schwieriger zu navigieren.</div>
+      </div>
+    </div>
+  </div>
+  <div class="three-col" style="margin-top:14px;">
+    <div class="snack-card" style="padding:12px 14px;"><div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Japanisch/Asiatisch</div></div><div class="snack-desc">Sashimi, Sushi (Reis + Fisch) ohne Saucen, Miso-Suppe (vorsicht: oft Zwiebeln), gedünsteter Tofu mit Reis</div></div>
+    <div class="snack-card" style="padding:12px 14px;"><div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Mediterran/Griechisch</div></div><div class="snack-desc">Gegrillter Fisch, Souvlaki ohne Sauce, Reisgericht, gedünstetes Gemüse, Olivenöl-Zitronen-Dressing</div></div>
+    <div class="snack-card" style="padding:12px 14px;"><div class="snack-header"><div class="snack-dot amber"></div><div class="snack-name">Indisch/Thai</div></div><div class="snack-desc">Vorsicht: Knoblauch &amp; Zwiebeln in fast allem. Plain Rice + gegrilltes Fleisch anfragen. Coconut-Curries besser als Tomaten-Curries</div></div>
+  </div>
+</div>
+
+<!-- ══ SEITE 17 – CHAPTER BREAK 04 ════════════════════════════ -->
+<div class="page chapter-break light">
+  <div class="chapter-break-num">04</div>
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="20" stroke="var(--sage-dark)" stroke-width="2" fill="rgba(78,107,74,0.08)"/>
+    <path d="M32 12V8" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M32 56v-4" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M12 32H8" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M56 32h-4" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M32 24v8l4 4" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="chapter-label">Kapitel 04</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Verschiedene<br>Reisearten</div>
+  <div class="chapter-break-desc">Strand, Stadt, Fernreise – jede Reiseart bringt eigene Herausforderungen für den Reizdarm. In diesem Kapitel bekommst du maßgeschneiderte Strategien für deine Art zu reisen.</div>
+</div>
+
+<!-- ══ SEITE 18 – STRANDURLAUB & ALL-INCLUSIVE ════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 04 · Verschiedene Reisearten</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Sonne, Strand &amp; Buffet</div>
+  <div class="content-title">Strandurlaub &amp;<br><em>All-Inclusive</em></div>
+  <p class="body-text" style="margin-bottom:12px;">All-Inclusive klingt nach Entspannung – für den Reizdarm ist es oft eine Herausforderung. Das Buffet lädt zu Überessen ein, die Hitze beeinflusst die Verdauung, und Poolbar-Drinks sind FODMAP-Bomben. Mit der richtigen Strategie gelingt auch das.</p>
+  <div class="item-list">
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M3 15L9 3L15 15"/><path d="M5 11h8"/></svg></div>
+      <div><div class="item-title">Buffet-Strategie: Erst erkunden, dann essen</div><div class="item-desc">Geh erst einmal rum und sieh alle Optionen an, bevor du anfängst zu essen. Bevorzuge die einfachsten Gerichte: gegrilltes Fleisch/Fisch, gekochter Reis, einfache Salate mit Olivenöl. Meide komplexe Saucen, Pastasalate und Desserts.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 6v4l2 2"/></svg></div>
+      <div><div class="item-title">Essenszeiten im Urlaub beibehalten</div><div class="item-desc">Das All-Inclusive-Buffet verführt zum Grasen. Widerstehe: Esse 3 Mahlzeiten zu festen Zeiten. Dein Darm liebt Rhythmus – auch im Urlaub. Zwischen den Mahlzeiten: nur stilles Wasser oder Tee.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M4 14s0-8 5-8 5 8 5 8"/><path d="M9 6V4"/></svg></div>
+      <div><div class="item-title">Hitze &amp; Darm: Was passiert</div><div class="item-desc">Bei Hitze verschiebt der Körper Blut zur Peripherie – weg vom Verdauungssystem. Das verlangsamt die Verdauung und begünstigt Blähungen. Mehr stilles Wasser (2,5–3L täglich), morgens und abends essen wenn's kühler ist, Mittagessen leicht halten.</div></div>
+    </div>
+  </div>
+  <div class="two-col" style="margin-top:8px;">
+    <div class="warning-card" style="margin:0;">
+      <div class="warning-card-label">Poolbar: Diese Getränke meiden</div>
+      <div class="warning-card-text">Fruchtsäfte · Frozen Cocktails (Fruktose + Eis) · Cola und Limo mit Süßstoff · Alkohol auf nüchternen Magen · Kokosmilch-Drinks (hohe FODMAPs in großen Mengen)</div>
+    </div>
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Sichere Getränke am Pool</div>
+      <div class="tip-card-text">Stilles Wasser (in Flaschen) · Tonic Water ohne Süßstoff · Schwarztee oder Grüntee kalt · Dry Gin mit stillem Wasser (mit Vorsicht, kein Tonic-Süßstoff) · Frisch gepresster Orangensaft (kleine Menge)</div>
+    </div>
+  </div>
+  <div class="insight-box" style="margin-top:10px;">
+    <div class="insight-box-label">Wasserqualität am Urlaubsort</div>
+    <div class="insight-box-text">In Mittelmeerländern, Osteuropa und den meisten Tropengebieten: Nur Flaschenwasser trinken – auch zum Zähneputzen und beim Duschen den Mund schließen. Auch Eis in Getränken kann aus Leitungswasser gemacht sein – im Zweifelsfall ohne Eis.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 19 – STÄDTEREISEN ════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 04 · Verschiedene Reisearten</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Urban Travel</div>
+  <div class="content-title"><em>Städtereisen</em> mit<br>Reizdarm meistern</div>
+  <p class="body-text" style="margin-bottom:12px;">Städtereisen sind intensiv: viel Laufen, unregelmäßige Esszeiten, fremde Restaurants, öffentliche Toiletten. Mit der richtigen Vorbereitung bleibst du flexibel – ohne ständig an deinen Darm denken zu müssen.</p>
+  <div class="emergency-grid">
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot"></div><div class="emergency-title">Touren &amp; Sightseeing</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Stadtplan mit markierten öffentlichen Toiletten (vorher googeln oder App)</div>
+        <div class="emergency-step">Früh ausreichend frühstücken – nicht auf nüchternen Magen losziehen</div>
+        <div class="emergency-step">Buscopan + IBgard im Tagesrucksack</div>
+        <div class="emergency-step">Eigene Snacks dabei – Touristenrestaurants sind teuer &amp; unvorhersehbar</div>
+        <div class="emergency-step">Pausen alle 90 Min. einplanen – nicht durch Erschöpfung Trigger setzen</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background:var(--amber);"></div><div class="emergency-title">Toiletten finden</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">App „Flush" (iOS/Android): 200.000+ öffentliche Toiletten weltweit</div>
+        <div class="emergency-step">App „Where is Public Toilet" für spezifische Länder</div>
+        <div class="emergency-step">Einkaufszentren, Hotels und Kaffeeketten haben meist freie Toiletten</div>
+        <div class="emergency-step">In manchen Ländern (Frankreich, Deutschland) kosten öffentliche Toiletten – Kleingeld bereit haben</div>
+        <div class="emergency-step">Große Museen: immer WC bei Eingang nutzen, bevor Tour startet</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background:var(--sage-muted);"></div><div class="emergency-title">Supermarkt nutzen</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Lokaler Supermarkt am ersten Tag aufsuchen</div>
+        <div class="emergency-step">Reisewaffeln, hartes Ei, einfacher Joghurt (laktosefrei), Bananen kaufen</div>
+        <div class="emergency-step">Stilles Wasser in großer Flasche fürs Zimmer</div>
+        <div class="emergency-step">Frühstück im Zimmer statt Café = mehr Kontrolle, weniger Kosten</div>
+        <div class="emergency-step">Viele europäische Supermärkte haben täglich frische, simple Fertiggerichte</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background:#5a7a9a;"></div><div class="emergency-title">Transport &amp; Bewegung</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Zu Fuß gehen fördert die Verdauung – ist auf Städtereisen ein Vorteil</div>
+        <div class="emergency-step">U-Bahn und Bus: Toiletten vorher nutzen wenn möglich</div>
+        <div class="emergency-step">Bustouren mit langen Etappen: IBS-D-Reserve immer dabei</div>
+        <div class="emergency-step">Abends früh zurück – ausreichend Schlaf schützt den Darm</div>
+        <div class="emergency-step">Schritte zählen: 8.000–12.000 täglich = optimale Verdauungsunterstützung</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 20 – FERNREISEN & JETLAG ═════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 04 · Verschiedene Reisearten</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Fernreisen &amp; Zeitzonenwechsel</div>
+  <div class="content-title">Jetlag &amp; der<br><em>Darm-Rhythmus</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Fernreisen mit mehr als 4 Stunden Zeitzonenwechsel stellen den Darmrhythmus auf den Kopf. Die innere Uhr des Darms ist eng mit dem Schlaf-Wach-Rhythmus verbunden – Jetlag trifft also direkt die Verdauung.</p>
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-number">4–5</div><div class="stat-label">Tage braucht der Darm zur Anpassung nach Fernreise</div></div>
+    <div class="stat-box"><div class="stat-number">50%</div><div class="stat-label">der Reizdarm-Betroffenen berichten stärkere Symptome nach Fernflug</div></div>
+    <div class="stat-box"><div class="stat-number">1h</div><div class="stat-label">früher schlafen pro Tag hilft beim Anpassen nach Osten</div></div>
+  </div>
+  <div class="item-list">
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 3"/></svg></div>
+      <div><div class="item-title">Essenszeiten sofort anpassen</div><div class="item-desc">Beginne direkt beim Abflug, nach der Ortszeit des Ziellandes zu essen. Im Flugzeug: Mahlzeiten nach Zielzeit ausrichten, nicht nach Abflugszeit. Das beschleunigt die Anpassung des Darm-Rhythmus messbar.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M9 3C7 3 5 4.5 5 7c0 3 4 7 4 7s4-4 4-7c0-2.5-2-4-4-4z"/></svg></div>
+      <div><div class="item-title">Melatonin strategisch einsetzen</div><div class="item-desc">0,5–1 mg Melatonin am Abend des Ziellandes (erste 3–5 Tage) hilft dem Körper, sich schneller anzupassen. Niedrige Dosen (0,5 mg) sind wirksamer als hohe. In Deutschland apothekenpflichtig ab 0,5 mg – vorab kaufen.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M4 14l5-8 5 8"/><path d="M6 11h6"/></svg></div>
+      <div><div class="item-title">Erste 48h: Leichte Kost</div><div class="item-desc">Nach der Ankunft die ersten 48 Stunden mit leichter, bekannter Kost starten. Kein Street Food, kein Buffet-Abenteuer. Lass deinem Darm Zeit, sich zu akklimatisieren. Eine gute Basis ist: gekochter Reis, gegrilltes Fleisch, stilles Wasser.</div></div>
+    </div>
+  </div>
+  <div class="two-col" style="margin-top:6px;">
+    <div class="warning-card" style="margin:0;">
+      <div class="warning-card-label">Hochrisikoregionen für IBS-Betroffene</div>
+      <div class="warning-card-text">Süd- und Südostasien · Teile Lateinamerikas · Subsahara-Afrika: Hohes Risiko für Traveler's Diarrhea. Nur Flaschenwasser, kein rohes Gemüse, keine Straßenimbisse ohne Erhitzung.</div>
+    </div>
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Niedrigrisikoregionen</div>
+      <div class="tip-card-text">West- und Nordeuropa · Nordamerika · Japan · Australien/Neuseeland: Gute Wasserqualität, sichere Lebensmittelstandards. FODMAP-Kontrolle bleibt wichtig, TD-Risiko gering.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 21 – CHAPTER BREAK 05 ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="chapter-break-num">05</div>
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 8C32 8 20 20 20 32C20 40 25 46 32 46C39 46 44 40 44 32C44 20 32 8 32 8Z" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" fill="rgba(205,217,200,0.06)"/>
+    <path d="M26 32C26 28 29 25 32 25" stroke="rgba(205,217,200,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M32 46L32 56" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M26 52L32 56L38 52" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="chapter-label">Kapitel 05</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Stressmanagement<br>unterwegs</div>
+  <div class="chapter-break-desc">Reisestress ist für viele IBS-Betroffene der größte Trigger – nicht das Essen. In diesem Kapitel bekommst du diskrete Vagus-Techniken für Flugzeug und Hotel, und konkrete Strategien gegen Toilettenangst auf Reisen.</div>
+</div>
+
+<!-- ══ SEITE 22 – VAGUS AUF REISEN ═══════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 05 · Stressmanagement unterwegs</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Nervensystem beruhigen</div>
+  <div class="content-title">Vagus-Aktivierung<br>auf <em>Reisen</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Die gute Nachricht: Vagus-Techniken funktionieren überall. Im Flugzeug-Sitz, im Hotelzimmer, im Wartesaal – du brauchst nichts außer deinen Körper. Diese Übungen wurden für Reisesituationen angepasst.</p>
+  <div class="exercise-list">
+    <div class="exercise-card">
+      <div class="exercise-num">1</div>
+      <div><div class="exercise-title">4-7-8 Atmung im Flugzeugsitz</div><div class="exercise-desc">Einatmen 4 Sek., halten 7 Sek., ausatmen 8 Sek. Dreimal. Funktioniert mit geschlossenen Augen, kein Nachbar merkt etwas. Besonders wirkungsvoll beim Starten und Landen – wenn die Anspannung am höchsten ist.</div></div>
+      <div class="exercise-time">3 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">2</div>
+      <div><div class="exercise-title">Summen mit Musik-Kopfhörern</div><div class="exercise-desc">Kopfhörer aufsetzen (wie Musik hören) und leise summen. Die Vibration stimuliert den Vagusnerv direkt. Niemand bemerkt, dass du summst – sie denken, du singst mit. 2 Minuten reichen für eine messbare Wirkung.</div></div>
+      <div class="exercise-time">2 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">3</div>
+      <div><div class="exercise-title">Kältereiz an der Bordtoilette</div><div class="exercise-desc">Kaltes Wasser auf Handgelenke, Schläfen und Nacken – 30 Sekunden. Aktiviert den Tauchreflex, senkt Herzfrequenz und Kortisol sofort. Ideal vor einem langen Flugabschnitt oder nach einem stressigen Erlebnis.</div></div>
+      <div class="exercise-time">1 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">4</div>
+      <div><div class="exercise-title">Progressive Entspannung im Hotelzimmer</div><div class="exercise-desc">Lieg auf dem Bett. Beginne bei den Zehen: 5 Sek. anspannen, loslassen. Arbeite dich hoch bis zum Gesicht. 10 Minuten. Besonders wichtig am Ankunftsabend – gibt dem Nervensystem das Signal: „Wir sind sicher hier."</div></div>
+      <div class="exercise-time">10 Min.</div>
+    </div>
+  </div>
+  <div class="two-col" style="margin-top:8px;">
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Reisestress vs. Vorfreude unterscheiden</div>
+      <div class="tip-card-text">Aufregung und Angst fühlen sich körperlich ähnlich an – erhöhter Puls, Anspannung. Dein Gehirn entscheidet, welches Label du gibst. Wenn du merkst, dass du aufgeregt bist: sage laut oder im Kopf „Ich freue mich auf diese Reise." Das ist kein Trick – es ist Neurologie.</div>
+    </div>
+    <div class="insight-box" style="margin:0;">
+      <div class="insight-box-label">Reiseangst als eigenes Phänomen</div>
+      <div class="insight-box-text">Wenn die Reiseangst so stark ist, dass sie Reisen verhindert oder ständig überschattet, ist psychologische Begleitung hilfreich. CBT (kognitive Verhaltenstherapie) zeigt bei IBS-Reiseangst sehr gute Ergebnisse – auch in 6–8 Sitzungen.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 23 – TOILETTENANGST ══════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 05 · Stressmanagement unterwegs</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Das größte Tabuthema</div>
+  <div class="content-title">Toilettenangst auf<br><em>Reisen</em> überwinden</div>
+  <p class="body-text" style="margin-bottom:14px;">Die Angst, auf einer Reise keinen Zugang zu einer Toilette zu haben, ist für viele Reizdarm-Betroffene der eigentliche Reisekiller – mehr als jedes Symptom. Diese Angst ist verständlich und real. Und sie ist behandelbar.</p>
+  <div class="pull-quote">
+    <div class="pull-quote-deco">"</div>
+    <div class="pull-quote-text">Die Angst vor dem Schub verursacht oft mehr Schübe als der Schub selbst. Wer Toiletten vorab kennt, reist mit dem Gefühl von Kontrolle – und Kontrolle reduziert Kortisol.</div>
+  </div>
+  <div class="item-list" style="margin-top:8px;">
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M6 9l2 2 4-4"/></svg></div>
+      <div><div class="item-title">Toiletten vorab kartieren (Pre-Scouting)</div><div class="item-desc">Nutze Google Maps, die „Flush"-App oder reise-spezifische Foren, um vor jeder Aktivität die nächste öffentliche Toilette zu kennen. Nicht weil du sie brauchst – sondern damit dein Gehirn weiß, dass sie da ist. Diese Vorbereitung senkt Angst messbar.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 6v3l2 2"/></svg></div>
+      <div><div class="item-title">Prophylaktisch Toiletten nutzen</div><div class="item-desc">Besuche eine Toilette vor jeder Situation, in der du länger keinen Zugang hast (Tour, Flug, Fahrt). Nicht weil du musst – sondern als Vorsichtsmaßnahme. Diese Gewohnheit gibt dir Kontrolle und reduziert Anspannung.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M9 3c-3 0-6 3-6 6s3 6 6 6 6-3 6-6-3-6-6-6z"/><path d="M7 9l2 2 2-4"/></svg></div>
+      <div><div class="item-title">Graduelle Exposition: Sicherheitszone erweitern</div><div class="item-desc">Beginne mit kurzen Ausflügen (30 Min.) ohne garantierten Toilettenzugang. Steigere die Zeit langsam. Jeder Erfolg trainiert dein Nervensystem: „Ich schaffe das." Das baut echtes Vertrauen auf – kein Vermeidungsverhalten.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M3 9h12"/><path d="M9 3v12"/></svg></div>
+      <div><div class="item-title">Notfall-Plan für Reisen kennen</div><div class="item-desc">Für IBS-D: Immodium als Kurz-Stopper für begrenzte Zeit-Fenster (Stadtführung, Flug). Einmalige niedrige Dosis verlangsamt die Motilität für 4–6 Stunden ohne Umkehrung. In Absprache mit Arzt – als Werkzeug, nicht als Dauerlösung.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 24 – CHAPTER BREAK 06 ════════════════════════════ -->
+<div class="page chapter-break light">
+  <div class="chapter-break-num">06</div>
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 8L36 20H50L40 28L44 40L32 32L20 40L24 28L14 20H28L32 8Z" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(78,107,74,0.08)"/>
+  </svg>
+  <div class="chapter-label">Kapitel 06</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Dein Reise-<br>Notfallplan</div>
+  <div class="chapter-break-desc">Was tust du, wenn ein Schub kommt – in einem fremden Land, ohne vertraute Umgebung? In diesem Kapitel bekommst du konkrete Notfallszenarien, Sofortmaßnahmen und einen Leitfaden für medizinische Hilfe im Ausland.</div>
+</div>
+
+<!-- ══ SEITE 25 – REISE-NOTFALLPLAN ══════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 06 · Dein Reise-Notfallplan</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Wenn es nicht läuft</div>
+  <div class="content-title">Notfallszenarien<br>&amp; <em>Sofortmaßnahmen</em></div>
+  <div class="emergency-grid">
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot"></div><div class="emergency-title">Schub im Flugzeug</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Stewardess diskret informieren, dass du einen Gesundheits-Moment brauchst</div>
+        <div class="emergency-step">Buscopan nehmen sobald Krämpfe beginnen</div>
+        <div class="emergency-step">4-7-8 Atemübung sofort starten – Parasympathikus aktivieren</div>
+        <div class="emergency-step">Kaltes Wasser auf Handgelenke (Bordbad)</div>
+        <div class="emergency-step">Nicht verkrampfen – Angst verstärkt Krämpfe</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background:var(--amber);"></div><div class="emergency-title">Schub beim Sightseeing</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Flush-App öffnen, nächste Toilette finden</div>
+        <div class="emergency-step">Gruppe kurz informieren: „Ich brauche kurz eine Pause"</div>
+        <div class="emergency-step">Wärmepflaster anlegen (aus Rucksack)</div>
+        <div class="emergency-step">Stilles Wasser und Pfefferminztee trinken</div>
+        <div class="emergency-step">Programm für 1–2 Stunden reduzieren, Café aufsuchen</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background:#5a7a9a;"></div><div class="emergency-title">Arzt im Ausland</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">EU: EHIC-Karte (Europäische Krankenversicherungskarte) – ist auf der Rückseite der GKV-Karte</div>
+        <div class="emergency-step">Außerhalb EU: Auslandskrankenversicherung mit 24h-Hotline anrufen</div>
+        <div class="emergency-step">Hotel-Rezeption: „Can you recommend a doctor?" – meist schnellste Hilfe</div>
+        <div class="emergency-step">App „Doctolib" (Europa) oder „International SOS" (weltweit) für Arztsuche</div>
+        <div class="emergency-step">Arztbrief auf Englisch (aus Vorbereitung) mitbringen</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background:#c0392b;"></div><div class="emergency-title">Apotheke im Ausland</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">„Pharmacy" / „Pharmacie" / „Farmacia" / „Apotheke" überall auf Maps suchen</div>
+        <div class="emergency-step">INN-Name des Wirkstoffs nennen, nicht Markenname (Loperamid statt Immodium)</div>
+        <div class="emergency-step">Übersetzungskarte (Kapitel Vertiefung) zeigen</div>
+        <div class="emergency-step">In vielen Ländern sind mehr Medikamente rezeptfrei als in Deutschland</div>
+        <div class="emergency-step">Original-Verpackung als Referenz mitzeigen</div>
+      </div>
+    </div>
+  </div>
+  <div class="tip-card" style="margin-top:10px;">
+    <div class="tip-card-label">Sofort-Nummern sichern</div>
+    <div class="tip-card-text">112 (EU-Notruf) · Hausnummer deiner Krankenkasse (Auslandshotline auf Rückseite GKV-Karte) · Auslandskrankenversicherungs-Hotline · Nummer deines Hausarztes + Gastroenterologen · Botschaft des Reiselands (bei Fernreisen)</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 26 – WENN'S GAR NICHT KLAPPT ════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 06 · Dein Reise-Notfallplan</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Schwere Tage auf Reisen</div>
+  <div class="content-title">Wenn's gar nicht<br><em>klappt</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Es gibt Reisetage, an denen trotz aller Vorbereitung alles schiefläuft. Das ist keine Niederlage – es ist die Ausnahme, die die Regel bestätigt. Hier ist dein Recovery-Protokoll für diese Tage.</p>
+  <div class="item-list">
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l2 2"/></svg></div>
+      <div><div class="item-title">Schritt 1: Pause – und das ohne Schuldgefühl</div><div class="item-desc">Ein Reizdarm-Tag auf Reisen ist kein verschwendeter Urlaub. Gönn dir einen Ruhetag im Hotel. Netflix, Buch, stilles Wasser, leichtes Essen, Wärmepflaster. Dein Körper weiß, was er braucht.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></div>
+      <div><div class="item-title">Schritt 2: Ernährung auf Basis-Reset</div><div class="item-desc">BRAT-Diät für 24–48h: Bananen, Reis, Apfelmus (Apfelsauce, low-FODMAP), Toast (Weißbrot). Diese Kombination beruhigt den gereizten Darm weltweit zuverlässig. Plus viel stilles Wasser.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M5 9C5 7 7 5 9 5s4 2 4 4-2 4-4 4-4-2-4-4z"/></svg></div>
+      <div><div class="item-title">Schritt 3: Rehydratation nicht vergessen</div><div class="item-desc">Starke Symptome führen zu Wasserverlust. Elektrolyt-Getränke (Apotheke: ORS-Päckchen oder lokale Apotheke) oder selbst mischen: 1L Wasser + ½ TL Salz + 6 TL Zucker. Nicht nur Wasser – Elektrolyte sind entscheidend.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M9 3l2 4h4l-3.5 2.5 1.5 4L9 11l-3.5 2.5 1.5-4L3.5 7h4z"/></svg></div>
+      <div><div class="item-title">Schritt 4: Morgen ist ein neuer Tag</div><div class="item-desc">Reizdarm-Schübe auf Reisen dauern selten mehr als 24–48 Stunden. Was heute schlimm ist, ist morgen oft schon deutlich besser – besonders wenn du dich ausgeruht hast. Plane den nächsten Tag leichter und starte neu.</div></div>
+    </div>
+  </div>
+  <div class="insight-box" style="margin-top:8px;">
+    <div class="insight-box-label">Wann nach Hause?</div>
+    <div class="insight-box-text">Blut im Stuhl, Fieber über 38°C, anhaltende starke Schmerzen über 48h trotz Medikamenten, oder Symptome die sich trotz aller Maßnahmen verschlechtern: Das sind Signale für einen Arztbesuch – nicht für Ausdauern. In diesen Fällen: medizinische Hilfe suchen.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 27 – CHAPTER BREAK 07 ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="chapter-break-num">07</div>
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 40 Q32 20 52 40" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M32 20L32 56" stroke="rgba(205,217,200,0.4)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 48L32 56L40 48" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="20" r="5" stroke="rgba(205,217,200,0.6)" stroke-width="2" fill="rgba(205,217,200,0.1)"/>
+  </svg>
+  <div class="chapter-label">Kapitel 07</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Rückkehr &amp;<br>Regeneration</div>
+  <div class="chapter-break-desc">Die Reise ist vorbei – aber dein Darm braucht noch etwas Zeit. In diesem Kapitel erfährst du, wie du nach der Rückkehr deinen Darm regenerierst, das Mikrobiom wieder aufbaust und was digitale Nomaden und Langzeitreisende wissen müssen.</div>
+</div>
+
+<!-- ══ SEITE 28 – NACH DER REISE ═════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 07 · Rückkehr &amp; Regeneration</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Post-Reise-Protokoll</div>
+  <div class="content-title">Nach der Reise:<br>Darm <em>regenerieren</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Die ersten Tage nach der Heimkehr sind wichtig. Dein Mikrobiom hat sich angepasst, dein Rhythmus ist verschoben und dein Nervensystem ist vielleicht noch im Reise-Modus. Diese Phase aktiv gestalten verhindert einen Post-Urlaub-Schub.</p>
+  <div class="two-col">
+    <div>
+      <div class="tip-card" style="margin:0;margin-bottom:10px;">
+        <div class="tip-card-label">Erste 3 Tage: Sanfte Rückkehr</div>
+        <div class="tip-card-text">
+          <strong>Tag 1:</strong> Bekannte, einfache Mahlzeiten. Kein Restaurantbesuch. Früh schlafen gehen.<br><br>
+          <strong>Tag 2:</strong> Probiotika weiternehmen. Bewegung – ein langer Spaziergang. Tagesrhythmus zurückfinden.<br><br>
+          <strong>Tag 3:</strong> Normale Routine. Workload langsam steigern. Trigger-Tagebuch auswerten.
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="insight-box" style="margin:0;margin-bottom:10px;">
+        <div class="insight-box-label">Post-Travel-Blues &amp; Darm</div>
+        <div class="insight-box-text">Der emotionale Abfall nach einer schönen Reise ist real – und er beeinflusst den Darm. Der Serotoninabfall nach intensiven Erlebnissen kann Symptome triggern. Plane die Heimkehr bewusst: nicht direkt zurück in den Bürostress.</div>
+      </div>
+    </div>
+  </div>
+  <div class="item-list">
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M6 9l2 2 4-4"/></svg></div>
+      <div><div class="item-title">Mikrobiom-Wiederaufbau: 2-Wochen-Protokoll</div><div class="item-desc">Probiotika 2 Wochen nach der Reise fortsetzen. Täglich präbiotische Lebensmittel (Hafer, reife Banane, Karotte). Falls Antibiotika auf Reise eingenommen: Probiotika mindestens 4 Wochen, täglich. Viel Schlaf – Mikrobiom-Reparatur findet nachts statt.</div></div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M9 3C6 3 4 5 4 8c0 4 5 7 5 7s5-3 5-7c0-3-2-5-5-5z"/></svg></div>
+      <div><div class="item-title">Reise auswerten: Was hat funktioniert?</div><div class="item-desc">Nutze dein Reise-Tagebuch (Kapitel Bonus): An welchen Tagen gab es die wenigsten Symptome? Was hast du gegessen? Welche Situationen waren stressig? Diese Auswertung macht deine nächste Reise besser.</div></div>
+    </div>
+  </div>
+  <div class="warning-card" style="margin-top:8px;">
+    <div class="warning-card-label">Parasitenkontrolle nach Fernreisen</div>
+    <div class="warning-card-text">Nach Reisen in Risikoländer (Asien, Afrika, Lateinamerika): Falls Symptome nach der Heimkehr anhalten oder sich verschlechtern – Arzt aufsuchen und explizit nach Parasiten-Stuhltests fragen (Giardia, Blastocystis). Diese werden standardmäßig nicht untersucht und können IBS-Symptome imitieren.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 29 – LANGZEITREISEN & NOMADEN ════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Kapitel 07 · Rückkehr &amp; Regeneration</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Für Langzeitreisende</div>
+  <div class="content-title">Langzeitreisen &amp;<br>digitale <em>Nomaden</em></div>
+  <p class="body-text" style="margin-bottom:14px;">Wer wochen- oder monatelang unterwegs ist, braucht andere Strategien als der Urlaubsreisende. Routine wird zur wichtigsten Ressource – sie muss nur portabel sein.</p>
+  <div class="trigger-list">
+    <div class="trigger-item"><div class="trigger-title">Portable Routine aufbauen</div><div class="trigger-desc">Entscheide, was nicht verhandelbar ist: feste Schlafzeit, tägliches Frühstück zu einer bestimmten Uhrzeit, eine Bewegungseinheit. Diese drei Ankerpunkte stabilisieren den Darm, egal wo du bist. Alles andere kann variieren.</div></div>
+    <div class="trigger-item"><div class="trigger-title">Unterkunft mit Küchenzeile priorisieren</div><div class="trigger-desc">Airbnb, Gästehäuser und Hostel-Zimmer mit Küche ermöglichen die Kontrolle über eigene Mahlzeiten. Das ist auf Langzeitreisen wichtiger als der perfekte Standort. Eine einfache Küche gibt dir die FODMAP-Kontrolle zurück.</div></div>
+    <div class="trigger-item"><div class="trigger-title">Lokale Supermärkte als Basis</div><div class="trigger-desc">Jedes Land hat IBS-sichere Basislebensmittel: Reis, Kartoffeln, Eier, einfaches Gemüse, Olivenöl. Koche 3–4 Tage in der Woche selbst, esse auswärts 2–3 mal. Diese Balance gibt Freiheit ohne volles Risiko.</div></div>
+    <div class="trigger-item"><div class="trigger-title">Telemedizin für Ferndiagnosen</div><div class="trigger-desc">Doctolib, Doctorspring oder Hello.doctor bieten Videokonsultationen mit deutschen Ärzten – auch aus dem Ausland. Für Folgerezepte, Laborbesprechung oder Symptomupdates ideal. Auslandskrankenversicherung prüfen, ob Telemedizin abgedeckt ist.</div></div>
+    <div class="trigger-item"><div class="trigger-title">Supplement-Nachschub planen</div><div class="trigger-desc">Probiotika, Magnesium, Pfefferminzöl: Sichere dir für Langzeitreisen genug Vorrat (Versand aus Deutschland per DHL Express in die meisten Länder möglich) oder recherchiere lokale Alternativen. Wichtig: INN-Namen der Wirkstoffe kennen.</div></div>
+  </div>
+  <div class="tip-card" style="margin-top:10px;">
+    <div class="tip-card-label">IBS-freundliche Nomaden-Destinationen</div>
+    <div class="tip-card-text">Portugal, Kroatien, Tschechien: Gute Wasserqualität, mediterrane Ernährung, hoher Lebensstandard. Thailand (trotz TD-Risiko): Gut entwickeltes Gesundheitssystem, einfach zu navigierendes Essen. Vietnam: Reisbasiert, einfache Gerichte verfügbar. Marokko: Schwieriger, aber planbar.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 30 – LÄNDER-GUIDE ════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Vertiefung · Länder-Guide</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">International essen</div>
+  <div class="content-title">IBS-sicher essen<br>in <em>5 Regionen</em></div>
+  <p class="body-text" style="margin-bottom:12px;">Jede Küche der Welt hat IBS-freundliche Optionen – wenn du weißt, wonach du suchen musst.</p>
+  <div class="country-grid">
+    <div class="country-card">
+      <div class="country-head"><div class="country-flag">🌊</div><div class="country-name">Mittelmeer &amp; Südeuropa</div><div class="country-rating easy">Einfach</div></div>
+      <div class="country-safe">✓ Gegrillter Fisch &amp; Fleisch, Olivenöl, Reis, einfaches Gemüse (Zucchini, Aubergine), Pita ohne Füllung</div>
+      <div class="country-avoid">✗ Mezze mit Hummus (Kichererbsen), Knoblauch-Saucen, Tsatziki, süße Desserts</div>
+    </div>
+    <div class="country-card">
+      <div class="country-head"><div class="country-flag">🌸</div><div class="country-name">Japan &amp; Ostasien</div><div class="country-rating easy">Einfach</div></div>
+      <div class="country-safe">✓ Sashimi, weißer Reis, Miso-Suppe (ohne Tofu/Zwiebeln), Udon-Nudeln, gegrillter Fisch</div>
+      <div class="country-avoid">✗ Edamame, Gyoza (Zwiebeln), Ramen mit Schweinefleischbrühe, Süßigkeiten mit Azuki</div>
+    </div>
+    <div class="country-card">
+      <div class="country-head"><div class="country-flag">🌶️</div><div class="country-name">Indien &amp; Südasien</div><div class="country-rating hard">Herausfordernd</div></div>
+      <div class="country-safe">✓ Plain Basmati Rice, Tandoori-Hähnchen (ohne Sauce), Dal-free Gerichte anfragen, Chapati</div>
+      <div class="country-avoid">✗ Fast alle Curries (Zwiebeln, Knoblauch, Hülsenfrüchte), Paneer, Joghurt-Raita</div>
+    </div>
+    <div class="country-card">
+      <div class="country-head"><div class="country-flag">🥑</div><div class="country-name">Nord- &amp; Lateinamerika</div><div class="country-rating medium">Mittel</div></div>
+      <div class="country-safe">✓ Gegrilltes Fleisch, Reis &amp; Kartoffeln, einfache Salate, mexikanisch: Maistortillas mit gegrilltem Fleisch</div>
+      <div class="country-avoid">✗ Refried Beans, Guacamole in großen Mengen, BBQ-Saucen, Milchshakes, Corn Dogs</div>
+    </div>
+    <div class="country-card">
+      <div class="country-head"><div class="country-flag">🌍</div><div class="country-name">Nordafrika &amp; Naher Osten</div><div class="country-rating hard">Herausfordernd</div></div>
+      <div class="country-safe">✓ Gegrilltes Fleisch (Kebab ohne Sauce), Weißreis, einfacher Salat, gekochte Kartoffeln</div>
+      <div class="country-avoid">✗ Hummus, Falafel, Linsensuppe, Couscous, Tahini-Saucen, süße Gebäcke (Baklava)</div>
+    </div>
+    <div class="country-card">
+      <div class="country-head"><div class="country-flag">🧊</div><div class="country-name">Nord- &amp; Mitteleuropa</div><div class="country-rating easy">Einfach</div></div>
+      <div class="country-safe">✓ Gegrilltes Fleisch, Kartoffeln, Gemüse, Brot (Sauerteig in Maßen), klare Suppen, Fisch</div>
+      <div class="country-avoid">✗ Roggenbrot in großen Mengen (hohe FODMAPs), Bier (Gluten + Fruktose), Sauerkraut-Portionen</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 31 – FODMAP INTERNATIONAL ═══════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Vertiefung · FODMAPs International</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Versteckte Auslöser</div>
+  <div class="content-title">FODMAPs in der<br><em>Weltküche</em></div>
+  <p class="body-text" style="margin-bottom:12px;">Das Tückische an Reise-FODMAPs: Sie verstecken sich in Gerichten, die harmlos klingen. Diese Übersicht zeigt die häufigsten versteckten Auslöser in internationalen Küchen.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="fodmap-col" style="background:white;border-radius:10px;border:1px solid var(--cream-border);overflow:hidden;">
+      <div style="padding:10px 14px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--sage-light);color:var(--sage-dark);">Häufig übersehen – enthält FODMAPs</div>
+      <div style="padding:8px 14px;">
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Brühen &amp; Fonds:</strong> Fast immer mit Zwiebeln und Knoblauch gekocht</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Marinaden:</strong> Knoblauch, Zwiebelpulver, Honig (Fruktose) versteckt</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Salatdressings:</strong> Oft Zwiebelpulver, Fruktose, Honig oder Sorbitol</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Ketchup/Saucen:</strong> Hochfruktose-Maissirup in US-Produkten</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Suppen (asiatisch):</strong> Zwiebelbrühe als Basis fast überall</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Beilagensalate:</strong> Oft mit Zwiebeln, Apfelsauce oder Hülsenfrüchten</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);padding:3px 0;"><strong>Ketchup &amp; BBQ-Sauce:</strong> Häufig Sorbitol und Fruktose</div>
+      </div>
+    </div>
+    <div class="fodmap-col" style="background:white;border-radius:10px;border:1px solid var(--cream-border);overflow:hidden;">
+      <div style="padding:10px 14px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--amber-light);color:var(--amber-dark);">Besonders riskante Gerichte weltweit</div>
+      <div style="padding:8px 14px;">
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Paella (Spanien):</strong> Zwiebeln, Knoblauch, Artischocken</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Tom Yum/Kha (Thailand):</strong> Galangal, Kochbanane, oft Zwiebeln</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Pho (Vietnam):</strong> Zwiebeln in der Brühe, Bohnensprossen</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Shakshuka (Israel/Nahost):</strong> Zwiebeln, Paprika, Tomaten in großen Mengen</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Gumbo (USA):</strong> Hülsenfrüchte, Zwiebeln, Sellerie (Okra)</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);border-bottom:1px solid var(--cream-border);padding:3px 0;"><strong>Tajine (Marokko):</strong> Getrocknete Früchte (Pflaumen, Aprikosen), Zwiebeln</div>
+        <div style="font-size:12px;line-height:1.75;color:var(--text-body);padding:3px 0;"><strong>Laksa (Malaysia):</strong> Kokosmilch (große Menge) + Tofu + Hülsenfrüchte</div>
+      </div>
+    </div>
+  </div>
+  <div class="tip-card" style="margin-top:10px;">
+    <div class="tip-card-label">Dein universeller Satz für Restaurants</div>
+    <div class="tip-card-text">„Does this dish contain onions, garlic or beans? I have a digestive condition and need to avoid these." – Diese Frage klärt 80% der versteckten FODMAPs. Du brauchst keine weitere Erklärung.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 32 – KOMMUNIKATIONSKARTEN ═══════════════════════ -->
+<div class="page content-page">
+  <div class="page-header"><div class="page-chapter">Vertiefung · Kommunikation im Ausland</div><div class="page-brand">vivoDarm</div></div>
+  <div class="section-label">Sprachbarriere überwinden</div>
+  <div class="content-title"><em>Kommunikationskarten</em><br>für 4 Sprachen</div>
+  <p class="body-text" style="margin-bottom:12px;">Fotografiere diese Seite und zeige sie bei Bedarf dem Restaurantpersonal oder der Apotheke. Die Karten erklären deine Situation in der Landessprache – ohne peinliche Erklärungen.</p>
+  <div class="language-grid">
+    <div class="language-card">
+      <div class="language-head" style="background:var(--cream-dark);"><div class="language-flag">🇬🇧</div><div class="language-name">English</div></div>
+      <div class="language-body">
+        <div class="language-phrase"><div class="language-label">Restaurant</div><div class="language-text foreign">„I have Irritable Bowel Syndrome. Please no onions, garlic, beans, or creamy sauces. I need grilled meat or fish with plain vegetables and rice. Thank you."</div></div>
+        <div class="language-phrase"><div class="language-label">Pharmacy</div><div class="language-text foreign">„I need: Loperamide (for diarrhea) / Butylscopolamine (for cramps) / Simethicone (for bloating). This is for Irritable Bowel Syndrome."</div></div>
+      </div>
+    </div>
+    <div class="language-card">
+      <div class="language-head" style="background:var(--cream-dark);"><div class="language-flag">🇮🇹</div><div class="language-name">Italiano</div></div>
+      <div class="language-body">
+        <div class="language-phrase"><div class="language-label">Ristorante</div><div class="language-text foreign">„Ho la sindrome dell'intestino irritabile. Niente cipolle, aglio, legumi o salse cremose. Ho bisogno di carne o pesce alla griglia con verdure semplici e riso. Grazie."</div></div>
+        <div class="language-phrase"><div class="language-label">Farmacia</div><div class="language-text foreign">„Ho bisogno di: Loperamide / Butilscopolamina / Simeticone. È per la sindrome dell'intestino irritabile."</div></div>
+      </div>
+    </div>
+    <div class="language-card">
+      <div class="language-head" style="background:var(--cream-dark);"><div class="language-flag">🇪🇸</div><div class="language-name">Español</div></div>
+      <div class="language-body">
+        <div class="language-phrase"><div class="language-label">Restaurante</div><div class="language-text foreign">„Tengo síndrome del intestino irritable. Sin cebolla, ajo, legumbres ni salsas cremosas. Necesito carne o pescado a la plancha con verduras simples y arroz. Gracias."</div></div>
+        <div class="language-phrase"><div class="language-label">Farmacia</div><div class="language-text foreign">„Necesito: Loperamida / Butilescopolamina / Simeticona. Es para el síndrome del intestino irritable."</div></div>
+      </div>
+    </div>
+    <div class="language-card">
+      <div class="language-head" style="background:var(--cream-dark);"><div class="language-flag">🇫🇷</div><div class="language-name">Français</div></div>
+      <div class="language-body">
+        <div class="language-phrase"><div class="language-label">Restaurant</div><div class="language-text foreign">„J'ai le syndrome de l'intestin irritable. Pas d'oignons, d'ail, de légumineuses ni de sauces crémeuses. J'ai besoin de viande ou poisson grillé avec des légumes simples et du riz. Merci."</div></div>
+        <div class="language-phrase"><div class="language-label">Pharmacie</div><div class="language-text foreign">„J'ai besoin de: Lopéramide / Butylscopolamine / Siméticone. C'est pour le syndrome de l'intestin irritable."</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip-card" style="margin-top:10px;">
+    <div class="tip-card-label">Weitere Sprachen</div>
+    <div class="tip-card-text">Für weitere Sprachen (Japanisch, Arabisch, Thailändisch, Portugiesisch): Die Monash University FODMAP App enthält Restaurantkarten für über 20 Sprachen. „Google Translate → Kamera" übersetzt Speisekarten in Echtzeit per Smartphone-Kamera.</div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 33 – HÄUFIGE FEHLER AUF REISEN ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Häufige Fehler</div>
+  <h2 class="page-title">Die 6 größten Reisefehler bei Reizdarm</h2>
+  <p class="page-intro">Diese Fehler machen fast alle Betroffenen – und sie sind leicht zu vermeiden, wenn du sie kennst.</p>
+  <div class="mistake-block">
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div class="mistake-body">
+        <div class="mistake-title">Fehler 1: „Ich esse einfach wenig"</div>
+        <div class="mistake-text">Kalorienrestriktion auf Reisen stresst den Darm zusätzlich. Hunger verändert die Darmmotilität und macht ihn reaktiver. Besser: Regelmäßige kleine Mahlzeiten mit sicheren FODMAPs.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div class="mistake-body">
+        <div class="mistake-title">Fehler 2: Medikamente zuhause vergessen</div>
+        <div class="mistake-text">Loperamid, Butylscopolamin, Probiotika – im Ausland sind diese unter anderen Namen erhältlich oder kaum zu bekommen. Immer originale Medikamente + Reservepackung einpacken.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div class="mistake-body">
+        <div class="mistake-title">Fehler 3: Zu viel „lokale Küche erleben wollen"</div>
+        <div class="mistake-text">Authentisch essen ist wunderbar – aber nicht am ersten Tag. Erst 2–3 Tage akklimatisieren, Darm an neue Keime gewöhnen lassen, dann vorsichtig experimentieren.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div class="mistake-body">
+        <div class="mistake-title">Fehler 4: Dehydration ignorieren</div>
+        <div class="mistake-text">Im Flugzeug verlierst du pro Stunde ~100 ml Wasser durch trockene Kabinenluft. Bei Wärme oder Durchfall noch mehr. Isotonische Getränke oder ORS-Salze immer griffbereit haben.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div class="mistake-body">
+        <div class="mistake-title">Fehler 5: Schlaf-Chaos zulassen</div>
+        <div class="mistake-text">Jetlag und unregelmäßige Schlafzeiten verschieben den Cortisol-Rhythmus – dein Darm folgt direkt. Erste Priorität nach Ankunft: Schlaf synchronisieren (Tageslicht, feste Essenszeit).</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div class="mistake-body">
+        <div class="mistake-title">Fehler 6: Den Urlaub zu vollpacken</div>
+        <div class="mistake-text">5 Städte in 7 Tagen = chronischer Stress für den Darm. Weniger ist mehr: Lieber einen Ort wirklich erleben als gehetzt von Sehenswürdigkeit zu Sehenswürdigkeit. Pufferzeiten einplanen.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 34 – BONUS REISE-SNACKS & REZEPTE ══════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus</div>
+  <h2 class="page-title">Reise-Snacks & schnelle Rezepte</h2>
+  <p class="page-intro">FODMAP-arm, transportfähig und überall zuzubereiten – diese Snacks retten deinen Urlaub.</p>
+
+  <div class="recipe-header" style="background:var(--sage-light);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:20px;">🧉</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Reise-Müsli im Glas (für 2 Tage)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Vorbereitung 5 Min · Kühlbox oder normale Temp.</div>
+    </div>
+  </div>
+  <div class="recipe-grid" style="margin-bottom:14px;">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--sage-dark);">ZUTATEN</b><br>60 g glutenfreie Haferflocken<br>200 ml Laktosefreie Milch<br>1 EL Ahornsirup<br>1 TL Chiasamen<br>50 g Heidelbeeren<br>20 g Walnüsse</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Alles in ein Schraubglas schichten. Über Nacht quellen lassen. Hält 48 h ohne Kühlung (Chia sorgt für Bindung). Perfekt für Hotel-Frühstücke.</div>
+  </div>
+
+  <div class="recipe-header" style="background:var(--amber-light);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:20px;">🥙</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Reisreis-Power-Balls (12 Stück)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Vorbereitung 10 Min · Hält 5 Tage im Zip-Beutel</div>
+    </div>
+  </div>
+  <div class="recipe-grid" style="margin-bottom:14px;">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--sage-dark);">ZUTATEN</b><br>200 g Reismehl<br>4 EL Erdnussbutter (ohne Zusätze)<br>3 EL Ahornsirup<br>2 EL Kakaopulver<br>1 Prise Salz<br>2–3 EL Wasser</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Alle Zutaten vermengen bis ein formbarer Teig entsteht. Zu Bällchen (ca. 25 g) formen. In Kakaopulver wälzen. Kein Backen nötig. Im Handgepäck erlaubt.</div>
+  </div>
+
+  <div style="background:var(--ocean-light);border-radius:10px;padding:12px 16px;">
+    <div style="font-size:11px;font-weight:700;color:var(--ocean);margin-bottom:6px;">Handgepäck-Snack-Liste (TSA/EU-konform)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <div style="font-size:10px;color:var(--text-dark);">✓ Reiswaffeln (natur)<br>✓ Erdnussbutter (unter 100 ml)<br>✓ Walnüsse, Macadamia<br>✓ Dunkle Schokolade 85 %</div>
+      <div style="font-size:10px;color:var(--text-dark);">✓ Bananen (reif = weniger FODMAP)<br>✓ Blaubeeren in Dose<br>✓ Glutenfreie Cracker<br>✓ ORS-Pulver in Tütchen</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 35 – REISE-PACKLISTE ═══════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Anhang</div>
+  <h2 class="page-title">Deine vollständige Reise-Packliste</h2>
+  <p class="page-intro">Abhaken vor jeder Reise – niemals wieder etwas Wichtiges vergessen.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="packing-cat">
+      <div class="packing-cat-title">💊 Medikamente & Nahrungsergänzung</div>
+      <div class="checklist-item"><span class="check-box"></span>Loperamid (Imodium)</div>
+      <div class="checklist-item"><span class="check-box"></span>Butylscopolamin (Buscopan)</div>
+      <div class="checklist-item"><span class="check-box"></span>Simethicon (Lefax/Sab simplex)</div>
+      <div class="checklist-item"><span class="check-box"></span>Probiotika (Reiseportion)</div>
+      <div class="checklist-item"><span class="check-box"></span>ORS-Salzbeutel (mind. 5)</div>
+      <div class="checklist-item"><span class="check-box"></span>Enzympräparat (Laktase)</div>
+      <div class="checklist-item"><span class="check-box"></span>Magnesium (gegen Krämpfe)</div>
+      <div class="checklist-item"><span class="check-box"></span>Psylliumhusk-Päckchen</div>
+      <div class="checklist-item"><span class="check-box"></span>Pfefferminzöl-Kapseln</div>
+    </div>
+    <div class="packing-cat">
+      <div class="packing-cat-title">📄 Dokumente & Apps</div>
+      <div class="checklist-item"><span class="check-box"></span>Ärztliches Attest (DE + EN)</div>
+      <div class="checklist-item"><span class="check-box"></span>Kommunikationskarten</div>
+      <div class="checklist-item"><span class="check-box"></span>Monash FODMAP App</div>
+      <div class="checklist-item"><span class="check-box"></span>Flush App (WC-Finder)</div>
+      <div class="checklist-item"><span class="check-box"></span>Krankenkassenkarte / EHIC</div>
+      <div class="checklist-item"><span class="check-box"></span>Reiseapotheke-Foto (cloud)</div>
+      <div class="checklist-item"><span class="check-box"></span>Notfallkontakt im Handy</div>
+      <div class="checklist-item"><span class="check-box"></span>Hotel-Adresse auf Papier</div>
+    </div>
+    <div class="packing-cat">
+      <div class="packing-cat-title">🍱 Snacks & Lebensmittel</div>
+      <div class="checklist-item"><span class="check-box"></span>Reiswaffeln / GF Cracker</div>
+      <div class="checklist-item"><span class="check-box"></span>Nüsse (Macadamia, Walnuss)</div>
+      <div class="checklist-item"><span class="check-box"></span>Dunkle Schokolade 85 %</div>
+      <div class="checklist-item"><span class="check-box"></span>Power-Balls / Snack-Riegel</div>
+      <div class="checklist-item"><span class="check-box"></span>Laktosefreie Milch (UHT)</div>
+      <div class="checklist-item"><span class="check-box"></span>GF Instant-Nudeln (Notfall)</div>
+      <div class="checklist-item"><span class="check-box"></span>Teebeutel (Ingwer, Pfefferminz)</div>
+    </div>
+    <div class="packing-cat">
+      <div class="packing-cat-title">🧴 Hygiene & Komfort</div>
+      <div class="checklist-item"><span class="check-box"></span>Feuchttücher (biologisch)</div>
+      <div class="checklist-item"><span class="check-box"></span>Reise-Wärmflasche (Mikrowelle)</div>
+      <div class="checklist-item"><span class="check-box"></span>Schlafmaske & Ohrstöpsel</div>
+      <div class="checklist-item"><span class="check-box"></span>Reise-Sitzkissen (Steißbein)</div>
+      <div class="checklist-item"><span class="check-box"></span>Nackenkissen (Zug/Flug)</div>
+      <div class="checklist-item"><span class="check-box"></span>Trinkflasche (600 ml)</div>
+      <div class="checklist-item"><span class="check-box"></span>Elektrolyt-Tabs</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 36 – REISE-TAGEBUCH VORLAGE ════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Vorlage</div>
+  <h2 class="page-title">Mein Reise-Tagebuch</h2>
+  <p class="page-intro">Trage täglich ein, was du gegessen hast und wie dein Darm reagiert hat – so erkennst du Muster.</p>
+
+  <div style="background:var(--sage-light);border-radius:10px;padding:11px 14px;margin-bottom:10px;">
+    <div style="font-size:10px;font-weight:700;color:var(--sage-dark);margin-bottom:4px;">Reise-Infos</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:10px;color:var(--text-dark);">
+      <div>Reiseziel: _______________</div>
+      <div>Datum: _______________</div>
+      <div>Klimazone: _______________</div>
+    </div>
+  </div>
+
+  <table class="tracker-table" style="font-size:9.5px;">
+    <thead>
+      <tr>
+        <th style="background:var(--forest);color:white;border-radius:6px;padding:6px 8px;text-align:left;width:60px;">Tag</th>
+        <th style="background:var(--forest);color:white;border-radius:6px;padding:6px 8px;text-align:left;">Mahlzeiten (was, wo)</th>
+        <th style="background:var(--forest);color:white;border-radius:6px;padding:6px 8px;text-align:left;width:90px;">Symptome</th>
+        <th style="background:var(--forest);color:white;border-radius:6px;padding:6px 8px;text-align:center;width:55px;">Befinden<br>0–10</th>
+        <th style="background:var(--forest);color:white;border-radius:6px;padding:6px 8px;text-align:left;">Notizen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 1</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 2</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 3</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 4</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 5</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 6</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 7</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+      <tr><td style="background:white;border-radius:6px;padding:6px 8px;font-weight:600;">Tag 8</td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;text-align:center;"> </td><td style="background:white;border-radius:6px;padding:6px 8px;"> </td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:10px;background:var(--cream-dark);border-radius:8px;padding:10px 14px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:4px;">Gesamteinschätzung der Reise</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px;color:var(--text-medium);">
+      <div>Bestes Essen: ________________________</div>
+      <div>Zu vermeiden nächstes Mal: ___________</div>
+      <div>Hilfreichste Maßnahme: _______________</div>
+      <div>Mitbringen nächstes Mal: _____________</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 37 – 7-TAGE-URLAUBSPROTOKOLL ══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Protokoll</div>
+  <h2 class="page-title">7-Tage-Urlaubsprotokoll</h2>
+  <p class="page-intro">Strukturiere deine ersten 7 Urlaubstage für maximale Darmgesundheit – besonders bei Langstreckenreisen.</p>
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--sage-light);border-radius:8px;text-align:center;padding:8px 4px;"><div style="font-size:11px;font-weight:700;color:var(--sage-dark);">Tag</div><div style="font-size:18px;font-weight:700;color:var(--forest);">1</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Ankunft & Akklimatisierung</div><div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Nur sichere Mitbringsel essen. Viel Wasser + Elektrolyte. Früh schlafen (Ortszeit). Probiotikastart.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--sage-light);border-radius:8px;text-align:center;padding:8px 4px;"><div style="font-size:11px;font-weight:700;color:var(--sage-dark);">Tag</div><div style="font-size:18px;font-weight:700;color:var(--forest);">2</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Erste Erkundung (mit Sicherheitsnetz)</div><div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Ein neues Lokal ausprobieren, aber FODMAP-arm bestellen. Notfallmedikamente griffbereit. Toiletten-App aktivieren.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--amber-light);border-radius:8px;text-align:center;padding:8px 4px;"><div style="font-size:11px;font-weight:700;color:var(--amber-dark);">Tag</div><div style="font-size:18px;font-weight:700;color:var(--forest);">3–4</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Stabilisierung & Routineaufbau</div><div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Feste Essenszeiten etablieren. Morgenroutine (Atemübung, Verdauungsspaziergang). Lieblings-Frühstücksoption gefunden.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--ocean-light);border-radius:8px;text-align:center;padding:8px 4px;"><div style="font-size:11px;font-weight:700;color:var(--ocean);">Tag</div><div style="font-size:18px;font-weight:700;color:var(--forest);">5–6</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Erweiterung & Genuss</div><div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Lokale Spezialitäten vorsichtig testen. Hauptmahlzeit mittags (nicht abends). Aktivitäten mit Toilettennähe wählen.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--sage-light);border-radius:8px;text-align:center;padding:8px 4px;"><div style="font-size:11px;font-weight:700;color:var(--sage-dark);">Tag</div><div style="font-size:18px;font-weight:700;color:var(--forest);">7</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Vorbereitung Rückreise</div><div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Letzte Mahlzeit 3 h vor Abflug. Leichtes Abendessen. Loperamid bereithalten. Tagebuch abschließen.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 38 – ÄRZTLICHES ATTEST VORLAGE ═════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Vorlage</div>
+  <h2 class="page-title">Ärztliches Attest – Vorlage</h2>
+  <p class="page-intro">Bitte deinen Arzt, dieses Attest auszufüllen. Es hilft bei Sicherheitskontrollen, Airlines und im medizinischen Notfall.</p>
+
+  <div class="certificate-box" style="margin-bottom:14px;">
+    <div style="text-align:center;margin-bottom:14px;">
+      <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--forest);">Ärztliches Attest zur Mitnahme von Medikamenten</div>
+      <div style="font-size:10px;color:var(--text-medium);margin-top:2px;">Medical Certificate for Travel Medication</div>
+    </div>
+    <div style="font-size:10px;color:var(--text-dark);line-height:1.8;">
+      <p><b>Patient:</b> _________________________ &nbsp;&nbsp; <b>Geburtsdatum / D.o.B.:</b> _____________</p>
+      <p><b>Diagnose / Diagnosis:</b> Reizdarmsyndrom (IBS) – ICD-10: K58.9</p>
+      <p><b>Behandelnder Arzt / Attending Physician:</b> _________________________</p>
+      <p><b>Praxis / Practice:</b> _________________________</p>
+      <p style="margin-top:8px;"><b>Verordnete Medikamente / Prescribed Medications:</b></p>
+      <p>1. _____________ (Wirkstoff / Active substance: _____________) _____ mg</p>
+      <p>2. _____________ (Wirkstoff / Active substance: _____________) _____ mg</p>
+      <p>3. _____________ (Wirkstoff / Active substance: _____________) _____ mg</p>
+      <p style="margin-top:8px;"><i>Die obengenannten Medikamente sind für die Behandlung der chronischen Erkrankung des Patienten medizinisch notwendig und werden für die Reise ab dem ___________ für ______ Tage benötigt.</i></p>
+      <p><i>The above-mentioned medications are medically necessary for the treatment of the patient's chronic condition and are required for travel from ___________ for ______ days.</i></p>
+      <p style="margin-top:10px;"><b>Datum / Date:</b> _________________ &nbsp;&nbsp; <b>Unterschrift / Signature:</b> _________________</p>
+      <p><b>Stempel / Stamp:</b></p>
+    </div>
+  </div>
+  <div class="tip-card">
+    <div class="tip-card-label">Tipp</div>
+    <div class="tip-card-text">Lass das Attest auch auf Englisch ausstellen (oder lass es übersetzen). Für Fernreisen nach Asien oder den Nahen Osten empfiehlt sich zusätzlich eine beglaubigte Übersetzung. Attest immer im Handgepäck – nicht im Koffer.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 39 – RESSOURCEN & APPS ════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Ressourcen</div>
+  <h2 class="page-title">Deine besten Helfer unterwegs</h2>
+  <p class="page-intro">Diese Apps, Websites und Hilfsmittel sind unverzichtbar für Reizdarm-Reisende.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <div class="resource-card" style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">📱</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Monash University FODMAP App</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Die offizielle FODMAP-Datenbank mit über 5.000 Lebensmitteln. Restaurantkarten in 20+ Sprachen. Unersetzlich im Ausland.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS & Android · ~10 €</div>
+    </div>
+    <div class="resource-card" style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">🚻</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Flush – Toilet Finder App</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">200.000+ Toiletten weltweit, offline nutzbar, Öffnungszeiten, Barrierefreiheit. Für Reizdarm-Reisende Pflicht.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS & Android · Kostenlos</div>
+    </div>
+    <div class="resource-card" style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">🌐</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Google Translate (Kamera)</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Speisekarten in Echtzeit übersetzen. Kamera auf Menü halten – Übersetzung erscheint sofort. Auch offline (Sprachpakete laden).</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS & Android · Kostenlos</div>
+    </div>
+    <div class="resource-card" style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">✈️</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">SATA / IATA Special Meals</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Bei Buchung „Low Fat Meal" (LFML) oder „Bland Meal" (BLML) wählen – meist bei Airline direkt oder telefonisch buchbar.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">Kostenfrei bei den meisten Airlines</div>
+    </div>
+    <div class="resource-card" style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">🏥</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Jameda / Doctolib Ausland</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Ärzte mit Deutschkenntnissen im Ausland finden. Alternativ: ADAC-Ärzteliste, Botschaftsliste, lokales SOS Assistance.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">Vor Reise recherchieren</div>
+    </div>
+    <div class="resource-card" style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:6px;">📖</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">vivoDarm Community</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Erfahrungsberichte von anderen Reizdarmlern zu konkreten Reisezielen. Reise-Erfahrungen, Tipps, Empfehlungen aus erster Hand.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">vivodarm.de · Community</div>
+    </div>
+  </div>
+  <div class="ocean-box" style="border-radius:10px;padding:11px 15px;">
+    <div style="font-size:11px;font-weight:700;color:var(--ocean);margin-bottom:5px;">Offline-Vorbereitung vor der Reise</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:10px;color:var(--text-dark);">
+      <div>✓ Monash App: Offline-Modus aktivieren</div>
+      <div>✓ Flush App: Zielregion cachen</div>
+      <div>✓ Google Translate: Sprachpaket laden</div>
+      <div>✓ Kommunikationskarten: Screenshot</div>
+      <div>✓ Notfall-Nummern: gespeichert</div>
+      <div>✓ Attest: Foto in Cloud-Backup</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 40 – CLOSING PAGE ══════════════════════════════════ -->
+<div class="page closing-page">
+  <div class="closing-decoration">
+    <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="150" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+      <circle cx="150" cy="100" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <circle cx="150" cy="100" r="30" fill="rgba(255,255,255,0.08)"/>
+      <text x="150" y="107" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="28">✈</text>
+      <path d="M80,100 Q150,40 220,100" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+      <path d="M80,100 Q150,160 220,100" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="closing-content">
+    <div class="closing-label">Deine Reise beginnt jetzt</div>
+    <h1 class="closing-title">Die Welt wartet auf dich</h1>
+    <p class="closing-subtitle">Reizdarm ist kein Reiseverbot. Mit dem richtigen Wissen, der richtigen Vorbereitung und den richtigen Tools kannst du die Welt genauso erleben wie alle anderen – nur ein bisschen klüger.</p>
+
+    <div style="display:flex;gap:16px;justify-content:center;margin:20px 0;flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">🌍</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Vorbereitet reisen</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">💚</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Deinen Darm verstehen</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">🗺</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Die Welt entdecken</div>
+      </div>
+    </div>
+
+    <div class="info-box" style="max-width:480px;margin:0 auto 20px;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">
+      <div class="info-box-label" style="color:rgba(255,255,255,0.9);">Medizinischer Hinweis</div>
+      <div class="info-box-text" style="color:rgba(255,255,255,0.75);">Dieser Ratgeber dient der allgemeinen Information und ersetzt keine individuelle ärztliche Beratung. Bei anhaltenden oder starken Beschwerden wende dich bitte an einen Gastroenterologen oder deine Hausarztpraxis.</div>
+    </div>
+
+    <div class="closing-logo">vivoDarm</div>
+    <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:4px;">© vivoDarm · Reizdarm & Reisen · Alle Rechte vorbehalten</div>
+  </div>
+</div>
+
+<script>
+(function(KEY){
+  var n=0;
+  function gid(el){if(!el.dataset.iid)el.dataset.iid='i'+(n++);return el.dataset.iid;}
+
+  // 1. Table cells: empty or space-only or underscore-only
+  document.querySelectorAll('td').forEach(function(td){
+    if(td.children.length)return;
+    var t=td.innerText.trim();
+    var isEmpty=t===''||t===' ';
+    var isUnderscore=t.includes('_')&&!/[a-zA-Z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df]/.test(t);
+    if(isEmpty||isUnderscore){
+      td.contentEditable='true';
+      td.innerText='';
+      td.dataset.ph='\u2026';
+      gid(td);
+    }
+  });
+
+  // 2. Divs/p with fill-in underscores (no real child elements except BR)
+  document.querySelectorAll('div,p').forEach(function(el){
+    if(el.dataset.iid||el.getAttribute('contenteditable'))return;
+    var childEls=[].slice.call(el.children).filter(function(c){return c.tagName!=='BR';});
+    if(childEls.length)return;
+    var text=el.innerText.trim();
+    if(text.length<3||text.length>400)return;
+    if(!text.includes('__'))return;
+    el.contentEditable='true';
+    el.dataset.ph='Hier eingeben\u2026';
+    gid(el);
+    var ratio=(text.match(/_/g)||[]).length/Math.max(text.replace(/\n/g,'').length,1);
+    if(ratio>0.55)el.innerHTML='';
+  });
+
+  // 3. Checkboxes – click whole row (.checklist-item or standalone .check-box)
+  document.querySelectorAll('.checklist-item').forEach(function(item,i){
+    var cb=item.querySelector('.check-box');
+    if(!cb)return;
+    cb.dataset.iid='cb'+i;
+    item.style.cursor='pointer';
+    item.addEventListener('click',function(){cb.classList.toggle('checked');save();});
+  });
+  // Standalone check-boxes not inside .checklist-item
+  document.querySelectorAll('.check-box').forEach(function(cb,i){
+    if(cb.dataset.iid)return;
+    cb.dataset.iid='scb'+i;
+    cb.style.cursor='pointer';
+    cb.addEventListener('click',function(){cb.classList.toggle('checked');save();});
+  });
+
+  function save(){
+    var s={};
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      if(el.getAttribute('contenteditable'))s[el.dataset.iid]=el.innerText;
+      else s[el.dataset.iid]=el.classList.contains('checked')?'1':'';
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  }
+  function load(){
+    var s;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+    if(!s)return;
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      var v=s[el.dataset.iid];
+      if(!v)return;
+      if(el.getAttribute('contenteditable'))el.innerText=v;
+      else if(v==='1')el.classList.add('checked');
+    });
+  }
+
+  document.addEventListener('input',function(e){if(e.target.dataset.iid)save();});
+  document.addEventListener('keydown',function(e){
+    if(!document.activeElement.dataset.iid)return;
+    if(e.key==='Enter'&&document.activeElement.tagName==='TD')e.preventDefault();
+    if(e.key==='Tab'){
+      e.preventDefault();
+      var all=[].slice.call(document.querySelectorAll('[data-iid][contenteditable]'));
+      var next=all[all.indexOf(document.activeElement)+(e.shiftKey?-1:1)];
+      if(next)next.focus();
+    }
+  });
+  document.addEventListener('paste',function(e){
+    if(!e.target.dataset.iid)return;
+    e.preventDefault();
+    document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));
+  });
+
+  load();
+})('vd_reisen_v1');
+</script>
+</body>
+</html>
+

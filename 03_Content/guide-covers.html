@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>vivoDarm – Guide Covers</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;padding:40px;font-family:Georgia,'Times New Roman',serif}
+
+/* ── UI Bar ── */
+.ui{background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;padding:24px 32px;border-radius:8px;margin-bottom:48px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
+.ui h2{color:#faf8f5;font-size:17px;margin-bottom:10px;font-family:Georgia,serif;font-weight:normal}
+.ui .steps{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px}
+.ui .step{background:#222;border:1px solid #333;padding:12px 16px;border-radius:6px;flex:1;min-width:200px}
+.ui .step strong{display:block;color:#c8842a;margin-bottom:4px;font-size:13px}
+.ui code{background:#2a2a2a;color:#8ab49a;padding:2px 6px;border-radius:3px;font-size:12px}
+
+/* ── Cover grid ── */
+.covers{display:flex;flex-direction:column;gap:56px;align-items:flex-start}
+.cover-wrap{display:flex;align-items:flex-start;gap:20px}
+.cover-num{color:#333;font-family:Arial,sans-serif;font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);padding-top:8px;letter-spacing:2px}
+
+/* ── Cover base ── */
+.cover{
+  width:800px;height:1200px;
+  position:relative;overflow:hidden;
+  background:#1a3520;
+  flex-shrink:0;
+}
+/* Radial glow bg */
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 700px 500px at 50% 35%,rgba(44,74,46,0.9) 0%,transparent 65%),
+    radial-gradient(ellipse 500px 250px at 80% 0%,rgba(90,140,111,0.08) 0%,transparent 55%),
+    radial-gradient(ellipse 400px 200px at 20% 100%,rgba(200,132,42,0.06) 0%,transparent 50%);
+  pointer-events:none;z-index:0;
+}
+
+/* ── Cover zones ── */
+.c-top{
+  position:absolute;top:0;left:0;right:0;height:96px;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  border-bottom:1px solid rgba(200,132,42,0.2);
+}
+.c-brand{font-family:Arial,sans-serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:rgba(200,132,42,0.9)}
+.c-cat{font-family:Arial,sans-serif;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(138,180,154,0.55)}
+
+.c-body{
+  position:absolute;top:96px;bottom:88px;left:0;right:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 60px;
+}
+.c-icon{margin-bottom:48px}
+.c-badge{
+  font-family:Arial,sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(200,132,42,0.75);margin-bottom:18px;
+}
+.c-title{
+  font-size:58px;line-height:1.08;color:#faf8f5;text-align:center;
+  font-weight:normal;font-style:italic;margin-bottom:22px;letter-spacing:-0.5px;
+}
+.c-title b{font-style:normal;font-weight:700}
+.c-line{
+  width:56px;height:1px;margin:0 auto 22px;
+  background:linear-gradient(90deg,transparent,#c8842a,transparent);
+}
+.c-sub{
+  font-family:Arial,sans-serif;font-size:17px;line-height:1.55;
+  color:rgba(138,180,154,0.8);text-align:center;max-width:420px;
+}
+.c-meta{
+  margin-top:44px;font-family:Arial,sans-serif;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(250,248,245,0.22);
+}
+
+.c-bottom{
+  position:absolute;bottom:0;left:0;right:0;height:88px;z-index:2;
+  background:linear-gradient(105deg,#b87520 0%,#c8842a 50%,#a06018 100%);
+  display:flex;align-items:center;justify-content:space-between;padding:0 52px;
+}
+.c-bot-brand{font-family:Georgia,serif;font-size:24px;color:#fff;letter-spacing:0.5px;font-style:italic}
+.c-bot-tag{font-family:Arial,sans-serif;font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,0.65)}
+
+/* Decorative corner frames */
+.frm{position:absolute;z-index:1;width:100px;height:100px}
+.frm-tl{top:96px;left:0;border-top:1px solid rgba(200,132,42,0.18);border-left:1px solid rgba(200,132,42,0.18)}
+.frm-tr{top:96px;right:0;border-top:1px solid rgba(200,132,42,0.18);border-right:1px solid rgba(200,132,42,0.18)}
+.frm-bl{bottom:88px;left:0;border-bottom:1px solid rgba(200,132,42,0.18);border-left:1px solid rgba(200,132,42,0.18)}
+.frm-br{bottom:88px;right:0;border-bottom:1px solid rgba(200,132,42,0.18);border-right:1px solid rgba(200,132,42,0.18)}
+
+/* ── Background botanical silhouette ── */
+.c-bg-deco{position:absolute;z-index:0;opacity:0.045;pointer-events:none}
+
+/* ── Print: one cover per page ── */
+@media print{
+  body{background:transparent;padding:0;margin:0}
+  .ui{display:none}
+  .cover-wrap{break-after:page;display:block;margin:0;padding:0}
+  .cover-num{display:none}
+  .cover{width:800px;height:1200px;page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<div class="ui">
+  <h2>vivoDarm — Guide Covers · 800 × 1200 px (Shopify-Format 2:3)</h2>
+  <div class="steps">
+    <div class="step">
+      <strong>Option 1 · Screenshot (einfach)</strong>
+      Windows: <code>Win + Shift + S</code> → Bereich auswählen<br>
+      Mac: <code>Cmd + Shift + 4</code> → Bereich auswählen
+    </div>
+    <div class="step">
+      <strong>Option 2 · DevTools (exakt)</strong>
+      Chrome: F12 → Element anklicken → Rechtsklick → <code>Capture node screenshot</code>
+    </div>
+    <div class="step">
+      <strong>Option 3 · PDF drucken</strong>
+      <code>Strg+P</code> → Als PDF speichern → Seiten einzeln exportieren<br>
+      (Zoom 100% einstellen!)
+    </div>
+    <div class="step">
+      <strong>Shopify Upload</strong>
+      Produkt → Medien → PNG/JPG hochladen<br>
+      Empfohlen: min. 800×1200 px, JPG 90%
+    </div>
+  </div>
+</div>
+
+<div class="covers">
+
+<!-- ═══════════════ 1 · KOCHBUCH ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">01 · KOCHBUCH</span>
+<div class="cover" id="c1">
+  <!-- BG botanical -->
+  <svg class="c-bg-deco" style="width:380px;bottom:-40px;right:-60px" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+    <path d="M240 370 Q230 320 260 240 Q290 160 270 60" stroke="#faf8f5" stroke-width="1" fill="none"/>
+    <path d="M230 340 Q250 290 275 210" stroke="#faf8f5" stroke-width="0.7" fill="none"/>
+    <path d="M220 310 Q248 265 268 188" stroke="#faf8f5" stroke-width="0.7" fill="none"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Ernährung · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <svg width="110" height="120" viewBox="0 0 110 120" fill="none">
+        <!-- fork left -->
+        <path d="M36 18 L36 48 Q36 58 44 63 L44 102" stroke="#c8842a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <line x1="27" y1="18" x2="27" y2="42" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="36" y1="18" x2="36" y2="42" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="45" y1="18" x2="45" y2="42" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- leaf right -->
+        <path d="M60 100 Q62 70 80 40 Q82 40 80 65 Q78 85 65 100 Z" fill="rgba(90,140,111,0.55)" stroke="#5a8c6f" stroke-width="1.5"/>
+        <path d="M60 100 Q72 80 80 40" stroke="rgba(90,140,111,0.35)" stroke-width="1" stroke-linecap="round" fill="none"/>
+        <path d="M64 88 Q72 72 79 52" stroke="rgba(90,140,111,0.28)" stroke-width="0.8" fill="none"/>
+        <path d="M62 94 Q70 78 78 60" stroke="rgba(90,140,111,0.28)" stroke-width="0.8" fill="none"/>
+        <!-- accent dots -->
+        <circle cx="55" cy="112" r="2.5" fill="rgba(200,132,42,0.45)"/>
+        <circle cx="64" cy="114" r="1.8" fill="rgba(200,132,42,0.3)"/>
+        <circle cx="46" cy="114" r="1.8" fill="rgba(200,132,42,0.3)"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Reizdarm<br><b>Kochbuch</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">35 FODMAP-freundliche Rezepte<br>für jeden Tag</div>
+    <div class="c-meta">40 Seiten · Vollständig illustriert</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Ernährungsguide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 2 · BERUF ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">02 · BERUF</span>
+<div class="cover" id="c2">
+  <svg class="c-bg-deco" style="width:320px;top:80px;left:-80px;transform:rotate(180deg)" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Arbeit & Alltag · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <svg width="130" height="110" viewBox="0 0 130 110" fill="none">
+        <!-- Laptop body -->
+        <rect x="10" y="18" width="100" height="62" rx="5" fill="rgba(200,132,42,0.07)" stroke="#c8842a" stroke-width="2.5"/>
+        <rect x="18" y="26" width="84" height="46" rx="2" fill="rgba(26,53,32,0.5)" stroke="rgba(200,132,42,0.4)" stroke-width="1.5"/>
+        <!-- Screen: ECG line -->
+        <path d="M26 50 L38 50 L43 36 L48 64 L53 50 L80 50 L86 44 L90 50 L96 50" stroke="rgba(90,140,111,0.9)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Base / hinge -->
+        <path d="M0 80 L22 80 Q26 80 28 84 L28 88 L92 88 L92 84 Q94 80 98 80 L120 80" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M28 88 L92 88" stroke="rgba(200,132,42,0.3)" stroke-width="1"/>
+        <!-- Leaf accent top-right -->
+        <path d="M100 12 Q112 2 122 12 Q112 26 100 20 Z" fill="rgba(90,140,111,0.4)" stroke="#5a8c6f" stroke-width="1.2"/>
+        <path d="M100 12 Q110 16 122 12" stroke="rgba(90,140,111,0.25)" stroke-width="0.8" fill="none"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Reizdarm<br><b>& Beruf</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Symptomfrei im Büroalltag —<br>dein persönlicher Strategie-Guide</div>
+    <div class="c-meta">38 Seiten · Mit interaktiven Tools</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Lifestyle-Guide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 3 · FITNESS ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">03 · FITNESS</span>
+<div class="cover" id="c3">
+  <svg class="c-bg-deco" style="width:360px;bottom:-30px;right:-50px" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+    <path d="M150 380 Q140 320 175 230 Q210 140 200 40" fill="none" stroke="#faf8f5" stroke-width="0.6"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Bewegung & Körper · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <!-- Yoga meditation figure -->
+      <svg width="120" height="130" viewBox="0 0 120 130" fill="none">
+        <!-- Energy rings -->
+        <circle cx="60" cy="75" r="52" stroke="rgba(90,140,111,0.14)" stroke-width="1" stroke-dasharray="3 5" fill="none"/>
+        <circle cx="60" cy="75" r="40" stroke="rgba(200,132,42,0.12)" stroke-width="1" stroke-dasharray="2 6" fill="none"/>
+        <!-- Head -->
+        <circle cx="60" cy="22" r="12" fill="none" stroke="#c8842a" stroke-width="2.5"/>
+        <!-- Body -->
+        <path d="M60 34 L60 68" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Arms out (gyan mudra) -->
+        <path d="M60 48 L32 58" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60 48 L88 58" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Hand circles -->
+        <circle cx="30" cy="59" r="4" fill="rgba(200,132,42,0.4)" stroke="#c8842a" stroke-width="1.5"/>
+        <circle cx="90" cy="59" r="4" fill="rgba(200,132,42,0.4)" stroke="#c8842a" stroke-width="1.5"/>
+        <!-- Crossed legs left -->
+        <path d="M60 68 Q44 74 28 80 Q33 92 48 88" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Crossed legs right -->
+        <path d="M60 68 Q76 74 92 80 Q87 92 72 88" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Aura shimmer dots -->
+        <circle cx="60" cy="8" r="2" fill="rgba(200,132,42,0.4)"/>
+        <circle cx="74" cy="10" r="1.5" fill="rgba(200,132,42,0.3)"/>
+        <circle cx="46" cy="10" r="1.5" fill="rgba(200,132,42,0.3)"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Reizdarm<br><b>& Fitness</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Sanfte Bewegung,<br>die deinem Darm wirklich guttut</div>
+    <div class="c-meta">36 Seiten · Mit Wochen-Übungsplan</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Bewegungsguide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 4 · MORGENROUTINE ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">04 · MORGENROUTINE</span>
+<div class="cover" id="c4">
+  <svg class="c-bg-deco" style="width:300px;top:80px;left:-70px;transform:rotate(200deg)" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Routine & Rituale · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <!-- Sun -->
+        <circle cx="60" cy="60" r="22" fill="rgba(200,132,42,0.18)" stroke="#c8842a" stroke-width="2.5"/>
+        <circle cx="60" cy="60" r="14" fill="rgba(200,132,42,0.12)"/>
+        <!-- Rays -->
+        <line x1="60" y1="8" x2="60" y2="24" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="60" y1="96" x2="60" y2="112" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="60" x2="24" y2="60" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="96" y1="60" x2="112" y2="60" stroke="#c8842a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="23" y1="23" x2="34" y2="34" stroke="#c8842a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="86" y1="86" x2="97" y2="97" stroke="#c8842a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="97" y1="23" x2="86" y2="34" stroke="#c8842a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="23" y1="97" x2="34" y2="86" stroke="#c8842a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Leaf inside -->
+        <path d="M52 68 Q55 54 60 50 Q65 54 68 68 Q65 74 60 75 Q55 74 52 68 Z" fill="rgba(90,140,111,0.55)" stroke="#5a8c6f" stroke-width="1.2"/>
+        <path d="M60 50 L60 74" stroke="rgba(90,140,111,0.3)" stroke-width="0.8" fill="none"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Reizdarm<br><b>Morgenroutine</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Starte deinen Tag<br>mit einem ruhigen Darm</div>
+    <div class="c-meta">40 Seiten · Interaktive Checklisten</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Routinen-Guide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 5 · MUTTER SEIN ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">05 · MUTTER SEIN</span>
+<div class="cover" id="c5">
+  <svg class="c-bg-deco" style="width:360px;bottom:-40px;right:-55px" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Familie & Fürsorge · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <svg width="120" height="115" viewBox="0 0 120 115" fill="none">
+        <!-- Large heart -->
+        <path d="M60 100 Q18 74 18 46 Q18 24 40 24 Q52 24 60 38 Q68 24 80 24 Q102 24 102 46 Q102 74 60 100 Z" fill="none" stroke="#c8842a" stroke-width="2.5"/>
+        <!-- Inner heart -->
+        <path d="M60 82 Q36 66 36 50 Q36 38 48 38 Q55 38 60 48 Q65 38 72 38 Q84 38 84 50 Q84 66 60 82 Z" fill="rgba(200,132,42,0.12)" stroke="rgba(200,132,42,0.38)" stroke-width="1.5"/>
+        <!-- Small hearts / leaves at stem -->
+        <path d="M55 18 Q50 6 42 8 Q47 20 55 22 Z" fill="rgba(90,140,111,0.48)" stroke="#5a8c6f" stroke-width="1"/>
+        <path d="M65 18 Q70 6 78 8 Q73 20 65 22 Z" fill="rgba(90,140,111,0.42)" stroke="#5a8c6f" stroke-width="1"/>
+        <!-- center dot -->
+        <circle cx="60" cy="55" r="3.5" fill="rgba(200,132,42,0.4)"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Reizdarm &<br><b>Mutter sein</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Familie und Darmgesundheit<br>liebevoll in Balance bringen</div>
+    <div class="c-meta">38 Seiten · Mit Selbstfürsorge-Protokoll</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Lifestyle-Guide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 6 · REISEN ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">06 · REISEN</span>
+<div class="cover" id="c6">
+  <svg class="c-bg-deco" style="width:320px;top:80px;left:-65px;transform:rotate(170deg)" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Reisen & Unterwegs · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <!-- Outer ring -->
+        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(200,132,42,0.22)" stroke-width="1"/>
+        <!-- Compass circle -->
+        <circle cx="60" cy="60" r="40" fill="none" stroke="#c8842a" stroke-width="2"/>
+        <circle cx="60" cy="60" r="5" fill="#c8842a"/>
+        <!-- North arrow (amber) -->
+        <path d="M60 58 L52 26 L60 18 L68 26 Z" fill="#c8842a"/>
+        <!-- South arrow (dark) -->
+        <path d="M60 62 L54 94 L60 102 L66 94 Z" fill="rgba(200,132,42,0.25)"/>
+        <!-- E/W tick -->
+        <line x1="19" y1="60" x2="25" y2="60" stroke="#c8842a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="95" y1="60" x2="101" y2="60" stroke="#c8842a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Cardinal N -->
+        <text x="56.5" y="16" fill="#faf8f5" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1">N</text>
+        <!-- Leaf -->
+        <path d="M90 28 Q100 14 112 22 Q104 36 90 34 Z" fill="rgba(90,140,111,0.45)" stroke="#5a8c6f" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Reizdarm<br><b>& Reisen</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Entspannt und beschwerdefrei<br>unterwegs sein</div>
+    <div class="c-meta">36 Seiten · Mit Reise-Checkliste</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Reise-Guide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 7 · VAGUS QUICK START ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">07 · VAGUS</span>
+<div class="cover" id="c7">
+  <svg class="c-bg-deco" style="width:340px;bottom:-30px;right:-50px" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Nervensystem · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <!-- Vagus nerve anatomy -->
+      <svg width="90" height="140" viewBox="0 0 90 140" fill="none">
+        <!-- Brain node -->
+        <circle cx="45" cy="8" r="8" fill="rgba(200,132,42,0.25)" stroke="#c8842a" stroke-width="2"/>
+        <!-- Main trunk -->
+        <path d="M45 16 Q42 38 40 58 Q38 78 36 98 Q34 112 30 125" stroke="#c8842a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Branches left -->
+        <path d="M43 28 Q30 32 20 45" stroke="rgba(200,132,42,0.7)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M41 48 Q26 52 16 64" stroke="rgba(90,140,111,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M39 68 Q24 72 18 84" stroke="rgba(90,140,111,0.55)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M37 88 Q24 90 19 102" stroke="rgba(90,140,111,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Branches right -->
+        <path d="M43 30 Q58 33 68 26" stroke="rgba(200,132,42,0.7)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M41 50 Q56 54 66 66" stroke="rgba(90,140,111,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M39 70 Q54 72 62 84" stroke="rgba(90,140,111,0.55)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M37 90 Q50 92 56 104" stroke="rgba(90,140,111,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Organ dots -->
+        <circle cx="20" cy="45" r="3" fill="rgba(200,132,42,0.5)"/>
+        <circle cx="68" cy="26" r="3" fill="rgba(200,132,42,0.5)"/>
+        <circle cx="16" cy="64" r="2.5" fill="rgba(90,140,111,0.55)"/>
+        <circle cx="66" cy="66" r="2.5" fill="rgba(90,140,111,0.55)"/>
+        <circle cx="18" cy="84" r="2" fill="rgba(90,140,111,0.45)"/>
+        <circle cx="62" cy="84" r="2" fill="rgba(90,140,111,0.45)"/>
+        <circle cx="19" cy="102" r="2" fill="rgba(90,140,111,0.35)"/>
+        <circle cx="56" cy="104" r="2" fill="rgba(90,140,111,0.35)"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Vagus<br><b>Quick Start</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Aktiviere deinen Vagusnerv —<br>7 Tage zu mehr Ruhe & Kontrolle</div>
+    <div class="c-meta">36 Seiten · 7-Tage-Programm</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Nervensystem-Guide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 8 · 10 FRIEDENSSTIFTER ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">08 · FRIEDENSSTIFTER</span>
+<div class="cover" id="c8">
+  <svg class="c-bg-deco" style="width:330px;top:80px;left:-60px;transform:rotate(190deg)" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Naturheilkunde · Digitaler Guide</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <!-- Lotus / 10 petals -->
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <!-- Lotus center -->
+        <circle cx="60" cy="65" r="10" fill="rgba(200,132,42,0.3)" stroke="#c8842a" stroke-width="2"/>
+        <!-- Center petal -->
+        <path d="M60 72 Q55 52 60 32 Q65 52 60 72 Z" fill="rgba(200,132,42,0.55)" stroke="#c8842a" stroke-width="1.5"/>
+        <!-- Left petals -->
+        <path d="M57 68 Q38 56 28 38 Q46 46 57 68 Z" fill="rgba(200,132,42,0.42)" stroke="#c8842a" stroke-width="1.2"/>
+        <path d="M56 70 Q30 68 18 54 Q38 56 56 70 Z" fill="rgba(200,132,42,0.28)" stroke="rgba(200,132,42,0.5)" stroke-width="1"/>
+        <path d="M57 73 Q30 80 22 70 Q38 68 57 73 Z" fill="rgba(200,132,42,0.18)" stroke="rgba(200,132,42,0.35)" stroke-width="0.8"/>
+        <!-- Right petals -->
+        <path d="M63 68 Q82 56 92 38 Q74 46 63 68 Z" fill="rgba(200,132,42,0.42)" stroke="#c8842a" stroke-width="1.2"/>
+        <path d="M64 70 Q90 68 102 54 Q82 56 64 70 Z" fill="rgba(200,132,42,0.28)" stroke="rgba(200,132,42,0.5)" stroke-width="1"/>
+        <path d="M63 73 Q90 80 98 70 Q82 68 63 73 Z" fill="rgba(200,132,42,0.18)" stroke="rgba(200,132,42,0.35)" stroke-width="0.8"/>
+        <!-- Leaves below -->
+        <path d="M60 78 Q44 88 34 102 Q50 95 60 83 Z" fill="rgba(90,140,111,0.5)" stroke="#5a8c6f" stroke-width="1"/>
+        <path d="M60 78 Q76 88 86 102 Q70 95 60 83 Z" fill="rgba(90,140,111,0.45)" stroke="#5a8c6f" stroke-width="1"/>
+        <!-- 10 ambient dots -->
+        <circle cx="60" cy="22" r="2.2" fill="rgba(200,132,42,0.6)"/>
+        <circle cx="74" cy="26" r="1.8" fill="rgba(200,132,42,0.45)"/>
+        <circle cx="85" cy="36" r="1.8" fill="rgba(200,132,42,0.4)"/>
+        <circle cx="46" cy="26" r="1.8" fill="rgba(200,132,42,0.45)"/>
+        <circle cx="35" cy="36" r="1.8" fill="rgba(200,132,42,0.4)"/>
+        <circle cx="94" cy="50" r="1.5" fill="rgba(200,132,42,0.3)"/>
+        <circle cx="26" cy="50" r="1.5" fill="rgba(200,132,42,0.3)"/>
+        <circle cx="98" cy="65" r="1.2" fill="rgba(200,132,42,0.25)"/>
+        <circle cx="22" cy="65" r="1.2" fill="rgba(200,132,42,0.25)"/>
+        <circle cx="60" cy="112" r="2" fill="rgba(90,140,111,0.45)"/>
+      </svg>
+    </div>
+    <div class="c-badge">Digitaler Guide</div>
+    <div class="c-title">Die 10<br><b>Friedensstifter</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Natürliche Wege zu<br>einem ruhigen, glücklichen Darm</div>
+    <div class="c-meta">32 Seiten · Sofort anwendbar</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Naturheilkunde-Guide</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ 9 · DARM MEDITATION ═══════════════ -->
+<div class="cover-wrap">
+<span class="cover-num">09 · MEDITATION</span>
+<div class="cover" id="c9">
+  <svg class="c-bg-deco" style="width:350px;bottom:-30px;right:-45px" viewBox="0 0 300 380" fill="none">
+    <path d="M200 370 Q180 300 220 200 Q260 100 240 0 Q280 80 300 200 Q320 300 260 370 Z" fill="#faf8f5"/>
+  </svg>
+  <div class="c-top">
+    <div class="c-brand">vivoDarm</div>
+    <div class="c-cat">Meditation & Frequenzen · Audio</div>
+  </div>
+  <div class="frm frm-tl"></div><div class="frm frm-tr"></div>
+  <div class="frm frm-bl"></div><div class="frm frm-br"></div>
+  <div class="c-body">
+    <div class="c-icon">
+      <svg width="130" height="130" viewBox="0 0 130 130" fill="none">
+        <!-- Concentric sound rings -->
+        <circle cx="65" cy="65" r="14" fill="rgba(200,132,42,0.22)" stroke="#c8842a" stroke-width="2.5"/>
+        <circle cx="65" cy="65" r="26" fill="none" stroke="rgba(200,132,42,0.5)" stroke-width="1.8"/>
+        <circle cx="65" cy="65" r="38" fill="none" stroke="rgba(200,132,42,0.34)" stroke-width="1.5"/>
+        <circle cx="65" cy="65" r="50" fill="none" stroke="rgba(200,132,42,0.2)" stroke-width="1.2"/>
+        <circle cx="65" cy="65" r="60" fill="none" stroke="rgba(90,140,111,0.15)" stroke-width="1"/>
+        <!-- Center dot -->
+        <circle cx="65" cy="65" r="4.5" fill="#c8842a"/>
+        <!-- Sound waves left -->
+        <path d="M4 65 Q11 52 18 65 Q25 78 32 65" stroke="rgba(90,140,111,0.65)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Sound waves right -->
+        <path d="M98 65 Q105 52 112 65 Q119 78 126 65" stroke="rgba(90,140,111,0.65)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Frequency labels -->
+        <text x="43" y="118" fill="rgba(200,132,42,0.38)" font-family="Arial" font-size="7.5" letter-spacing="0.5">174 Hz</text>
+        <text x="63" y="118" fill="rgba(200,132,42,0.38)" font-family="Arial" font-size="7.5" letter-spacing="0.5">528 Hz</text>
+      </svg>
+    </div>
+    <div class="c-badge">Audio-Meditation</div>
+    <div class="c-title">Darm<br><b>Meditation</b></div>
+    <div class="c-line"></div>
+    <div class="c-sub">Tiefenentspannung mit Heilfrequenzen<br>& geführter deutscher Stimme</div>
+    <div class="c-meta">10 Minuten · Binaural · Web Audio</div>
+  </div>
+  <div class="c-bottom">
+    <div class="c-bot-brand">vivoDarm</div>
+    <div class="c-bot-tag">Meditations-Guide</div>
+  </div>
+</div>
+</div>
+
+</div><!-- /covers -->
+</body>
+</html>

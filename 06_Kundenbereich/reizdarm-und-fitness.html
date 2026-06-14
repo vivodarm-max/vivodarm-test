@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reizdarm & Fitness – vivoDarm Ratgeber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#e8e4df;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;gap:24px;padding:32px 0;}
+
+/* ── DESIGN TOKENS ────────────────────────────────── */
+:root{
+  --forest:#2c4a2e;
+  --sage-dark:#4a7c5f;
+  --sage-mid:#6a9e7f;
+  --sage-light:#eaf3ee;
+  --sage-bg:#f5f9f6;
+  --sage-text:#3a6b4f;
+  --cream:#faf8f5;
+  --cream-dark:#f2ede6;
+  --cream-border:#e8e0d6;
+  --amber:#c8842a;
+  --amber-light:#fdf0e0;
+  --amber-dark:#8a5a1a;
+  --text-dark:#1a2e1f;
+  --text-body:#2d4a35;
+  --text-medium:#5a7a60;
+  --text-muted:#7a9a80;
+  --sage-muted:#8aaa90;
+  --active:#1e6b3c;
+  --active-light:#dff0e8;
+  --active-mid:#3d8a58;
+}
+
+/* ── PAGE SHELL ───────────────────────────────────── */
+.page{width:794px;min-height:1123px;max-height:1123px;overflow:hidden;position:relative;background:var(--cream);box-shadow:0 4px 24px rgba(0,0,0,0.12);}
+
+/* ── COVER PAGE ───────────────────────────────────── */
+.cover-page{background:linear-gradient(155deg,var(--forest) 0%,#1a3520 60%,#0e2214 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cover-decoration{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.25;pointer-events:none;}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:18px;}
+.cover-title{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;line-height:1.1;color:white;margin-bottom:12px;}
+.cover-title em{font-style:italic;color:rgba(255,255,255,0.75);}
+.cover-subtitle{font-size:15px;color:rgba(255,255,255,0.65);max-width:440px;line-height:1.6;margin-bottom:40px;}
+.cover-divider{width:60px;height:2px;background:rgba(255,255,255,0.3);margin:0 auto 36px;}
+.cover-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.cover-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.75);}
+.cover-logo{position:absolute;bottom:36px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:2px;}
+
+/* ── CONTENT PAGE ─────────────────────────────────── */
+.content-page{padding:52px 60px 48px;}
+.content-page .page-inner{height:100%;}
+.chapter-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:10px;}
+.page-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:10px;}
+.page-intro{font-size:12px;line-height:1.7;color:var(--text-medium);margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--cream-border);}
+
+/* ── CHAPTER BREAK ────────────────────────────────── */
+.chapter-break{background:linear-gradient(140deg,var(--forest) 0%,var(--active) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cb-number{font-size:110px;font-weight:700;color:rgba(255,255,255,0.07);position:absolute;top:24px;left:50%;transform:translateX(-50%);line-height:1;font-family:'Playfair Display',serif;}
+.cb-label{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;position:relative;z-index:1;}
+.cb-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:white;line-height:1.2;max-width:480px;position:relative;z-index:1;}
+.cb-desc{font-size:13px;color:rgba(255,255,255,0.6);margin-top:16px;max-width:400px;line-height:1.6;position:relative;z-index:1;}
+
+/* ── CLOSING PAGE ─────────────────────────────────── */
+.closing-page{background:linear-gradient(155deg,var(--forest) 0%,#1a3520 60%,#0e2214 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.closing-decoration{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.2;pointer-events:none;}
+.closing-content{position:relative;z-index:1;padding:60px;}
+.closing-label{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;}
+.closing-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:white;line-height:1.2;margin-bottom:16px;}
+.closing-subtitle{font-size:13px;color:rgba(255,255,255,0.65);max-width:480px;margin:0 auto 28px;line-height:1.7;}
+.closing-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:3px;margin-top:8px;}
+
+/* ── TYPOGRAPHY ───────────────────────────────────── */
+h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest);margin:16px 0 8px;}
+h4{font-size:12px;font-weight:700;color:var(--forest);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px;}
+p{font-size:11.5px;line-height:1.7;color:var(--text-body);margin-bottom:10px;}
+
+/* ── STAT ROW ─────────────────────────────────────── */
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0;}
+.stat-box{background:var(--sage-light);border-radius:10px;padding:16px 12px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--forest);}
+.stat-label{font-size:10px;color:var(--text-medium);line-height:1.4;margin-top:4px;}
+
+/* ── CARDS ────────────────────────────────────────── */
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.card-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0;}
+.card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;}
+.card-icon{font-size:20px;margin-bottom:8px;}
+.card-title{font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;}
+.card-text{font-size:10.5px;line-height:1.55;color:var(--text-muted);}
+
+/* ── TIP / INFO BOXES ─────────────────────────────── */
+.tip-card{background:var(--sage-light);border-radius:10px;border-left:4px solid var(--sage-dark);padding:12px 16px;margin:12px 0;}
+.tip-card-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:4px;}
+.tip-card-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+.info-box{background:var(--cream-dark);border-radius:10px;border:1px solid var(--cream-border);padding:14px 18px;margin:12px 0;}
+.info-box-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:5px;}
+.info-box-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+.active-box{background:var(--active-light);border-radius:10px;border:1px solid rgba(30,107,60,0.2);padding:12px 16px;margin:12px 0;}
+.active-box-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--active);margin-bottom:4px;}
+.active-box-text{font-size:11px;line-height:1.6;color:var(--text-body);}
+
+/* ── SPORT TYPE CARDS ─────────────────────────────── */
+.sport-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0;}
+.sport-card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;}
+.sport-icon{font-size:24px;margin-bottom:6px;}
+.sport-name{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;}
+.sport-rating{display:flex;justify-content:center;gap:3px;margin-bottom:5px;}
+.sport-dot{width:10px;height:10px;border-radius:50%;}
+.sport-dot.green{background:var(--active);}
+.sport-dot.amber{background:var(--amber);}
+.sport-dot.red{background:#c0392b;}
+.sport-dot.empty{background:var(--cream-border);}
+.sport-label{font-size:9px;color:var(--text-muted);}
+
+/* ── EXERCISE CARDS ───────────────────────────────── */
+.exercise-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.exercise-card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;}
+.exercise-num{width:36px;height:36px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--forest);}
+.exercise-body{}
+.exercise-name{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:2px;}
+.exercise-sets{font-size:10px;color:var(--active);font-weight:600;margin-bottom:3px;}
+.exercise-desc{font-size:10px;line-height:1.5;color:var(--text-muted);}
+
+/* ── NUTRITION GRID ───────────────────────────────── */
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.food-col{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;}
+.food-col-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--cream-border);}
+.food-col-title.green{color:var(--active);}
+.food-col-title.red{color:#c0392b;}
+.food-item{font-size:11px;line-height:1.8;color:var(--text-body);}
+
+/* ── MISTAKE ITEMS ────────────────────────────────── */
+.mistake-block{display:flex;flex-direction:column;gap:8px;margin:12px 0;}
+.mistake-item{background:white;border-radius:8px;border:1px solid var(--cream-border);border-left:4px solid var(--amber);padding:10px 14px;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;}
+.mistake-icon{font-size:13px;font-weight:700;color:#c0392b;line-height:1.6;}
+.mistake-title{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;}
+.mistake-text{font-size:10px;line-height:1.5;color:var(--text-muted);}
+
+/* ── WEEK PLAN ────────────────────────────────────── */
+.week-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0;}
+.week-day{background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 12px;}
+.week-day-name{font-size:10px;font-weight:700;color:var(--forest);margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid var(--cream-border);}
+.week-day-content{font-size:10px;line-height:1.6;color:var(--text-body);}
+.week-day.rest{background:var(--cream-dark);}
+.week-day.rest .week-day-name{color:var(--text-muted);}
+
+/* ── PROTOCOL STEPS ───────────────────────────────── */
+.protocol-step{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;margin-bottom:8px;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--forest);color:white;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.step-body{}
+.step-title{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:2px;}
+.step-text{font-size:10px;line-height:1.5;color:var(--text-muted);}
+
+/* ── RECIPE ───────────────────────────────────────── */
+.recipe-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin:10px 0;}
+.ingredient-list{font-size:10.5px;line-height:1.8;color:var(--text-body);}
+
+/* ── TRACKER TABLE ────────────────────────────────── */
+.tracker-table{width:100%;border-collapse:separate;border-spacing:4px;}
+.tracker-table th{background:var(--forest);color:var(--cream);font-size:10px;font-weight:600;letter-spacing:0.5px;padding:7px 6px;border-radius:4px;text-align:left;}
+.tracker-table td{background:white;border:1px solid var(--cream-border);border-radius:4px;padding:5px 6px;font-size:10px;color:var(--text-muted);height:30px;vertical-align:top;}
+
+/* ── CHECKLIST ────────────────────────────────────── */
+.checklist-item{font-size:10px;line-height:1.8;color:var(--text-body);display:flex;align-items:center;gap:6px;}
+.check-box{width:12px;height:12px;border:1.5px solid var(--sage-mid);border-radius:3px;flex-shrink:0;display:inline-block;}
+.shopping-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.shop-cat{background:white;border-radius:8px;border:1px solid var(--cream-border);padding:12px 14px;}
+.shop-cat-title{font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--cream-border);}
+
+/* ── RESOURCE CARDS ───────────────────────────────── */
+.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.resource-card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;}
+
+/* ── SUPP CARDS ───────────────────────────────────── */
+.supp-card{background:white;border-radius:8px;border:1px solid var(--cream-border);padding:11px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:7px;}
+.supp-name{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:2px;}
+.supp-desc{font-size:10px;line-height:1.5;color:var(--text-muted);}
+.supp-badge{font-size:10px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:nowrap;}
+.supp-badge.high{background:var(--active-light);color:var(--active);}
+.supp-badge.med{background:var(--cream-dark);color:var(--text-muted);}
+.supp-badge.amber{background:var(--amber-light);color:var(--amber-dark);}
+
+/* ── CERT BOX ─────────────────────────────────────── */
+.certificate-box{background:white;border:2px solid var(--cream-border);border-radius:10px;padding:22px 26px;margin:12px 0;}
+
+/* ── INTERACTIVE ─────────────────────────────────── */
+.check-box{cursor:pointer;user-select:none;position:relative;}
+.check-box.checked{background:var(--forest) !important;border-color:var(--forest) !important;}
+.check-box.checked::after{content:'✓';color:white;font-size:9px;font-weight:700;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;}
+[contenteditable]{outline:none;cursor:text;}
+[contenteditable]:focus{background:rgba(74,124,95,0.07) !important;border-radius:3px;}
+[contenteditable]:empty::before{content:attr(data-ph);color:#bbb;font-style:italic;pointer-events:none;}
+
+/* ── PRINT ────────────────────────────────────────── */
+@media print{
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+  html,body{display:block !important;background:white;padding:0;margin:0;width:100%;}
+  .page{position:relative;box-shadow:none;page-break-after:always;page-break-inside:avoid;break-after:page;break-inside:avoid;width:100%;height:100vh;min-height:100vh;max-height:100vh;overflow:hidden;}
+  [contenteditable]:empty::before{content:'';}
+  @page{size:A4;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SEITE 1 – COVER ════════════════════════════════════════ -->
+<div class="page cover-page">
+  <div class="cover-decoration">
+    <svg viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="650" cy="180" r="220" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+      <circle cx="650" cy="180" r="160" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <circle cx="120" cy="900" r="180" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+      <path d="M200,400 Q397,300 594,400 Q397,500 200,400" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="60"/>
+      <!-- Heartbeat line -->
+      <polyline points="100,560 220,560 260,480 300,640 340,520 380,560 500,560" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Leaf -->
+      <path d="M680,700 Q720,640 700,580 Q660,640 680,700Z" fill="rgba(255,255,255,0.06)"/>
+      <path d="M680,700 Q640,640 660,580 Q700,640 680,700Z" fill="rgba(255,255,255,0.04)"/>
+    </svg>
+  </div>
+  <div class="cover-eyebrow">vivoDarm Premium Ratgeber</div>
+  <div class="cover-title">Reizdarm &amp;<br><em>Fitness</em></div>
+  <div class="cover-subtitle">Wie du mit Reizdarm Sport treibst, dein Mikrobiom stärkst und endlich wieder Freude an Bewegung findest</div>
+  <div class="cover-divider"></div>
+  <div class="cover-pills">
+    <div class="cover-pill">40 Seiten</div>
+    <div class="cover-pill">Wissenschaftlich fundiert</div>
+    <div class="cover-pill">Trainingspläne &amp; Rezepte</div>
+    <div class="cover-pill">Sofort umsetzbar</div>
+  </div>
+  <div class="cover-logo">vivoDarm</div>
+</div>
+
+<!-- ══ SEITE 2 – ÜBER DIESEN RATGEBER ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Einleitung</div>
+  <h2 class="page-title">Über diesen Ratgeber</h2>
+  <p class="page-intro">Bewegung ist Medizin – auch und gerade bei Reizdarm. Aber der falsche Sport zur falschen Zeit kann alles schlimmer machen. Dieser Ratgeber zeigt dir den richtigen Weg.</p>
+
+  <p>Millionen von Menschen mit Reizdarm meiden Sport, weil sie schlechte Erfahrungen gemacht haben: Krämpfe beim Laufen, Durchfall auf der Yogamatte, Blähungen nach dem Training. Das muss nicht sein.</p>
+  <p>Die Wissenschaft ist eindeutig: <strong>moderate, regelmäßige Bewegung</strong> ist eine der wirksamsten Maßnahmen bei Reizdarm. Sie reduziert Entzündungen, verbessert die Darmmotilität, baut Cortisol ab und stärkt das Mikrobiom. Das Problem ist nicht der Sport – sondern die <em>Art, wie</em> wir ihn betreiben.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <div class="card-title">Wissenschaftlich fundiert</div>
+      <div class="card-text">Alle Empfehlungen basieren auf aktueller Forschung zu IBS, Sportphysiologie und Mikrobiom-Wissenschaft.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Individuell anpassbar</div>
+      <div class="card-text">Du findest Strategien für jeden Reizdarm-Typ – egal ob IBS-D, IBS-C oder IBS-M.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Praktische Werkzeuge</div>
+      <div class="card-text">Trainingspläne, Ernährungstabellen, Protokoll-Vorlagen und Rezepte – alles direkt umsetzbar.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💪</div>
+      <div class="card-title">Progressiver Aufbau</div>
+      <div class="card-text">8-Wochen-Plan für einen sanften, darmfreundlichen Einstieg oder Wiedereinstieg in den Sport.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Wichtiger Hinweis</div>
+    <div class="tip-card-text">Beginne immer langsam und höre auf deinen Körper. Bei akuten Schüben ist Ruhe vor Sport. Besprich Änderungen deines Trainingsprogramms mit deinem Arzt oder Gastroenterologen.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 3 – INHALTSVERZEICHNIS ══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Überblick</div>
+  <h2 class="page-title">Inhaltsverzeichnis</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 1 · Die Darm-Sport-Verbindung</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 5–8</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:12px;color:var(--text-body);padding-left:8px;">Warum Sport den Darm beeinflusst · Dein Reizdarm-Typ · Das Mikrobiom</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 2 · Die richtige Sportart wählen</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 9–12</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:12px;color:var(--text-body);padding-left:8px;">Darmfreundliche Sportarten · Ausdauer vs. Kraft · Yoga &amp; Pilates</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 3 · Training planen</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 13–16</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:12px;color:var(--text-body);padding-left:8px;">Der perfekte Plan · Timing &amp; Intensität · Warm-Up &amp; Cool-Down</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 4 · Ernährung rund ums Training</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 17–20</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:12px;color:var(--text-body);padding-left:8px;">Pre-Workout · Post-Workout · Supplements</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 5 · Häufige Probleme beim Sport</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 21–24</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:12px;color:var(--text-body);padding-left:8px;">Runner's Trots · Blähungen &amp; Krämpfe · Notfallplan Sport</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 6 · Stress, Schlaf &amp; Recovery</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 25–28</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:12px;color:var(--text-body);padding-left:8px;">Cortisol &amp; Darm · Schlaf &amp; Recovery · Vagus beim Training</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--forest);border-radius:8px;margin-top:4px;">
+      <span style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:white;">Kapitel 7 · Für verschiedene Sportarten</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.6);">Seiten 29–32</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--sage-light);border-radius:8px;">
+      <span style="font-size:12px;color:var(--text-body);padding-left:8px;">Laufen &amp; Marathon · Rad &amp; Schwimmen · Kraft &amp; CrossFit</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;background:var(--cream-dark);border-radius:8px;margin-top:4px;">
+      <span style="font-size:12px;color:var(--text-body);font-weight:600;">Bonus: Rezepte · 8-Wochen-Plan · Vorlagen · Ressourcen</span>
+      <span style="font-size:10px;color:var(--text-muted);">Seiten 33–40</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 4 – VORWORT ══════════════════════════════════════ -->
+<div class="page" style="background:var(--sage-light);padding:72px 68px;">
+  <div style="max-width:580px;margin:0 auto;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:24px;">Vorwort</div>
+    <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--forest);line-height:1.3;margin-bottom:28px;">„Ich darf ja keinen Sport machen."</div>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:16px;">Das hören wir immer wieder von Menschen mit Reizdarm. Und es stimmt nicht. Es ist sogar das Gegenteil wahr: <strong>Kein Sport ist einer der größten Fehler</strong>, den du mit Reizdarm machen kannst.</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:16px;">Studien zeigen, dass regelmäßige moderate Bewegung Reizdarm-Symptome um bis zu <strong>50 %</strong> reduzieren kann – ähnlich effektiv wie manche Medikamente, aber ohne Nebenwirkungen. Bewegung ist kein Luxus. Sie ist Therapie.</p>
+    <p style="font-size:13px;line-height:1.8;color:var(--text-body);margin-bottom:28px;">Das Problem ist die <em>Umsetzung</em>. Wer ohne Wissen einfach loslegt, scheitert. Wer weiß, wie Darm und Bewegung zusammenhängen, kann alles haben: einen gesunden Körper, ein starkes Mikrobiom und echte Lebensqualität.</p>
+    <div style="border-left:3px solid var(--sage-dark);padding-left:20px;">
+      <p style="font-size:13px;font-style:italic;color:var(--sage-text);line-height:1.7;">"Der Weg zu einem ruhigen Darm führt nicht über das Sofa – sondern über die Bewegung, die zu dir passt."</p>
+      <p style="font-size:11px;color:var(--sage-muted);margin-top:8px;">– Dein vivoDarm-Team</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 5 – KAPITEL 1 BREAK ═════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">1</div>
+  <div class="cb-label">Kapitel Eins</div>
+  <div class="cb-title">Die Darm-Sport-Verbindung</div>
+  <div class="cb-desc">Was in deinem Körper passiert, wenn du dich bewegst – und warum dein Darm dabei die Hauptrolle spielt.</div>
+</div>
+
+<!-- ══ SEITE 6 – WARUM SPORT DEN DARM BEEINFLUSST ════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1</div>
+  <h2 class="page-title">Warum Sport deinen Darm verändert</h2>
+  <p class="page-intro">Bewegung ist eine der mächtigsten Interventionen für den Darm – in beide Richtungen. Das Wissen darüber entscheidet über Erfolg oder Niederlage.</p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num">50%</div>
+      <div class="stat-label">Symptomreduktion durch moderate Bewegung (Studie: Scandinavian Journal of Gastroenterology)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">60%</div>
+      <div class="stat-label">der Ausdauersportler berichten GI-Probleme beim Training</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">bessere Darmtransitzeit bei Menschen, die 30 Min täglich gehen</div>
+    </div>
+  </div>
+
+  <h3>Wie Sport auf den Darm wirkt</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">✅ Positive Effekte (moderat)</div>
+      <div class="card-text">Verbesserte Darmmotilität · Weniger Verstopfung · Abbau von Stresshormonen · Stärkung des Vagus-Nervs · Diversere Mikrobiomzusammensetzung · Weniger Entzündungsmarker</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚠️ Negative Effekte (intensiv)</div>
+      <div class="card-text">Umleitung des Blutes weg vom Darm · Erhöhter Cortisol-Spiegel · Mechanische Belastung (Runner's Trots) · Ischämie der Darmschleimhaut bei Extrembelastung</div>
+    </div>
+  </div>
+
+  <div class="active-box">
+    <div class="active-box-label">Die goldene Regel</div>
+    <div class="active-box-text"><strong>Intensität ist alles.</strong> Bei 60–70 % der maximalen Herzfrequenz (leichtes bis mittleres Tempo) profitiert der Darm. Bei über 80 % leidet er. Das ist die Grenze zwischen Therapie und Trigger.</div>
+  </div>
+
+  <p>Beim intensiven Sport zieht der Körper bis zu <strong>80 % des Blutes</strong> in die arbeitenden Muskeln. Der Darm wird temporär schlechter durchblutet – genau das führt zu Krämpfen, Durchfall und Übelkeit. Moderate Bewegung hingegen trainiert die Blutgefäßverteilung und macht den Darm langfristig robuster.</p>
+</div>
+
+<!-- ══ SEITE 7 – REIZDARM-TYP BEIM SPORT ═════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1</div>
+  <h2 class="page-title">Dein Reizdarm-Typ beim Sport</h2>
+  <p class="page-intro">Je nach deinem Subtyp reagiert dein Darm unterschiedlich auf Bewegung. Erkenne deinen Typ – und trainiere entsprechend.</p>
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid #c0392b;padding:14px 18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:4px;">IBS-D · Durchfall-dominanter Reizdarm</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:var(--active);">Ideal:</strong> Yoga, Schwimmen, Radfahren, leichtes Krafttraining<br>Immer mit WC-Nähe trainieren</div>
+        <div><strong style="color:#c0392b;">Vermeiden:</strong> Laufen (Runner's Trots!), Hochintensives Intervalltraining, voller Magen beim Sport</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--amber);padding:14px 18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:4px;">IBS-C · Verstopfungs-dominanter Reizdarm</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:var(--active);">Ideal:</strong> Zügiges Gehen, Joggen, Radfahren, Pilates<br>Bewegung stimuliert Peristaltik!</div>
+        <div><strong style="color:#c0392b;">Vermeiden:</strong> Zu wenig Bewegung ist das Hauptproblem. Sitzende Tage = schlimmere Verstopfung</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--active);padding:14px 18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--forest);margin-bottom:4px;">IBS-M · Gemischter Reizdarm</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:var(--active);">Ideal:</strong> Konsistenz ist entscheidend. Täglich zur gleichen Zeit trainieren – der Darm liebt Routine.</div>
+        <div><strong style="color:#c0392b;">Achte auf:</strong> Wetter, Schlaf, Stress – all das beeinflusst den Typ des aktuellen Schubs. Flexibel bleiben.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Pro-Tipp</div>
+    <div class="tip-card-text">Führe 2 Wochen lang ein Trainings-Symptom-Tagebuch: Notiere Sportart, Dauer, Intensität und Darm-Reaktion. So erkennst du deine persönlichen Trigger schneller als jeder Test.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 8 – DAS MIKROBIOM & BEWEGUNG ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1</div>
+  <h2 class="page-title">Das Mikrobiom und Bewegung</h2>
+  <p class="page-intro">Sport verändert dein Mikrobiom – und ein gesundes Mikrobiom macht dein Training effektiver. Ein faszinierender Kreislauf.</p>
+
+  <h3>Was Studien zeigen</h3>
+  <p>Profisportler haben eine <strong>deutlich diversere Darmbakterienzusammensetzung</strong> als inaktive Menschen – besonders mehr Butyrat-produzierende Bakterien wie <em>Akkermansia muciniphila</em> und <em>Faecalibacterium prausnitzii</em>. Diese Bakterien reduzieren Darmentzündungen und stärken die Schleimhautbarriere.</p>
+
+  <div class="card-grid" style="margin:14px 0;">
+    <div class="card">
+      <div class="card-title">🏃 Ausdauertraining</div>
+      <div class="card-text">Steigert Akkermansia muciniphila (+40 %). Erhöht Butyrat-Produktion. Verbessert Schleimhautbarriere. Effekt tritt nach 6 Wochen regelmäßigem Training auf.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🏋️ Krafttraining</div>
+      <div class="card-text">Erhöht Bifidobacterium-Spiegel. Reduziert pro-inflammatorische Marker. Verbessert Glukosestoffwechsel – wichtig für Darmgesundheit.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧘 Yoga & Atemarbeit</div>
+      <div class="card-text">Aktiviert Vagus-Nerv, verbessert Darm-Hirn-Achse. Reduziert Cortisol um bis zu 30 % – und Cortisol ist einer der Hauptauslöser von Reizdarm-Schüben.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚡ Intensivtraining</div>
+      <div class="card-text">Kurzfristig negativ: erhöhte Durchlässigkeit der Darmwand (Leaky Gut). Langfristig positiv – wenn ausreichend Recovery eingebaut wird.</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-label">Wissenschaft</div>
+    <div class="info-box-text">Eine bahnbrechende Studie der University of Illinois (2019) zeigte: Allein durch 6 Wochen Ausdauersport (ohne Diätänderung) veränderte sich die Mikrobiom-Zusammensetzung messbar positiv – und kehrte nach dem Stopp des Sports teilweise wieder zurück. <strong>Kontinuität ist entscheidend.</strong></div>
+  </div>
+</div>
+
+<!-- ══ SEITE 9 – KAPITEL 2 BREAK ═════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">2</div>
+  <div class="cb-label">Kapitel Zwei</div>
+  <div class="cb-title">Die richtige Sportart wählen</div>
+  <div class="cb-desc">Nicht jeder Sport ist gleich gut für deinen Darm. Hier erfährst du, welche Bewegungsformen wirklich helfen – und welche du besser meidest.</div>
+</div>
+
+<!-- ══ SEITE 10 – DARMFREUNDLICHE SPORTARTEN ═════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2</div>
+  <h2 class="page-title">Darmfreundliche Sportarten im Überblick</h2>
+  <p class="page-intro">Diese Übersicht bewertet 12 populäre Sportarten nach ihrer Darmverträglichkeit – mit 5 grünen Punkten als Bestnote.</p>
+
+  <div class="sport-grid">
+    <div class="sport-card">
+      <div class="sport-icon">🚶</div>
+      <div class="sport-name">Spazierengehen</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span></div>
+      <div class="sport-label">Bestens geeignet</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🧘</div>
+      <div class="sport-name">Yoga</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span></div>
+      <div class="sport-label">Bestens geeignet</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🚴</div>
+      <div class="sport-name">Radfahren</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Sehr gut geeignet</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🏊</div>
+      <div class="sport-name">Schwimmen</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Sehr gut geeignet</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🏋️</div>
+      <div class="sport-name">Krafttraining</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot amber"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Gut (moderat)</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🤸</div>
+      <div class="sport-name">Pilates</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Sehr gut geeignet</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🏃</div>
+      <div class="sport-name">Laufen (langsam)</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot amber"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Gut mit Vorbereitung</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🎾</div>
+      <div class="sport-name">Tennis / Badminton</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot amber"></span><span class="sport-dot empty"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Bedingt geeignet</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🏇</div>
+      <div class="sport-name">Laufen (schnell)</div>
+      <div class="sport-rating"><span class="sport-dot amber"></span><span class="sport-dot amber"></span><span class="sport-dot empty"></span><span class="sport-dot empty"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Mit Vorsicht</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🥊</div>
+      <div class="sport-name">CrossFit / HIIT</div>
+      <div class="sport-rating"><span class="sport-dot amber"></span><span class="sport-dot amber"></span><span class="sport-dot empty"></span><span class="sport-dot empty"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Nur für Erfahrene</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🏈</div>
+      <div class="sport-name">Mannschaftssport</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot amber"></span><span class="sport-dot empty"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Situation abhängig</div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-icon">🧗</div>
+      <div class="sport-name">Klettern</div>
+      <div class="sport-rating"><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot green"></span><span class="sport-dot empty"></span><span class="sport-dot empty"></span></div>
+      <div class="sport-label">Gut geeignet</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 11 – AUSDAUER vs. KRAFT ═════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2</div>
+  <h2 class="page-title">Ausdauer vs. Kraft: Was ist besser?</h2>
+  <p class="page-intro">Beide Trainingsformen haben spezifische Vorteile für Reizdarm-Betroffene. Die beste Strategie? Kombiniere beide klug.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;">
+    <div style="background:var(--active-light);border-radius:12px;padding:18px 16px;border:1px solid rgba(30,107,60,0.2);">
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--active);margin-bottom:12px;">🏃 Ausdauertraining</div>
+      <div style="font-size:10.5px;line-height:1.7;color:var(--text-body);">
+        <strong>Beste Intensität:</strong> 60–70 % HFmax (Fettverbrennungspuls)<br>
+        <strong>Dauer:</strong> 20–45 Min optimal<br>
+        <strong>Frequenz:</strong> 3–5×/Woche<br><br>
+        <strong>Vorteile:</strong><br>
+        ✓ Verbessert Darmmotilität direkt<br>
+        ✓ Fördert Akkermansia-Wachstum<br>
+        ✓ Baut Cortisol ab<br>
+        ✓ Besonders gut bei IBS-C<br><br>
+        <strong>Achtung:</strong><br>
+        ✗ Zu intensiv = Runner's Trots<br>
+        ✗ Nüchtern laufen bei IBS-D riskant
+      </div>
+    </div>
+    <div style="background:var(--cream-dark);border-radius:12px;padding:18px 16px;border:1px solid var(--cream-border);">
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--forest);margin-bottom:12px;">🏋️ Krafttraining</div>
+      <div style="font-size:10.5px;line-height:1.7;color:var(--text-body);">
+        <strong>Beste Intensität:</strong> 50–75 % 1RM, moderate Sätze<br>
+        <strong>Dauer:</strong> 30–50 Min optimal<br>
+        <strong>Frequenz:</strong> 2–3×/Woche<br><br>
+        <strong>Vorteile:</strong><br>
+        ✓ Erhöht Bifidobacterium<br>
+        ✓ Verbessert Insulinsensitivität<br>
+        ✓ Geringere mechanische Belastung des Darms<br>
+        ✓ Kein direkter Durchfall-Trigger<br><br>
+        <strong>Achtung:</strong><br>
+        ✗ Zu schweres Pressen = Bauchdruckerhöhung<br>
+        ✗ Post-Workout Protein-Shakes prüfen
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Optimale Kombination</div>
+    <div class="tip-card-text"><strong>3+2-Regel:</strong> 3 Ausdauer-Einheiten (moderat) + 2 Kraft-Einheiten pro Woche. Dazwischen 1 aktiver Ruhetag (Spaziergang oder Yoga). So bekommst du maximalen Darm-Benefit mit minimalen Risiken.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 12 – YOGA & PILATES FÜR DEN DARM ═══════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2</div>
+  <h2 class="page-title">Yoga &amp; Pilates für den Darm</h2>
+  <p class="page-intro">Diese beiden Bewegungsformen sind besonders wertvoll bei Reizdarm – durch ihre Kombination aus Bewegung, Atemarbeit und Vagus-Aktivierung.</p>
+
+  <h3>Die 6 besten Yoga-Poses für den Darm</h3>
+  <div class="exercise-grid">
+    <div class="exercise-card">
+      <div class="exercise-num">1</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Apanasana (Knieanziehen)</div>
+        <div class="exercise-sets">Täglich · 1–2 Min</div>
+        <div class="exercise-desc">Massiert das Abdomen, löst Gasansammlungen, entspannt die Bauchmuskulatur. Ideal morgens.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">2</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Supta Matsyendrasana (Dreher)</div>
+        <div class="exercise-sets">Täglich · je 90 Sek pro Seite</div>
+        <div class="exercise-desc">Der Klassiker für Verdauungsprobleme. Massiert Dickdarm und Leber, fördert Peristaltik.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">3</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Balasana (Kind)</div>
+        <div class="exercise-sets">Nach dem Sport · 2–3 Min</div>
+        <div class="exercise-desc">Beruhigt das Nervensystem, senkt Cortisol, entspannt die Bauchorgane. Perfekt zum Cool-Down.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">4</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Pawanmuktasana (Windbefreiung)</div>
+        <div class="exercise-sets">Morgens · 3× pro Seite</div>
+        <div class="exercise-desc">Name sagt alles: befreit von Gasen, stimuliert Verdauungsorgane durch Bauchmassage.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">5</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Viparita Karani (Beine hoch)</div>
+        <div class="exercise-sets">Abends · 5–10 Min</div>
+        <div class="exercise-desc">Fördert venösen Rückfluss, entspannt das parasympathische Nervensystem, hilft bei Blähungen.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">6</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Uttanasana (Vorwärtsbeuge)</div>
+        <div class="exercise-sets">Täglich · 1–2 Min</div>
+        <div class="exercise-desc">Massiert Bauchorgane durch Körperdruck. Beruhigt den Darm, löst Verkrampfungen im unteren Rücken.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="active-box">
+    <div class="active-box-label">Pilates-Vorteil</div>
+    <div class="active-box-text">Pilates stärkt gezielt die tiefe Bauchmuskulatur (M. transversus abdominis), die als natürliches Korsett für die Darmorgane fungiert. Besonders wertvoll bei IBS-D: Kontrollierte Atembewegungen stabilisieren den Darm mechanisch.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 13 – KAPITEL 3 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">3</div>
+  <div class="cb-label">Kapitel Drei</div>
+  <div class="cb-title">Training richtig planen</div>
+  <div class="cb-desc">Timing, Intensität, Warm-Up – die Details machen den Unterschied zwischen einem angenehmen Training und einem Darm-Desaster.</div>
+</div>
+
+<!-- ══ SEITE 14 – DER PERFEKTE TRAININGSPLAN ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3</div>
+  <h2 class="page-title">Der darmfreundliche Trainingsplan</h2>
+  <p class="page-intro">Diese 7-Tage-Struktur maximiert den Nutzen für deinen Darm und minimiert Risiken. Anpassbar für alle Reizdarm-Typen.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0;">
+    <div class="week-day">
+      <div class="week-day-name">Montag</div>
+      <div class="week-day-content">🚶 Spaziergang<br>30–45 Min<br>Ruhiges Tempo<br>Nüchtern oder 2h nach Mahlzeit</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">Dienstag</div>
+      <div class="week-day-content">🏋️ Krafttraining<br>40 Min<br>Oberkörper-Fokus<br>Kein Bauchpressen</div>
+    </div>
+    <div class="week-day rest">
+      <div class="week-day-name">Mittwoch</div>
+      <div class="week-day-content">🧘 Yoga<br>30 Min<br>Fokus: Verdauungs-Sequenz<br>Abends</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">Donnerstag</div>
+      <div class="week-day-content">🚴 Radfahren<br>30–40 Min<br>Moderat (Zone 2)<br>Flache Strecke</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;">
+    <div class="week-day">
+      <div class="week-day-name">Freitag</div>
+      <div class="week-day-content">🏋️ Krafttraining<br>40 Min<br>Unterkörper-Fokus<br>Moderate Intensität</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">Samstag</div>
+      <div class="week-day-content">🏃 Laufen/Gehen<br>45 Min<br>Langsames Tempo<br>Route mit WC-Punkt</div>
+    </div>
+    <div class="week-day rest">
+      <div class="week-day-name">Sonntag</div>
+      <div class="week-day-content">😴 Erholung<br>Aktive Entspannung<br>Atemübungen<br>Keine Sportbelastung</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-label">Anpassungsregel</div>
+    <div class="info-box-text">Bei einem akuten Reizdarm-Schub: Training auf Yoga und leichte Spaziergänge reduzieren. Kein Kraft- oder Ausdauertraining bei starken Schmerzen oder Durchfall. Danach graduell aufbauen – nicht von 0 auf 100.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 15 – TIMING & INTENSITÄT ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3</div>
+  <h2 class="page-title">Timing &amp; Intensität – die unsichtbaren Faktoren</h2>
+  <p class="page-intro">Wann du trainierst und wie intensiv, ist oft wichtiger als was du trainierst. Diese Regeln ändern alles.</p>
+
+  <h3>Die beste Tageszeit für den Darm</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">🌅 Morgens (6–9 Uhr)</div>
+      <div class="card-text"><strong>Für IBS-C ideal:</strong> Frühes Training stimuliert den gastrokolischen Reflex – der Darm arbeitet am Morgen aktiv. Training nach dem ersten Stuhlgang planen.<br><br><strong>Für IBS-D Vorsicht:</strong> Der Darm ist morgens am aktivsten. 30–60 Min nach dem Aufwachen warten.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">☀️ Mittags (11–14 Uhr)</div>
+      <div class="card-text">Für die meisten Reizdarm-Betroffenen <strong>optimal</strong>. Körpertemperatur und Cortisol sind auf natürlichem Niveau, Darmaktivität ruhiger als morgens. Immer 2h Abstand zur letzten Mahlzeit.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌆 Nachmittags (16–19 Uhr)</div>
+      <div class="card-text">Zweites optimales Fenster. Körper ist warm, Koordination am besten. Aber: Intensives Training nach 19 Uhr erhöht Cortisol und stört den Schlaf – was wiederum den Darm belastet.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌙 Abends (20+ Uhr)</div>
+      <div class="card-text">Nur leichte Bewegung: Yoga, Spaziergang, Stretching. Intensives Training abends erhöht Adrenalin, verschlechtert Schlafqualität und triggert nächtliche Darm-Aktivität.</div>
+    </div>
+  </div>
+
+  <div class="active-box">
+    <div class="active-box-label">Die Herzfrequenz-Regel</div>
+    <div class="active-box-text">Halte deine HF beim Ausdauertraining in der <strong>Zone 2 (60–70 % HFmax)</strong>. Formel: 220 – Alter × 0,65. Beispiel: 35 Jahre → 220 – 35 = 185 HFmax × 0,65 = <strong>120 bpm als Zielbereich</strong>. Oberhalb von 80 % steigt das GI-Risiko stark an.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 16 – WARM-UP & COOL-DOWN ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3</div>
+  <h2 class="page-title">Warm-Up &amp; Cool-Down für den Darm</h2>
+  <p class="page-intro">Ein darmspezifisches Warm-Up und Cool-Down kann Symptome um bis zu 40 % reduzieren. Die meisten überspringen beides – ein teurer Fehler.</p>
+
+  <h3>Darm-Warm-Up (10 Minuten vor dem Sport)</h3>
+  <div class="protocol-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Zwerchfellatmung (2 Min)</div>
+      <div class="step-text">4 Sekunden ein, 6 Sekunden aus. Aktiviert den Parasympathikus, beruhigt den Darm vor der Belastung. Hand auf den Bauch – er soll sich heben, nicht die Brust.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Sanfte Abdominalmassage (2 Min)</div>
+      <div class="step-text">Im Uhrzeigersinn (Richtung des Dickdarms) 30 Sekunden leicht massieren. Löst Gasansammlungen, bereitet den Darm auf Bewegung vor.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Langsames Gehen mit Baucheinziehen (3 Min)</div>
+      <div class="step-text">Beim Ein- und Ausatmen den Bauch abwechselnd einziehen und ausdehnen. Aktiviert tiefe Bauchmuskulatur und stabilisiert Darmorgane.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-title">Hüftkreisen &amp; sanfte Rotationen (3 Min)</div>
+      <div class="step-text">Lockert die Hüftbeuger, mobilisiert die Lendenwirbelsäule und stimuliert die Peristaltik ohne Erschütterung.</div>
+    </div>
+  </div>
+
+  <h3>Darm-Cool-Down (8 Minuten nach dem Sport)</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;">
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Schritt 1 · Langsames Gehen</div>
+      <div class="tip-card-text">3 Min langsam laufen oder gehen. Puls von 160 auf unter 100 senken. Kein abruptes Stoppen.</div>
+    </div>
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Schritt 2 · Balasana + Dreher</div>
+      <div class="tip-card-text">3 Min Kindpose + je 90 Sek Drehung pro Seite. Massiert die Darmorgane, löst Training-Krämpfe.</div>
+    </div>
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Schritt 3 · Beine hoch</div>
+      <div class="tip-card-text">2 Min Beine gegen die Wand. Fördert venösen Rückfluss, beruhigt aufgewühlten Darm.</div>
+    </div>
+    <div class="tip-card" style="margin:0;">
+      <div class="tip-card-label">Schritt 4 · Hydrierung</div>
+      <div class="tip-card-text">300–500 ml Wasser mit einer Prise Salz. Isotonisch, nicht kalt. Elektrolytverlust ausgleichen.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 17 – KAPITEL 4 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">4</div>
+  <div class="cb-label">Kapitel Vier</div>
+  <div class="cb-title">Ernährung rund ums Training</div>
+  <div class="cb-desc">Was du isst – und wann – entscheidet darüber, ob dein Training die Symptome verbessert oder auslöst. Das richtige Timing ist alles.</div>
+</div>
+
+<!-- ══ SEITE 18 – PRE-WORKOUT ERNÄHRUNG ═════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4</div>
+  <h2 class="page-title">Pre-Workout Ernährung (FODMAP-arm)</h2>
+  <p class="page-intro">Was du 2–3 Stunden vor dem Training isst, bestimmt maßgeblich, wie dein Darm beim Sport reagiert. Diese Regeln gelten für alle Reizdarm-Typen.</p>
+
+  <div class="food-grid">
+    <div class="food-col">
+      <div class="food-col-title green">✓ SICHER VOR DEM SPORT</div>
+      <div class="food-item">🍌 Banane (reif, max. 1 Stück)</div>
+      <div class="food-item">🍚 Weißer Reis / Reiswaffeln</div>
+      <div class="food-item">🥚 Gekochtes Ei (nicht gebraten)</div>
+      <div class="food-item">🫐 Blaubeeren (max. 100 g)</div>
+      <div class="food-item">🥕 Gekochte Karotten</div>
+      <div class="food-item">🍞 Dinkeltoast (dünn belegt)</div>
+      <div class="food-item">🥜 Erdnussbutter (1 EL, ohne Zusätze)</div>
+    </div>
+    <div class="food-col">
+      <div class="food-col-title red">✗ VERMEIDEN VOR DEM SPORT</div>
+      <div class="food-item">🧅 Zwiebeln, Knoblauch, Lauch</div>
+      <div class="food-item">🫘 Hülsenfrüchte (Bohnen, Linsen)</div>
+      <div class="food-item">🥛 Laktosehaltige Milchprodukte</div>
+      <div class="food-item">🍎 Äpfel, Birnen, Mango, Wassermelone</div>
+      <div class="food-item">☕ Koffein (bei IBS-D)</div>
+      <div class="food-item">🥤 Proteinshakes mit Laktose/Inulin</div>
+      <div class="food-item">🥦 Kreuzblütler (Brokkoli, Kohl)</div>
+    </div>
+  </div>
+
+  <h3>Timing-Regeln</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0;">
+    <div class="card" style="text-align:center;padding:12px 10px;">
+      <div style="font-size:22px;margin-bottom:4px;">3h</div>
+      <div class="card-title">Hauptmahlzeit</div>
+      <div class="card-text">Normales Mittagessen. 3 Stunden Pause vor intensivem Training.</div>
+    </div>
+    <div class="card" style="text-align:center;padding:12px 10px;">
+      <div style="font-size:22px;margin-bottom:4px;">90min</div>
+      <div class="card-title">Kleiner Snack</div>
+      <div class="card-text">Banane oder Reiswaffel. Wenn du kurz vor dem Training noch Energie brauchst.</div>
+    </div>
+    <div class="card" style="text-align:center;padding:12px 10px;">
+      <div style="font-size:22px;margin-bottom:4px;">30min</div>
+      <div class="card-title">Nur Wasser</div>
+      <div class="card-text">30 Minuten vor dem Start: kein Essen mehr. Nur 200–300 ml Wasser.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 19 – POST-WORKOUT ERNÄHRUNG ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4</div>
+  <h2 class="page-title">Post-Workout Ernährung &amp; Regeneration</h2>
+  <p class="page-intro">Nach dem Training hat dein Darm besondere Bedürfnisse. Das richtige Recovery-Essen entscheidet über Regeneration oder Rückschlag.</p>
+
+  <div class="active-box">
+    <div class="active-box-label">Das 45-Minuten-Fenster</div>
+    <div class="active-box-text">Innerhalb von 45 Minuten nach dem Training ist die Glykogen-Wiederauffüllung am effizientesten. Aber: Warte nach intensivem Sport erst 20–30 Minuten, bis sich die Durchblutung des Darms normalisiert hat – dann essen.</div>
+  </div>
+
+  <h3>Optimale Post-Workout Mahlzeiten</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;margin:12px 0;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr 2fr;gap:12px;">
+      <div style="text-align:center;padding:8px;background:var(--active-light);border-radius:8px;">
+        <div style="font-size:22px;">🍚</div>
+        <div style="font-size:10px;font-weight:700;color:var(--active);">Option 1</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Reis-Bowl mit Ei</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">150 g weißer Reis + 2 Eier (weichgekocht) + gedünstetes Gemüse (Karotte, Zucchini). Leicht verdaulich, ausgewogen in Makros.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr 2fr;gap:12px;">
+      <div style="text-align:center;padding:8px;background:var(--amber-light);border-radius:8px;">
+        <div style="font-size:22px;">🥣</div>
+        <div style="font-size:10px;font-weight:700;color:var(--amber-dark);">Option 2</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Smoothie (darmfreundlich)</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">Banane + laktosefreier Joghurt + Blaubeeren + 1 EL Hanfprotein. Flüssige Konsistenz schont den Darm nach dem Training.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr 2fr;gap:12px;">
+      <div style="text-align:center;padding:8px;background:var(--sage-light);border-radius:8px;">
+        <div style="font-size:22px;">🐟</div>
+        <div style="font-size:10px;font-weight:700;color:var(--sage-dark);">Option 3</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Lachs mit Kartoffeln</div>
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.5;">120 g Lachsfilet (gedünstet) + 2 kleine Kartoffeln (gekocht) + Spinat. Omega-3 reduziert Darmentzündungen aktiv.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Protein-Shakes & Reizdarm</div>
+    <div class="tip-card-text">Molke (Whey) enthält Laktose → bei IBS-D meiden. Alternativen: Reisprotein, Hanfprotein, Erbsenprotein. Auf Inulin und Fructooligosaccharide als Süßungsmittel in Shakes achten – beides starke FODMAP-Trigger.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 20 – SUPPLEMENTS ════════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4</div>
+  <h2 class="page-title">Supplements für aktive Reizdarm-Betroffene</h2>
+  <p class="page-intro">Diese Nahrungsergänzungsmittel haben spezifischen Nutzen für Sportler mit Reizdarm – evidenzbasiert und sicher kombinierbar.</p>
+
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Probiotika (Lactobacillus plantarum 299v)</div>
+      <div class="supp-desc">Der am besten untersuchte Stamm speziell für IBS. Reduziert Blähungen und Schmerzen, verbessert Stuhlkonsistenz. Besonders wertvoll für Sportler, da Training das Mikrobiom beansprucht.</div>
+    </div>
+    <div class="supp-badge high">Sehr empfohlen</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Magnesium (Glycinat oder Malat)</div>
+      <div class="supp-desc">Sportler verlieren Magnesium über Schweiß. Magnesium entspannt Darmmuskulatur, reduziert Krämpfe und verbessert Schlafqualität (wichtig für Darm-Regeneration). Abends einnehmen.</div>
+    </div>
+    <div class="supp-badge high">Sehr empfohlen</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Glutamin</div>
+      <div class="supp-desc">Hauptbrennstoff der Darmschleimhautzellen. Nach intensivem Sport sinkt Glutamin – mit Folge erhöhter Darmpermeabilität (Leaky Gut). 5 g nach dem Training schützen die Darmbarriere.</div>
+    </div>
+    <div class="supp-badge amber">Empfohlen</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Omega-3 (EPA + DHA)</div>
+      <div class="supp-desc">Anti-inflammatorisch. Reduziert Darmentzündungen, verbessert die Zusammensetzung der Zellmembranen im Darm. 1–2 g täglich, mit einer fetthaltigen Mahlzeit.</div>
+    </div>
+    <div class="supp-badge amber">Empfohlen</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Pfefferminzöl (magensaftresistente Kapseln)</div>
+      <div class="supp-desc">Entspannt glatte Darmmuskulatur, wirksam bei Krämpfen und Schmerzen. Magensaftresistente Form ist entscheidend – 20 Min vor dem Training bei Krampf-Neigung.</div>
+    </div>
+    <div class="supp-badge med">Situativ</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Kreatin (Monohydrat)</div>
+      <div class="supp-desc">Für Kraftsportler beliebt – sicher bei Reizdarm. Keine direkten Darm-Nachteile bei niedriger Dosis (3–5 g/Tag). Lade-Phase vermeiden: kann kurzfristig GI-Beschwerden auslösen.</div>
+    </div>
+    <div class="supp-badge med">Mit Vorsicht</div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 21 – KAPITEL 5 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">5</div>
+  <div class="cb-label">Kapitel Fünf</div>
+  <div class="cb-title">Häufige Probleme beim Sport</div>
+  <div class="cb-desc">Runner's Trots, Krämpfe, Blähungen – du bist nicht allein. Hier findest du Ursachen und sofort umsetzbare Lösungen.</div>
+</div>
+
+<!-- ══ SEITE 22 – RUNNER'S TROTS ═════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5</div>
+  <h2 class="page-title">Runner's Trots: Läufer-Darm verstehen</h2>
+  <p class="page-intro">Bis zu 60 % aller Läufer kennen das Problem: Durchfall während oder nach dem Laufen. Für Reizdarm-Betroffene ist es besonders häufig – und gut behandelbar.</p>
+
+  <h3>Warum entsteht Runner's Trots?</h3>
+  <div class="card-grid" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-title">💥 Mechanische Erschütterung</div>
+      <div class="card-text">Jeder Aufprall beim Laufen erschüttert die Darmorgane. Bei Reizdarm-Betroffenen mit ohnehin überaktiver Darmmotilität beschleunigt das die Transitzeit dramatically.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🩸 Blutumverteilung</div>
+      <div class="card-text">Bei über 75 % HFmax zieht der Körper Blut aus dem Darm. Die ischämische Schleimhaut reagiert mit erhöhter Sekretion und beschleunigter Motilität.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧪 Hormonelle Trigger</div>
+      <div class="card-text">Sport erhöht Motilin und Serotonin – beides Darmmotilitäts-Hormone. Bei IBS ist die Rezeptorsensitivität erhöht, was stärkere Reaktionen auslöst.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🍽️ Ernährungs-Timing</div>
+      <div class="card-text">Falsches Pre-Workout-Essen (FODMAPs, Fett, Ballaststoffe) ist häufig die Hauptursache. Nicht der Sport selbst.</div>
+    </div>
+  </div>
+
+  <h3>Sofortmaßnahmen gegen Runner's Trots</h3>
+  <div class="protocol-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Intensität reduzieren (auf Zone 2)</div>
+      <div class="step-text">Langsamer laufen, bis die Symptome nachlassen. Puls unter 70 % HFmax bringt Blut zurück in den Darm.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Loperamid präventiv (IBS-D)</div>
+      <div class="step-text">2 mg Loperamid 2 Stunden vor einem langen Lauf. Verlangsamt Darmmotilität. Mit Arzt abstimmen.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Laufrunde mit WC-Möglichkeit planen</div>
+      <div class="step-text">Nie weiter als 500 m von einer Toilette entfernt sein – zumindest in den ersten Wochen. Flush-App nutzen.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-title">Glutamin-Supplementierung</div>
+      <div class="step-text">5 g Glutamin 30 Min vor dem Lauf schützt die Darmbarriere und reduziert laufinduzierte Darmpermeabilität.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 23 – BLÄHUNGEN & KRÄMPFE BEIM TRAINING ══════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5</div>
+  <h2 class="page-title">Blähungen &amp; Krämpfe beim Training</h2>
+  <p class="page-intro">Schmerzen und Blähungen beim Sport sind frustrierend – aber meist auf konkrete Ursachen zurückzuführen, die du beheben kannst.</p>
+
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:6px;">Problem: Seitenstechen</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:#c0392b;">Ursache:</strong> Zwerchfellkrampf durch Atemrhythmus-Störung, voller Magen, schwache Atemhilfsmuskulatur</div>
+        <div><strong style="color:var(--active);">Lösung:</strong> Tempo reduzieren, tief in den Bauch atmen, Seite leicht drücken. Präventiv: 3h Pause vor dem Laufen nach Mahlzeiten.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:6px;">Problem: Bauchkrämpfe im Training</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:#c0392b;">Ursache:</strong> Überaktive Darmmuskulatur, falsche Ernährung vorher, Dehydration, erhöhter Cortisol</div>
+        <div><strong style="color:var(--active);">Lösung:</strong> Butylscopolamin (Buscopan) 30 Min vorher. Pfefferminzöl-Kapsel. Warm-up verlängern. Hydration prüfen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:6px;">Problem: Blähungen beim Krafttraining</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:#c0392b;">Ursache:</strong> Intra-abdominaler Druckanstieg beim Pressen (Valsalva), FODMAP-Protein-Shakes, zu voller Magen</div>
+        <div><strong style="color:var(--active);">Lösung:</strong> Keine schweren Druckübungen bei Blähungen. Simethicon vor dem Training. FODMAP-arme Proteinquellen wählen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:6px;">Problem: Übelkeit nach dem Training</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+        <div><strong style="color:#c0392b;">Ursache:</strong> Blut kehrt schnell in den Darm zurück (Reperfusion), zu viel zu trinken während des Sports, Überhitzung</div>
+        <div><strong style="color:var(--active);">Lösung:</strong> Kein abruptes Stoppen. Cool-Down-Phase einhalten. Ingwertee nach dem Training. Wasser schluckweise, nicht schluckartig.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Simethicon – der Geheimtipp</div>
+    <div class="tip-card-text">80 mg Simethicon (z.B. Lefax) 30 Min vor dem Training reduziert Blähungen im Training deutlich. Simethicon ist physiologisch inert und wird nicht resorbiert – also nebenwirkungsfrei.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 24 – NOTFALLPLAN BEIM SPORT ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5</div>
+  <h2 class="page-title">Dein Sport-Notfallplan</h2>
+  <p class="page-intro">Für den Fall, dass es beim Training eskaliert: Diese vier Szenarien und ihre Sofortmaßnahmen solltest du auswendig kennen.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+    <div style="background:white;border-radius:12px;border:2px solid #fdecea;padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:#c0392b;margin-bottom:8px;display:flex;align-items:center;gap:6px;"><span>🚨</span> Akuter Durchfall beim Sport</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        1. Sofort Tempo auf Gehen reduzieren<br>
+        2. WC über Flush-App finden<br>
+        3. 2 mg Loperamid nehmen<br>
+        4. Training abbrechen, erholen<br>
+        5. ORS-Sachet zur Rehydration
+      </div>
+    </div>
+    <div style="background:white;border-radius:12px;border:2px solid var(--amber-light);padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:8px;display:flex;align-items:center;gap:6px;"><span>⚠️</span> Starke Bauchkrämpfe</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        1. Training pausieren<br>
+        2. Hinlegen (Embryostellung)<br>
+        3. Tief in den Bauch atmen (4-6)<br>
+        4. Butylscopolamin wenn verfügbar<br>
+        5. Warme Hand auf den Bauch legen
+      </div>
+    </div>
+    <div style="background:white;border-radius:12px;border:2px solid var(--active-light);padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--active);margin-bottom:8px;display:flex;align-items:center;gap:6px;"><span>💨</span> Extreme Blähungen</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        1. Tempo stark reduzieren<br>
+        2. Apanasana (liegend Knie anziehen)<br>
+        3. Bauch leicht im Uhrzeigersinn massieren<br>
+        4. Simethicon nehmen<br>
+        5. Ruhige Umgebung aufsuchen
+      </div>
+    </div>
+    <div style="background:white;border-radius:12px;border:2px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:8px;display:flex;align-items:center;gap:6px;"><span>😰</span> Übelkeit &amp; Schwindel</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        1. Sofort stoppen, hinsetzen<br>
+        2. Kopf zwischen die Knie<br>
+        3. Kleine Schlucke stilles Wasser<br>
+        4. 10 Min warten, dann entscheiden<br>
+        5. Bei Anhaltung: Arzt aufsuchen
+      </div>
+    </div>
+  </div>
+
+  <div class="active-box">
+    <div class="active-box-label">Sport-Notfall-Kit</div>
+    <div class="active-box-text">Immer dabei: Loperamid (2 Tabletten) · Butylscopolamin (2 Tabletten) · Simethicon (2 Tabletten) · ORS-Beutel (1 Stück) · Feuchttücher (5 Stück) · Flush-App auf dem Handy</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 25 – KAPITEL 6 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">6</div>
+  <div class="cb-label">Kapitel Sechs</div>
+  <div class="cb-title">Stress, Schlaf &amp; Recovery</div>
+  <div class="cb-desc">Das unsichtbare Dreieck: Wer Stress nicht managt und schlecht schläft, sabotiert jedes Training – und seinen Darm.</div>
+</div>
+
+<!-- ══ SEITE 26 – CORTISOL, TRAINING & DARM ═════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6</div>
+  <h2 class="page-title">Cortisol, Training &amp; dein Darm</h2>
+  <p class="page-intro" style="margin-bottom:12px;padding-bottom:12px;">Cortisol ist das Stresshormon – aber auch das Trainingshormon. Zu viel davon zerstört den Darm. Zu wenig macht dich schwach. Die Balance ist alles.</p>
+
+  <div class="stat-row" style="margin:10px 0;">
+    <div class="stat-box" style="padding:12px 10px;">
+      <div class="stat-num" style="font-size:26px;">300%</div>
+      <div class="stat-label">Cortisol-Anstieg bei HIIT-Training im Vergleich zu Ruhewert</div>
+    </div>
+    <div class="stat-box" style="padding:12px 10px;">
+      <div class="stat-num" style="font-size:26px;">40%</div>
+      <div class="stat-label">Reizdarm-Betroffene mit chronisch erhöhtem Basiscortisol</div>
+    </div>
+    <div class="stat-box" style="padding:12px 10px;">
+      <div class="stat-num" style="font-size:26px;">6h</div>
+      <div class="stat-label">Cortisol braucht nach intensivem Training ca. 6h zur Normalisierung</div>
+    </div>
+  </div>
+
+  <h3 style="margin:10px 0 6px;">Wie Cortisol den Darm direkt schädigt</h3>
+  <p style="margin-bottom:8px;">Cortisol erhöht die Darmpermeabilität (Leaky Gut), verschiebt die Motilität, reduziert die Schleimproduktion und verändert die Mikrobiomzusammensetzung. Bei Reizdarm-Betroffenen wirkt Cortisol wie Benzin im Feuer.</p>
+
+  <div class="card-grid" style="margin:8px 0;">
+    <div class="card" style="padding:11px 14px;">
+      <div class="card-title">✅ Cortisol-senkendes Training</div>
+      <div class="card-text">Zone 2 Ausdauer · Yoga · Schwimmen · Spazierengehen · Krafttraining mit ausreichend Pause zwischen Sätzen (90 Sek+)</div>
+    </div>
+    <div class="card" style="padding:11px 14px;">
+      <div class="card-title">⚠️ Cortisol-erhöhendes Training</div>
+      <div class="card-text">HIIT · Wettkämpfe (Angst!) · Training bei Schlafentzug · Training im Stress · Training auf nüchternen Magen (bei IBS)</div>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin:8px 0;padding:11px 16px;">
+    <div class="info-box-label">Recovery-Tage sind kein Luxus</div>
+    <div class="info-box-text">Ohne ausreichende Recovery steigt der chronische Cortisolspiegel. Das Mikrobiom braucht 48–72 Stunden zur Erholung nach intensiven Einheiten. <strong>Mindestens 1–2 komplette Ruhetage pro Woche sind für Reizdarm-Betroffene Pflicht.</strong></div>
+  </div>
+</div>
+
+<!-- ══ SEITE 27 – SCHLAF & REGENERATION ═════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6</div>
+  <h2 class="page-title">Schlaf &amp; Darmregeneration</h2>
+  <p class="page-intro">Im Schlaf repariert der Darm seine Schleimhaut, das Mikrobiom regeneriert und Cortisol normalisiert sich. Schlechter Schlaf = schlechterer Darm = schlechteres Training.</p>
+
+  <div style="background:var(--sage-light);border-radius:12px;padding:16px;margin-bottom:14px;">
+    <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--forest);margin-bottom:10px;">Was im Schlaf mit deinem Darm passiert</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+      <div>
+        <strong style="color:var(--active);">Phase 1–2 (leichter Schlaf)</strong><br>
+        Darmaktivität sinkt. Migrating Motor Complex (MMC) – die Reinigungswelle des Darms – startet. Verhindert SIBO (Dünndarmfehlbesiedlung).
+      </div>
+      <div>
+        <strong style="color:var(--active);">Phase 3–4 (Tiefschlaf)</strong><br>
+        Maximale Reparatur der Darmschleimhaut. Wachstumshormon-Ausschüttung. Mikrobiom-Rebalancing. Wichtigste Phase für Sportler-Erholung.
+      </div>
+      <div>
+        <strong style="color:var(--amber-dark);">Schlechter Schlaf (&lt;6h)</strong><br>
+        Erhöht Entzündungsmarker (IL-6, TNF-α). Verändert Mikrobiomzusammensetzung innerhalb einer Nacht. Cortisol am nächsten Tag 37 % höher.
+      </div>
+      <div>
+        <strong style="color:var(--amber-dark);">Schichtarbeit &amp; unregelmäßiger Schlaf</strong><br>
+        Verschiebt den Circadian-Rhythmus des Darms. Darmaktivität und Microbiom-Zusammensetzung folgen dem Licht-Dunkel-Zyklus direkt.
+      </div>
+    </div>
+  </div>
+
+  <h3>Schlaf-Optimierung für Sportler mit Reizdarm</h3>
+  <div class="protocol-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Feste Schlafzeiten (auch am Wochenende)</div>
+      <div class="step-text">Der Darm hat eine eigene Uhr. Unregelmäßige Zeiten verwirren ihn genauso wie Jetlag. Ziel: Bett immer zur gleichen Zeit.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Letzte Mahlzeit 3 Stunden vor dem Schlafen</div>
+      <div class="step-text">Verdauung und Schlaf konkurrieren um Energie. Voller Magen stört Schlaftiefe und den Migrating Motor Complex.</div>
+    </div>
+  </div>
+  <div class="protocol-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Magnesium (200–400 mg Glycinat) vor dem Schlafen</div>
+      <div class="step-text">Entspannt Darm- und Skelettmuskulatur, verbessert Schlaftiefe, reduziert nächtliche Darmbeschwerden.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 28 – VAGUS BEIM TRAINING ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6</div>
+  <h2 class="page-title">Vagus-Training für Sportler</h2>
+  <p class="page-intro">Der Vagus-Nerv verbindet Gehirn und Darm. Ein gut trainierter Vagus macht dich stressresistenter, verbessert die Darmfunktion und steigert sogar die Trainingsleistung.</p>
+
+  <div class="active-box">
+    <div class="active-box-label">Was ist der Vagustonus?</div>
+    <div class="active-box-text">Der Vagustonus misst, wie aktiv dein Parasympathikus ist. Sportler mit hohem Vagustonus erholen sich schneller, haben weniger Reizdarm-Schübe und bessere Herzratenvariabilität (HRV). Messbar mit modernen Smartwatches.</div>
+  </div>
+
+  <h3>Vagus-Übungen in die Trainingsroutine integrieren</h3>
+  <div class="exercise-grid">
+    <div class="exercise-card">
+      <div class="exercise-num">🎵</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Summen / Singen (vor dem Training)</div>
+        <div class="exercise-sets">2 Minuten · täglich</div>
+        <div class="exercise-desc">Vibrationen aktivieren den Vagus über den Kehlkopf direkt. Auch Gurgeln mit Wasser funktioniert. Klingt komisch, wirkt wissenschaftlich belegt.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">🫁</div>
+      <div class="exercise-body">
+        <div class="exercise-name">4-7-8 Atemübung (Cool-Down)</div>
+        <div class="exercise-sets">4 Runden · nach dem Sport</div>
+        <div class="exercise-desc">4 Sek ein, 7 Sek halten, 8 Sek aus. Aktiviert Parasympathikus, senkt Cortisol, beruhigt den Darm nach dem Training.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">🧊</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Kaltes Gesicht eintauchen (nach dem Training)</div>
+        <div class="exercise-sets">30 Sekunden · 1–2 ×</div>
+        <div class="exercise-desc">Gesicht in kaltes Wasser (15°C) tauchen löst den Tauchreflex – stärkster bekannter Vagus-Aktivator. Puls sinkt um bis zu 20 bpm.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">🐢</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Slow Roll beim Cool-Down</div>
+        <div class="exercise-sets">5 Minuten · nach dem Sport</div>
+        <div class="exercise-desc">Sehr langsam gehen (50 m/min), dabei in den Bauch atmen. Aktiviert den Vagus über langsamen Atemrhythmus und Bewegung kombiniert.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">HRV messen</div>
+    <div class="tip-card-text">Herzratenvariabilität (HRV) ist der beste Marker für Vagustonus und Recovery. Apps: HRV4Training, Elite HRV. Morgens messen (vor dem Training). Niedrige HRV = mehr Recovery, weniger Intensität. Hohe HRV = grünes Licht für intensiveres Training.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 29 – KAPITEL 7 BREAK ════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="cb-number">7</div>
+  <div class="cb-label">Kapitel Sieben</div>
+  <div class="cb-title">Für verschiedene Sportarten</div>
+  <div class="cb-desc">Laufen, Kraftsport, CrossFit, Radfahren – jede Sportart hat ihre eigenen Reizdarm-Besonderheiten. Hier findest du spezifische Strategien.</div>
+</div>
+
+<!-- ══ SEITE 30 – LAUFEN & MARATHON ═════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7</div>
+  <h2 class="page-title">Laufen &amp; Marathon mit Reizdarm</h2>
+  <p class="page-intro">Laufen ist die häufigste Sportart, die Reizdarm-Symptome auslöst – aber mit dem richtigen System kannst du sogar Marathon laufen.</p>
+
+  <div class="card-grid" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-title">🗓 Training aufbauen</div>
+      <div class="card-text">Nie mehr als 10 % wöchentliche Kilometersteigerung. Dein Darm braucht genauso viel Zeit zur Anpassung wie deine Muskeln – oft sogar mehr.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⏱ Das richtige Tempo</div>
+      <div class="card-text">„Konversationstempo" ist das Ziel: Du solltest noch sprechen können. Das entspricht ca. Zone 2. Unter 75 % HFmax bleiben bis der Darm sich angepasst hat.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">💧 Ernährung beim Laufen</div>
+      <div class="card-text">Gels und Sportgetränke sind FODMAP-Fallen (Fruktose, Maltodextrin mit Fruktose). Alternativen: Bananen, reines Glukosepulver, Reiswaffeln.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🛣 Strecken planen</div>
+      <div class="card-text">Runde mit bekannten WC-Punkten. Flush-App vorher scannen. Kleine Runden wiederholen ist besser als eine große Runde ohne Ausweg.</div>
+    </div>
+  </div>
+
+  <h3>Marathon-Protokoll für Reizdarm-Betroffene</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:10px;">
+    <div style="background:var(--sage-light);border-radius:8px;padding:10px 12px;">
+      <div style="font-weight:700;color:var(--forest);margin-bottom:5px;">2 Tage vorher</div>
+      <div style="color:var(--text-body);line-height:1.6;">Low-FODMAP-Carb-Loading. Weißer Reis, Kartoffeln, GF-Brot. Keine Experimente. Viel Wasser. Kein Alkohol.</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;padding:10px 12px;">
+      <div style="font-weight:700;color:var(--forest);margin-bottom:5px;">Morgen des Laufs</div>
+      <div style="color:var(--text-body);line-height:1.6;">Frühstück 3h vorher (Reis + Ei). 2 mg Loperamid 2h vorher (IBS-D). 5 g Glutamin 30 Min vorher. WC-Besuch einplanen.</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;padding:10px 12px;">
+      <div style="font-weight:700;color:var(--forest);margin-bottom:5px;">Während &amp; danach</div>
+      <div style="color:var(--text-body);line-height:1.6;">Alle 45 Min eine halbe Banane oder Glukose. Nach dem Ziel: ORS-Sachet. Keine schwere Mahlzeit sofort. Probiotika abends.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 31 – RADFAHREN, SCHWIMMEN & CO. ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7</div>
+  <h2 class="page-title">Radfahren, Schwimmen &amp; Teamsport</h2>
+  <p class="page-intro">Diese Sportarten sind für Reizdarm oft besser verträglich als Laufen – aber auch sie haben ihre Tücken.</p>
+
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="background:white;border-radius:12px;border:1px solid var(--cream-border);padding:14px 18px;">
+      <div style="font-size:14px;font-weight:700;color:var(--forest);margin-bottom:10px;">🚴 Radfahren</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:10.5px;line-height:1.6;">
+        <div><strong style="color:var(--active);">Vorteile:</strong> Keine mechanische Erschütterung des Darms. Keine Runner's Trots. Leistungssteuerung einfach. Niedriges GI-Risiko.</div>
+        <div><strong style="color:var(--amber-dark);">Risiken:</strong> Sattelposition kann Abdomen komprimieren. Voller Bauch + Zeitfahrposition = Krämpfe. Trinkflaschen sorgfältig wählen (keine zuckerhaltigen Gels).</div>
+        <div><strong style="color:var(--forest);">Tipps:</strong> Aufrechte Position wählen. Sattel auf richtige Höhe. Alle 45 Min essen (Banane). WC-Pause einplanen bei langen Touren.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:12px;border:1px solid var(--cream-border);padding:14px 18px;">
+      <div style="font-size:14px;font-weight:700;color:var(--forest);margin-bottom:10px;">🏊 Schwimmen</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:10.5px;line-height:1.6;">
+        <div><strong style="color:var(--active);">Vorteile:</strong> Wassertemperatur entspannt Bauchmuskulatur. Kein Impact auf den Darm. Atemarbeit aktiviert Vagus. Ideal für akute Schübe.</div>
+        <div><strong style="color:var(--amber-dark);">Risiken:</strong> Chlor kann GI-Schleimhaut bei langen Einheiten reizen. Luftschlucken beim Crawl. Offenes Wasser: Infektionsrisiko.</div>
+        <div><strong style="color:var(--forest);">Tipps:</strong> Silikon-Ohrstöpsel+Nasenklammer verhindern Luftschlucken. Nach dem Bad duschen. Nicht auf nüchternen Magen schwimmen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:12px;border:1px solid var(--cream-border);padding:14px 18px;">
+      <div style="font-size:14px;font-weight:700;color:var(--forest);margin-bottom:10px;">⚽ Mannschaftssport</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:10.5px;line-height:1.6;">
+        <div><strong style="color:var(--active);">Vorteile:</strong> Soziale Komponente reduziert Stress. Variierende Intensität (nicht durchgehend hoch). Positive Stimmung wirkt auf Darm-Hirn-Achse.</div>
+        <div><strong style="color:var(--amber-dark);">Risiken:</strong> Spielsituation = unkontrollierbare Intensität. Wettkampfstress kann Schub auslösen. Kein WC-Zugang jederzeit.</div>
+        <div><strong style="color:var(--forest);">Tipps:</strong> Team informieren (kein Druck). Immer früh genug anreisen (WC-Besuch vor dem Spiel). Notfallkit in der Sporttasche.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 32 – KRAFTTRAINING & CROSSFIT ══════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7</div>
+  <h2 class="page-title">Krafttraining &amp; CrossFit mit Reizdarm</h2>
+  <p class="page-intro">Krafttraining ist eine der darmfreundlichsten Sportarten – wenn du es richtig machst. CrossFit ist möglich, erfordert aber besondere Vorsicht.</p>
+
+  <h3>Krafttraining: So geht es darmfreundlich</h3>
+  <div class="exercise-grid" style="margin-bottom:12px;">
+    <div class="exercise-card">
+      <div class="exercise-num">✓</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Moderate Gewichte (50–70 % 1RM)</div>
+        <div class="exercise-sets">3 Sätze × 10–15 Wdh</div>
+        <div class="exercise-desc">Kein maximaler Bauchinnendruck. Kein Valsalva-Pressatmen. Ausatmen beim Hochdrücken.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">✓</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Längere Satzpausen (90–120 Sek)</div>
+        <div class="exercise-sets">Zwischen jedem Satz</div>
+        <div class="exercise-desc">Hält Cortisol niedrig, lässt Herzrate sich erholen. Weniger Stress für den Darm insgesamt.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">✓</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Oberkörper-Fokus bei Schüben</div>
+        <div class="exercise-sets">Wenn Bauch empfindlich ist</div>
+        <div class="exercise-desc">Beim Beinpressen und Kreuzheben entsteht der größte intra-abdominale Druck. Bei Schüben durch Oberkörper ersetzen.</div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">✗</div>
+      <div class="exercise-body">
+        <div class="exercise-name">Maximales Kreuzheben bei Blähungen</div>
+        <div class="exercise-sets">Niemals</div>
+        <div class="exercise-desc">Kombination aus maximalem Bauchinnendruck + Blähungen = extreme Schmerzen. Sicherheitsrisiko.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--amber-light);border-radius:10px;border:1px solid rgba(200,132,42,0.3);padding:14px 18px;">
+    <div style="font-size:11px;font-weight:700;color:var(--amber-dark);margin-bottom:8px;">CrossFit mit Reizdarm – was du wissen musst</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:10.5px;color:var(--text-body);line-height:1.6;">
+      <div><strong>Das Problem:</strong> WODs (Workouts of the Day) kombinieren maximale Intensität, Wettkampfdruck und häufig FODMAP-reiche Pre-Workout-Ernährung (Whey, Gels). Das ist die perfekte Reizdarm-Bombe.</div>
+      <div><strong>Die Lösung:</strong> Intensität reduzieren (scaled Version wählen). Kein Vergleich mit anderen. FODMAP-armes Pre-Workout-Essen. Eigenes Tempo. WC-Zugang sicherstellen. Coach informieren.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 33 – HÄUFIGE FEHLER ═════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Häufige Fehler</div>
+  <h2 class="page-title">Die 6 größten Fehler beim Sport mit Reizdarm</h2>
+  <p class="page-intro">Diese Fehler machen fast alle – und sie erklären, warum so viele Reizdarm-Betroffene Sport aufgeben. Erkenne sie, vermeide sie.</p>
+  <div class="mistake-block">
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 1: Zu schnell zu viel</div>
+        <div class="mistake-text">Von 0 auf 5 km in der ersten Woche – der Darm braucht länger zur Anpassung als die Muskeln. Maximal 10 % Steigerung pro Woche, sowohl bei Dauer als auch Intensität.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 2: Kein Trainings-Symptom-Tagebuch</div>
+        <div class="mistake-text">Ohne Protokoll weißt du nicht, was funktioniert. 2 Wochen aufschreiben: Sportart, Intensität, Ernährung vorher, Symptome danach. Die Muster werden offensichtlich.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 3: Intensivtraining beim Schub</div>
+        <div class="mistake-text">Wenn der Darm rebelliert, ist Ruhe, Yoga oder Spaziergang die richtige Antwort – kein HIIT zur Ablenkung. Intensives Training verlängert den Schub um Tage.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 4: Falsche Protein-Supplements</div>
+        <div class="mistake-text">Whey-Protein enthält Laktose, viele Shakes haben Inulin oder Fructooligosaccharide als Süßung. Beides starke FODMAPs. Auf Reisprotein oder Erbsenprotein umsteigen.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 5: Kein Cool-Down</div>
+        <div class="mistake-text">Abruptes Stoppen nach intensivem Training lässt Cortisol hoch, schickt Blut schlagartig zurück in den Darm und löst Übelkeit und Krämpfe aus. Immer 8–10 Min Cool-Down.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-icon">✗</div>
+      <div>
+        <div class="mistake-title">Fehler 6: Sport als einzige Strategie</div>
+        <div class="mistake-text">Sport allein reicht nicht. Erst wenn Ernährung, Schlaf, Stressmanagement und Sport zusammenwirken, verschwindet der Reizdarm wirklich in den Hintergrund.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 34 – BONUS REZEPTE ══════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Bonus</div>
+  <h2 class="page-title">Pre- &amp; Post-Workout Rezepte</h2>
+  <p class="page-intro">FODMAP-arm, schnell zubereitet und speziell auf die Bedürfnisse von Reizdarm-Sportlern abgestimmt.</p>
+
+  <div style="background:var(--active-light);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:20px;">🍌</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Pre-Workout Power-Bowl (90 Min vor dem Training)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Vorbereitung 5 Min · Kein Kochen nötig</div>
+    </div>
+  </div>
+  <div class="recipe-grid" style="margin-bottom:14px;">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--active);">ZUTATEN</b><br>150 g Weißer Reis (gekocht)<br>1 Banane<br>1 EL Ahornsirup<br>1 Prise Zimt<br>30 g Walnüsse</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Reis in Schüssel, Banane in Scheiben darauf, Nüsse darüber, mit Ahornsirup und Zimt würzen. Leicht verdaulich, schnell verfügbar als Energie ohne FODMAP-Risiko.</div>
+  </div>
+
+  <div style="background:var(--cream-dark);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:20px;">🥣</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Post-Workout Recovery-Smoothie (sofort nach dem Sport)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Vorbereitung 3 Min · Mixerbecher vorbereiten</div>
+    </div>
+  </div>
+  <div class="recipe-grid" style="margin-bottom:14px;">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--active);">ZUTATEN</b><br>1 Banane (eingefroren)<br>200 ml Laktosefreie Milch<br>30 g Reisprotein-Pulver<br>1 EL Erdnussbutter<br>50 g Blaubeeren</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Alles in den Mixer, 30 Sek pürieren. Wichtig: Reisprotein (kein Whey), laktosefreie Milch. Enthält alle Makros für optimale Muskelregeneration ohne Darm-Risiko.</div>
+  </div>
+
+  <div style="background:var(--sage-light);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+    <span style="font-size:20px;">🐟</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--forest);">Regenerations-Bowl Abendessen (3h nach dem Training)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Vorbereitung 15 Min</div>
+    </div>
+  </div>
+  <div class="recipe-grid">
+    <div class="ingredient-list"><b style="font-size:10px;color:var(--active);">ZUTATEN</b><br>150 g Lachsfilet<br>150 g Süßkartoffel<br>100 g Spinat (frisch)<br>1 EL Olivenöl<br>Zitronensaft, Salz</div>
+    <div style="font-size:10.5px;color:var(--text-dark);line-height:1.6;"><b style="color:var(--forest);">Zubereitung</b><br>Süßkartoffel würfeln, 20 Min bei 200°C rösten. Lachs in der Pfanne 4 Min/Seite anbraten. Spinat kurz mitdünsten. Omega-3 aus dem Lachs reduziert Darmentzündungen nach dem Training aktiv.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 35 – 8-WOCHEN-TRAININGSPLAN ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Trainingsplan</div>
+  <h2 class="page-title">Der 8-Wochen-Einstiegsplan</h2>
+  <p class="page-intro">Sanfter, progressiver Aufbau speziell für Reizdarm-Betroffene. Jede Phase baut auf der vorherigen auf – ohne den Darm zu überlasten.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:var(--sage-light);border-radius:10px;padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;display:flex;align-items:center;gap:6px;"><span style="background:var(--forest);color:white;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;">1</span> Woche 1–2 · Grundlagen</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        Täglich: 20 Min Spaziergang<br>
+        3×: 15 Min Yoga (Verdauungssequenz)<br>
+        Intensität: sehr leicht<br>
+        Ziel: Darm an Bewegungsroutine gewöhnen<br>
+        <span style="color:var(--active);font-weight:600;">✓ Kein Leistungsdruck</span>
+      </div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:10px;padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;display:flex;align-items:center;gap:6px;"><span style="background:var(--forest);color:white;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;">2</span> Woche 3–4 · Aufbau</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        3×: 30 Min zügiges Gehen / leichtes Radfahren<br>
+        2×: 20 Min Pilates oder Körpergewicht-Kraft<br>
+        1×: 30 Min Yoga<br>
+        Intensität: leicht–moderat<br>
+        <span style="color:var(--active);font-weight:600;">✓ Symptom-Tagebuch starten</span>
+      </div>
+    </div>
+    <div style="background:var(--active-light);border-radius:10px;padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;display:flex;align-items:center;gap:6px;"><span style="background:var(--active);color:white;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;">3</span> Woche 5–6 · Steigerung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        3×: 35–40 Min Laufen/Radfahren (Zone 2)<br>
+        2×: Krafttraining (Gym oder Heimtraining)<br>
+        1×: Yoga<br>
+        Intensität: moderat<br>
+        <span style="color:var(--active);font-weight:600;">✓ Herzfrequenz überwachen</span>
+      </div>
+    </div>
+    <div style="background:var(--active-light);border-radius:10px;padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:6px;display:flex;align-items:center;gap:6px;"><span style="background:var(--active);color:white;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;">4</span> Woche 7–8 · Konsolidierung</div>
+      <div style="font-size:10px;line-height:1.7;color:var(--text-body);">
+        3×: 45 Min Ausdauer (nach Wahl)<br>
+        2–3×: Krafttraining<br>
+        1×: aktive Erholung (Yoga/Schwimmen)<br>
+        Intensität: moderat–mittel<br>
+        <span style="color:var(--active);font-weight:600;">✓ Individuellen Plan erstellen</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top:12px;">
+    <div class="tip-card-label">Bei einem Schub</div>
+    <div class="tip-card-text">Beim Auftreten eines akuten Schubs: Phase um 1 Woche zurücksetzen. Keine Selbstvorwürfe – das ist Teil des Prozesses. Dein Darm lernt, aber nicht linear.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 36 – TRAININGS-TAGEBUCH VORLAGE ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Vorlage</div>
+  <h2 class="page-title">Mein Trainings-Symptom-Tagebuch</h2>
+  <p class="page-intro" style="margin-bottom:10px;padding-bottom:10px;">Fülle diese Tabelle nach jeder Trainingseinheit aus. Nach 2 Wochen erkennst du deine persönlichen Trigger und Muster.</p>
+
+  <table class="tracker-table" style="font-size:9px;">
+    <thead>
+      <tr>
+        <th style="width:42px;">Datum</th>
+        <th style="width:80px;">Sportart &amp; Dauer</th>
+        <th style="width:60px;">Intensität (1–10)</th>
+        <th>Ernährung vorher (was, wann)</th>
+        <th style="width:88px;">Symptome (Art, Stärke 1–5)</th>
+        <th style="width:48px;">Befinden</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+      <tr><td style="height:24px;"> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:8px;background:var(--sage-light);border-radius:8px;padding:10px 14px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Meine Erkenntnisse nach 2 Wochen</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10px;color:var(--text-medium);">
+      <div>Bester Sport für meinen Darm: ________________________</div>
+      <div>Schlimmster Trigger: ________________________</div>
+      <div>Optimale Trainingszeit: ________________________</div>
+      <div>Bestes Pre-Workout-Essen: ________________________</div>
+      <div>Mein HF-Grenzwert: ________________________</div>
+      <div>Noch zu testen: ________________________</div>
+    </div>
+  </div>
+
+  <div class="active-box" style="margin-top:8px;padding:10px 14px;">
+    <div class="active-box-label">Auswertungs-Tipp</div>
+    <div class="active-box-text">Markiere alle Einträge mit Symptomstärke 4–5 rot. Suche Gemeinsamkeiten: Gleiches Essen vorher? Gleiche Intensität? Gleiche Tageszeit? Diese Muster sind deine persönlichen Trigger.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 37 – SPORTLER-EINKAUFSLISTE ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Einkaufliste</div>
+  <h2 class="page-title">FODMAP-arme Sportler-Einkaufsliste</h2>
+  <p class="page-intro">Diese Lebensmittel liefern optimale Energie fürs Training, sind leicht verdaulich und reizdarm-freundlich.</p>
+
+  <div class="shopping-grid">
+    <div class="shop-cat">
+      <div class="shop-cat-title">🍚 Kohlenhydrate (Energie)</div>
+      <div class="checklist-item"><span class="check-box"></span>Weißer Reis (500 g Beutel)</div>
+      <div class="checklist-item"><span class="check-box"></span>Süßkartoffeln</div>
+      <div class="checklist-item"><span class="check-box"></span>Reiswaffeln (natur)</div>
+      <div class="checklist-item"><span class="check-box"></span>GF Haferflocken</div>
+      <div class="checklist-item"><span class="check-box"></span>Kartoffeln (normal)</div>
+      <div class="checklist-item"><span class="check-box"></span>Quinoa</div>
+      <div class="checklist-item"><span class="check-box"></span>GF Nudeln</div>
+      <div class="checklist-item"><span class="check-box"></span>Reismehl</div>
+    </div>
+    <div class="shop-cat">
+      <div class="shop-cat-title">🥩 Protein</div>
+      <div class="checklist-item"><span class="check-box"></span>Hähnchenbrust</div>
+      <div class="checklist-item"><span class="check-box"></span>Lachsfilet</div>
+      <div class="checklist-item"><span class="check-box"></span>Eier (10er-Pack)</div>
+      <div class="checklist-item"><span class="check-box"></span>Thunfisch (in Wasser)</div>
+      <div class="checklist-item"><span class="check-box"></span>Reisprotein-Pulver</div>
+      <div class="checklist-item"><span class="check-box"></span>Laktosefreier Joghurt</div>
+      <div class="checklist-item"><span class="check-box"></span>Tofu (fest)</div>
+      <div class="checklist-item"><span class="check-box"></span>Tempeh</div>
+    </div>
+    <div class="shop-cat">
+      <div class="shop-cat-title">🫐 Früchte &amp; Gemüse</div>
+      <div class="checklist-item"><span class="check-box"></span>Bananen (reif)</div>
+      <div class="checklist-item"><span class="check-box"></span>Blaubeeren (frisch/TK)</div>
+      <div class="checklist-item"><span class="check-box"></span>Erdbeeren</div>
+      <div class="checklist-item"><span class="check-box"></span>Zucchini</div>
+      <div class="checklist-item"><span class="check-box"></span>Spinat (frisch)</div>
+      <div class="checklist-item"><span class="check-box"></span>Karotten</div>
+      <div class="checklist-item"><span class="check-box"></span>Paprika (rot)</div>
+      <div class="checklist-item"><span class="check-box"></span>Gurke</div>
+    </div>
+    <div class="shop-cat">
+      <div class="shop-cat-title">💊 Supplements &amp; Extras</div>
+      <div class="checklist-item"><span class="check-box"></span>Magnesium Glycinat</div>
+      <div class="checklist-item"><span class="check-box"></span>Probiotika (L. plantarum)</div>
+      <div class="checklist-item"><span class="check-box"></span>Glutaminpulver</div>
+      <div class="checklist-item"><span class="check-box"></span>Omega-3 Kapseln</div>
+      <div class="checklist-item"><span class="check-box"></span>Ahornsirup</div>
+      <div class="checklist-item"><span class="check-box"></span>Erdnussbutter (naturell)</div>
+      <div class="checklist-item"><span class="check-box"></span>Ingwertee-Beutel</div>
+      <div class="checklist-item"><span class="check-box"></span>ORS-Elektrolyt-Beutel</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 38 – RESSOURCEN & APPS ═════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Ressourcen</div>
+  <h2 class="page-title">Deine besten Helfer im Alltag</h2>
+  <p class="page-intro">Diese Apps, Tools und Ressourcen unterstützen dich auf dem Weg zu einem aktiven Leben trotz Reizdarm.</p>
+
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div style="font-size:18px;margin-bottom:6px;">📱</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Monash FODMAP App</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Über 5.000 Lebensmittel mit FODMAP-Werten. Ampelsystem für sichere Sportler-Mahlzeiten. Rezepte und Restaurantkarten inklusive.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · ~10 €</div>
+    </div>
+    <div class="resource-card">
+      <div style="font-size:18px;margin-bottom:6px;">❤️</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">HRV4Training</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Herzratenvariabilität messen (nur Smartphone-Kamera). Gibt täglich Empfehlung: Training oder Ruhe. Perfekt für Reizdarm-Management.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · ~10 €/Jahr</div>
+    </div>
+    <div class="resource-card">
+      <div style="font-size:18px;margin-bottom:6px;">🧘</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Insight Timer</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Kostenlose Meditationen, Atemübungen und Yoga-Sessions. Viele spezifische Praktiken zur Vagus-Aktivierung und Stressreduktion.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · Kostenlos</div>
+    </div>
+    <div class="resource-card">
+      <div style="font-size:18px;margin-bottom:6px;">🏃</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Garmin Connect / Strava</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Herzfrequenzüberwachung in Echtzeit. Zone-2-Training einhalten. Workout-Verlauf verknüpfen mit Symptom-Tagebuch für vollständige Analyse.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · Kostenlos</div>
+    </div>
+    <div class="resource-card">
+      <div style="font-size:18px;margin-bottom:6px;">🚻</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Flush – Toilet Finder</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">200.000+ Toiletten weltweit, offline nutzbar. Für Läufer und Radfahrer unverzichtbar. Vor dem Sport die Laufstrecke scannen.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">iOS &amp; Android · Kostenlos</div>
+    </div>
+    <div class="resource-card">
+      <div style="font-size:18px;margin-bottom:6px;">📖</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">vivoDarm Community</div>
+      <div style="font-size:10px;color:var(--text-dark);line-height:1.5;">Erfahrungen anderer Reizdarm-Sportler: Welche Sportarten funktionieren, welche Ernährungsstrategien helfen, und gegenseitige Motivation.</div>
+      <div style="margin-top:6px;font-size:9.5px;color:var(--sage-dark);font-weight:600;">vivodarm.de · Community</div>
+    </div>
+  </div>
+
+  <div class="active-box" style="margin-top:10px;">
+    <div class="active-box-label">Dein persönliches System</div>
+    <div class="active-box-text">Kombiniere: Monash App (Ernährung) + HRV4Training (Trainingssteuerung) + Flush App (Unterwegs) + vivoDarm Community (Motivation). Das ist dein komplettes Reizdarm-Sportler-Toolkit.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 39 – PROFESSIONELLE UNTERSTÜTZUNG ══════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Fachliche Hilfe</div>
+  <h2 class="page-title">Wann du professionelle Hilfe brauchst</h2>
+  <p class="page-intro">Sport und Eigenmanagement können viel leisten – aber manchmal ist ein spezialisiertes Team der entscheidende Unterschied.</p>
+
+  <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--sage-light);border-radius:10px;padding:8px;text-align:center;font-size:22px;">🩺</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Gastroenterologe</div>
+        <div style="font-size:10.5px;color:var(--text-body);line-height:1.5;">Bei starken Schüben, Blut im Stuhl, unerklärlichem Gewichtsverlust. Kann Fehldiagnosen ausschließen (Zöliakie, CED) und individuelle Medikation anpassen.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--active-light);border-radius:10px;padding:8px;text-align:center;font-size:22px;">🥗</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Ernährungsberaterin (FODMAP-zertifiziert)</div>
+        <div style="font-size:10.5px;color:var(--text-body);line-height:1.5;">Begleitet die Eliminationsphase, Wiedereinführung, und erstellt einen individuellen Sportler-Ernährungsplan. Besonders wertvoll bei komplexen Triggern.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--amber-light);border-radius:10px;padding:8px;text-align:center;font-size:22px;">🏋️</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Sportphysiotherapeut</div>
+        <div style="font-size:10.5px;color:var(--text-body);line-height:1.5;">Kann Beckenbodendysfunktion (häufig bei IBS-D), viszero-somatische Reflexe und Haltungsprobleme behandeln, die Darmbeschwerden verstärken.</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 16px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;">
+      <div style="background:var(--sage-light);border-radius:10px;padding:8px;text-align:center;font-size:22px;">🧠</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--forest);margin-bottom:4px;">Psychologin (Gut-Brain-Spezialisierung)</div>
+        <div style="font-size:10.5px;color:var(--text-body);line-height:1.5;">Darm-Hirn-Achse-Therapie (z.B. Gut-directed Hypnotherapy) zeigt in Studien 70–80 % Symptomreduktion bei IBS. Ergänzt Sport perfekt.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-label">Sofort zum Arzt bei</div>
+    <div class="info-box-text">Blut im Stuhl · Unerklärlichem Gewichtsverlust (>5 % in 3 Monaten) · Fieber mit Bauchschmerzen · Starken Schmerzen nach dem Sport (nicht normal!) · Symptomen, die sich trotz Maßnahmen deutlich verschlechtern</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 40 – CLOSING PAGE ═══════════════════════════════ -->
+<div class="page closing-page">
+  <div class="closing-decoration">
+    <svg viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="400" cy="560" r="250" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+      <circle cx="400" cy="560" r="180" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+      <!-- Heartbeat line -->
+      <polyline points="80,560 200,560 240,460 280,660 320,530 360,560 500,560 540,490 580,630 620,560 720,560" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="120" cy="200" r="140" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <circle cx="680" cy="920" r="160" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="closing-content">
+    <div class="closing-label">Dein aktives Leben beginnt jetzt</div>
+    <h1 class="closing-title">Bewegung ist<br>deine Medizin</h1>
+    <p class="closing-subtitle">Reizdarm und Fitness schließen sich nicht aus. Mit dem richtigen Wissen, dem passenden Training und der richtigen Ernährung kannst du stärker werden als je zuvor – und dabei deinen Darm heilen.</p>
+
+    <div style="display:flex;gap:16px;justify-content:center;margin:20px 0;flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">💪</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Stärker werden</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">🌿</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Darm heilen</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;text-align:center;min-width:100px;">
+        <div style="font-size:22px;margin-bottom:4px;">🎯</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);">Ziele erreichen</div>
+      </div>
+    </div>
+
+    <div class="info-box" style="max-width:480px;margin:0 auto 20px;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">
+      <div class="info-box-label" style="color:rgba(255,255,255,0.9);">Medizinischer Hinweis</div>
+      <div class="info-box-text" style="color:rgba(255,255,255,0.75);">Dieser Ratgeber dient der allgemeinen Information und ersetzt keine individuelle ärztliche oder sportmedizinische Beratung. Bei anhaltenden Beschwerden oder vor Aufnahme eines neuen Trainings wende dich bitte an deinen Arzt.</div>
+    </div>
+
+    <div class="closing-logo">vivoDarm</div>
+    <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:4px;">© vivoDarm · Reizdarm &amp; Fitness · Alle Rechte vorbehalten</div>
+  </div>
+</div>
+
+
+<script>
+(function(KEY){
+  var n=0;
+  function gid(el){if(!el.dataset.iid)el.dataset.iid='i'+(n++);return el.dataset.iid;}
+
+  document.querySelectorAll('td').forEach(function(td){
+    if(td.children.length)return;
+    var t=td.innerText.trim();
+    var isEmpty=t===''||t===' ';
+    var isUnderscore=t.includes('_')&&!/[a-zA-Z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df]/.test(t);
+    var isSymbol=/^[\s\u2191\u2193=\/\u00b7]+$/.test(t)&&t.length>0;
+    if(isEmpty||isUnderscore||isSymbol){
+      td.contentEditable='true';
+      td.innerText='';
+      td.dataset.ph='\u2026';
+      gid(td);
+    }
+  });
+
+  document.querySelectorAll('div,p').forEach(function(el){
+    if(el.dataset.iid||el.getAttribute('contenteditable'))return;
+    var childEls=[].slice.call(el.children).filter(function(c){return c.tagName!=='BR';});
+    if(childEls.length)return;
+    var text=el.innerText.trim();
+    if(text.length<3||text.length>600)return;
+    if(!text.includes('__'))return;
+    el.contentEditable='true';
+    el.dataset.ph='Hier eingeben\u2026';
+    gid(el);
+    var ratio=(text.match(/_/g)||[]).length/Math.max(text.replace(/\n/g,'').length,1);
+    if(ratio>0.55)el.innerHTML='';
+  });
+
+  document.querySelectorAll('.check-box').forEach(function(cb,i){
+    cb.dataset.iid='cb'+i;
+    cb.addEventListener('click',function(){cb.classList.toggle('checked');save();});
+  });
+
+  function save(){
+    var s={};
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      if(el.getAttribute('contenteditable'))s[el.dataset.iid]=el.innerText;
+      else s[el.dataset.iid]=el.classList.contains('checked')?'1':'';
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  }
+  function load(){
+    var s;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+    if(!s)return;
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      var v=s[el.dataset.iid];
+      if(!v)return;
+      if(el.getAttribute('contenteditable'))el.innerText=v;
+      else if(v==='1')el.classList.add('checked');
+    });
+  }
+
+  document.addEventListener('input',function(e){if(e.target.dataset.iid)save();});
+  document.addEventListener('keydown',function(e){
+    if(!document.activeElement.dataset.iid)return;
+    if(e.key==='Enter'&&document.activeElement.tagName==='TD')e.preventDefault();
+    if(e.key==='Tab'){
+      e.preventDefault();
+      var all=[].slice.call(document.querySelectorAll('[data-iid][contenteditable]'));
+      var next=all[all.indexOf(document.activeElement)+(e.shiftKey?-1:1)];
+      if(next)next.focus();
+    }
+  });
+  document.addEventListener('paste',function(e){
+    if(!e.target.dataset.iid)return;
+    e.preventDefault();
+    document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));
+  });
+
+  load();
+})('vd_fitness_v1');
+</script>
+</body>
+</html>

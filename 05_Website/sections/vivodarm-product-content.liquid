@@ -1,0 +1,1661 @@
+{% comment %}
+  vivoDarm — Produkt-Seite Zusatz-Content
+  Shopify Admin → Edit code → sections/vivodarm-product-content.liquid
+  Dann: Customize → Product page → "Add section" → vivoDarm Produkt-Content
+{% endcomment %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+.vd-pc * { box-sizing: border-box; margin: 0; padding: 0; }
+.vd-pc { font-family: 'DM Sans', Arial, sans-serif; color: #1a3520; }
+.vd-pc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+@media(max-width:768px){ .vd-pc-wrap { padding: 0 20px; } }
+
+/* ════════════════════════════════════════
+   1. STATISTIKEN
+════════════════════════════════════════ */
+.vd-pc-stats {
+  padding: 100px 0;
+  background: #1a3520;
+  position: relative;
+  overflow: hidden;
+}
+.vd-pc-stats::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,132,42,0.08);
+  top: 50%; right: -200px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.vd-pc-stats__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.vd-pc-stats__eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c8842a;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.vd-pc-stats__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: #faf8f5;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.vd-pc-stats__sub {
+  font-size: 15px;
+  color: rgba(250,248,245,0.55);
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 420px;
+}
+.vd-pc-stats__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  background: #c8842a;
+  color: #fff;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.2px;
+}
+.vd-pc-stats__btn:hover {
+  background: #a86820;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,132,42,0.3);
+}
+.vd-pc-stats__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.vd-pc-stats__bar-row {}
+.vd-pc-stats__bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.vd-pc-stats__bar-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #faf8f5;
+}
+.vd-pc-stats__bar-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #c8842a;
+  line-height: 1;
+}
+.vd-pc-stats__bar-track {
+  height: 4px;
+  background: rgba(250,248,245,0.08);
+  border-radius: 50px;
+  overflow: hidden;
+}
+.vd-pc-stats__bar-fill {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #3a6645, #c8842a);
+}
+.vd-pc-stats__bar-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(250,248,245,0.35);
+}
+@media(max-width:768px){
+  .vd-pc-stats__inner { grid-template-columns: 1fr; gap: 52px; }
+  .vd-pc-stats__title { font-size: 36px; }
+}
+
+/* ════════════════════════════════════════
+   2. BEWERTUNGEN
+════════════════════════════════════════ */
+.vd-pc-reviews {
+  padding: 100px 0;
+  background: #e8dcc8;
+}
+.vd-pc-reviews__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 52px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.vd-pc-reviews__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: #1a3520;
+  line-height: 1.1;
+}
+.vd-pc-reviews__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #7a9e8a;
+}
+.vd-pc-reviews__stars-lg { font-size: 20px; color: #c8842a; }
+.vd-pc-reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.vd-pc-review {
+  background: #faf8f5;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.vd-pc-review:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(26,53,32,0.1);
+}
+.vd-pc-review__stars { color: #c8842a; font-size: 13px; letter-spacing: 1px; margin-bottom: 18px; }
+.vd-pc-review__text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #2c4a2e;
+  font-style: italic;
+  flex: 1;
+  margin-bottom: 28px;
+}
+.vd-pc-review__divider {
+  height: 1px;
+  background: rgba(90,140,111,0.15);
+  margin-bottom: 20px;
+}
+.vd-pc-review__footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.vd-pc-review__avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a3520, #2c4a2e);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: #faf8f5;
+  flex-shrink: 0;
+}
+.vd-pc-review__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.vd-pc-review__name { font-size: 14px; font-weight: 500; color: #1a3520; margin-bottom: 2px; }
+.vd-pc-review__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #5a8c6f;
+  background: rgba(90,140,111,0.1);
+  padding: 2px 8px;
+  border-radius: 50px;
+}
+@media(max-width:900px){ .vd-pc-reviews__grid { grid-template-columns: 1fr; } }
+
+/* ════════════════════════════════════════
+   3. SUPPLEMENT CROSS-SELL
+════════════════════════════════════════ */
+.vd-pc-supp {
+  padding: 100px 0;
+  background: #faf8f5;
+  position: relative;
+  overflow: hidden;
+}
+.vd-pc-supp::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: rgba(200,132,42,0.04);
+  top: -200px; right: -150px;
+  pointer-events: none;
+}
+.vd-pc-supp__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.vd-pc-supp__visual { position: relative; }
+.vd-pc-supp__img-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f5f0e8, #e8dcc8);
+  aspect-ratio: 4/5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 64px rgba(26,53,32,0.12);
+}
+.vd-pc-supp__img-wrap img { width: 80%; height: auto; object-fit: contain; }
+.vd-pc-supp__badge {
+  position: absolute;
+  top: 24px; right: -12px;
+  background: #c8842a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(200,132,42,0.3);
+}
+.vd-pc-supp__tag {
+  position: absolute;
+  bottom: 24px; left: -12px;
+  background: #faf8f5;
+  border: 1px solid rgba(90,140,111,0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(26,53,32,0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vd-pc-supp__tag-icon { font-size: 22px; }
+.vd-pc-supp__tag-text { font-size: 12px; line-height: 1.4; }
+.vd-pc-supp__tag-text strong { display: block; font-size: 13px; color: #1a3520; font-weight: 500; }
+.vd-pc-supp__tag-text span { color: #5a8c6f; }
+.vd-pc-supp__eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c8842a;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.vd-pc-supp__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: #1a3520;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.vd-pc-supp__sub {
+  font-size: 15px;
+  color: #4a6452;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+.vd-pc-supp__features { list-style: none; padding: 0; margin-bottom: 40px; }
+.vd-pc-supp__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(90,140,111,0.1);
+}
+.vd-pc-supp__feature:last-child { border-bottom: none; }
+.vd-pc-supp__feat-icon {
+  width: 40px; height: 40px;
+  background: rgba(26,53,32,0.06);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.vd-pc-supp__feat-body strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a3520;
+  margin-bottom: 3px;
+}
+.vd-pc-supp__feat-body span { font-size: 13px; color: #5a8c6f; line-height: 1.5; }
+.vd-pc-supp__actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.vd-pc-supp__btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  background: #1a3520;
+  color: #faf8f5;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.vd-pc-supp__btn-primary:hover {
+  background: #2c4a2e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(26,53,32,0.2);
+}
+.vd-pc-supp__btn-secondary {
+  font-size: 14px;
+  color: #5a8c6f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media(max-width:900px){
+  .vd-pc-supp__inner { grid-template-columns: 1fr; gap: 52px; }
+  .vd-pc-supp__title { font-size: 32px; }
+  .vd-pc-supp__tag { display: none; }
+}
+
+/* ════════════════════════════════════════
+   4. FAQ
+════════════════════════════════════════ */
+.vd-pc-faq {
+  padding: 100px 0;
+  background: linear-gradient(180deg, #f5f0e8 0%, #faf8f5 100%);
+}
+.vd-pc-faq__inner {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 100px;
+  align-items: start;
+}
+.vd-pc-faq__eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c8842a;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.vd-pc-faq__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 46px;
+  font-weight: 700;
+  color: #1a3520;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.vd-pc-faq__sub {
+  font-size: 15px;
+  color: #4a6452;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.vd-pc-faq__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 1.5px solid rgba(26,53,32,0.15);
+  border-radius: 50px;
+  font-size: 14px;
+  color: #1a3520;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  background: #fff;
+}
+.vd-pc-faq__contact:hover {
+  border-color: #c8842a;
+  color: #c8842a;
+  background: rgba(200,132,42,0.04);
+}
+.vd-pc-faq__list { padding-top: 8px; }
+.vd-pc-faq__item { border-bottom: 1px solid rgba(26,53,32,0.08); }
+.vd-pc-faq__q {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 22px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a3520;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.2s;
+}
+.vd-pc-faq__q:hover { color: #c8842a; }
+.vd-pc-faq__icon {
+  width: 28px; height: 28px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+  line-height: 1;
+}
+.vd-pc-faq__item.open .vd-pc-faq__q { color: #c8842a; }
+.vd-pc-faq__item.open .vd-pc-faq__icon { transform: rotate(45deg); }
+.vd-pc-faq__a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.3s ease;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #4a6452;
+}
+.vd-pc-faq__item.open .vd-pc-faq__a { max-height: 300px; padding-bottom: 24px; }
+@media(max-width:900px){
+  .vd-pc-faq__inner { grid-template-columns: 1fr; gap: 48px; }
+  .vd-pc-faq__title { font-size: 34px; }
+}
+
+/* ════════════════════════════════════════
+   5. VORTEILE
+════════════════════════════════════════ */
+.vd-pc-benefits {
+  padding: 100px 0;
+  background: #fff;
+}
+.vd-pc-benefits__eyebrow {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c8842a;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.vd-pc-benefits__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #1a3520;
+  text-align: center;
+  margin-bottom: 60px;
+  line-height: 1.1;
+}
+.vd-pc-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.vd-pc-benefit {
+  text-align: center;
+  padding: 40px 24px;
+  border: 1px solid rgba(90,140,111,0.12);
+  border-radius: 16px;
+  transition: all 0.25s;
+  cursor: default;
+  background: #faf8f5;
+}
+.vd-pc-benefit:hover {
+  border-color: rgba(200,132,42,0.4);
+  box-shadow: 0 12px 40px rgba(26,53,32,0.07);
+  transform: translateY(-4px);
+  background: #fff;
+}
+.vd-pc-benefit__icon {
+  width: 56px; height: 56px;
+  background: rgba(26,53,32,0.06);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin: 0 auto 20px;
+}
+.vd-pc-benefit__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a3520;
+  margin-bottom: 10px;
+}
+.vd-pc-benefit__text { font-size: 13px; color: #7a9e8a; line-height: 1.65; }
+@media(max-width:900px){ .vd-pc-benefits__grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:560px){ .vd-pc-benefits__grid { grid-template-columns: 1fr; } }
+
+/* ════════════════════════════════════════
+   0. COUNTDOWN
+════════════════════════════════════════ */
+.vd-pc-countdown {
+  padding: 56px 0;
+  background: linear-gradient(135deg, #c8842a 0%, #a06820 100%);
+  position: relative;
+  overflow: hidden;
+}
+.vd-pc-countdown::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.vd-pc-countdown__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.vd-pc-countdown__left {}
+.vd-pc-countdown__eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 10px;
+}
+.vd-pc-countdown__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.vd-pc-countdown__sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+}
+.vd-pc-countdown__timer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.vd-pc-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.vd-pc-countdown__num {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  width: 72px; height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+.vd-pc-countdown__label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.vd-pc-countdown__sep {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.vd-pc-countdown__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  background: #fff;
+  color: #a06820;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.vd-pc-countdown__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+}
+@media(max-width:900px){
+  .vd-pc-countdown__inner { flex-direction: column; align-items: flex-start; }
+  .vd-pc-countdown__title { font-size: 28px; }
+  .vd-pc-countdown__num { width: 60px; height: 60px; font-size: 28px; }
+}
+
+/* ════════════════════════════════════════
+   BUNDLE
+════════════════════════════════════════ */
+.vd-pc-bundle {
+  padding: 100px 0;
+  background: #faf8f5;
+}
+.vd-pc-bundle__header { text-align: center; margin-bottom: 60px; }
+.vd-pc-bundle__eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c8842a;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.vd-pc-bundle__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #1a3520;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.vd-pc-bundle__sub {
+  font-size: 15px;
+  color: #7a9e8a;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.vd-pc-bundle__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
+}
+.vd-pc-bundle__card {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: all 0.25s;
+  position: relative;
+  background: #fff;
+}
+.vd-pc-bundle__card:hover {
+  border-color: rgba(200,132,42,0.3);
+  box-shadow: 0 16px 48px rgba(26,53,32,0.08);
+  transform: translateY(-4px);
+}
+.vd-pc-bundle__card--featured {
+  border-color: #c8842a;
+  box-shadow: 0 16px 48px rgba(200,132,42,0.15);
+}
+.vd-pc-bundle__card--featured:hover {
+  border-color: #c8842a;
+  box-shadow: 0 20px 60px rgba(200,132,42,0.2);
+}
+.vd-pc-bundle__popular {
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  background: #c8842a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 0 0 10px 10px;
+}
+.vd-pc-bundle__card-inner { padding: 36px 28px 32px; }
+.vd-pc-bundle__card--featured .vd-pc-bundle__card-inner { padding-top: 44px; }
+.vd-pc-bundle__guides {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.vd-pc-bundle__guide-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #2c4a2e;
+}
+.vd-pc-bundle__guide-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #c8842a;
+  flex-shrink: 0;
+}
+.vd-pc-bundle__divider {
+  height: 1px;
+  background: rgba(90,140,111,0.12);
+  margin-bottom: 24px;
+}
+.vd-pc-bundle__pricing { margin-bottom: 24px; }
+.vd-pc-bundle__old-price {
+  font-size: 13px;
+  color: #9ab4a0;
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+.vd-pc-bundle__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.vd-pc-bundle__price {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #1a3520;
+  line-height: 1;
+}
+.vd-pc-bundle__save {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(200,132,42,0.12);
+  color: #c8842a;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+.vd-pc-bundle__per {
+  font-size: 12px;
+  color: #9ab4a0;
+  margin-top: 4px;
+}
+.vd-pc-bundle__btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 15px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.vd-pc-bundle__btn--primary {
+  background: #1a3520;
+  color: #faf8f5;
+}
+.vd-pc-bundle__btn--primary:hover {
+  background: #2c4a2e;
+  box-shadow: 0 6px 20px rgba(26,53,32,0.2);
+  transform: translateY(-1px);
+}
+.vd-pc-bundle__btn--featured {
+  background: #c8842a;
+  color: #fff;
+}
+.vd-pc-bundle__btn--featured:hover {
+  background: #a86820;
+  box-shadow: 0 6px 20px rgba(200,132,42,0.3);
+  transform: translateY(-1px);
+}
+.vd-pc-bundle__btn--outline {
+  background: transparent;
+  color: #1a3520;
+  border: 1.5px solid rgba(26,53,32,0.2);
+}
+.vd-pc-bundle__btn--outline:hover {
+  border-color: #1a3520;
+  background: rgba(26,53,32,0.04);
+}
+.vd-pc-bundle__note {
+  text-align: center;
+  font-size: 13px;
+  color: #9ab4a0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.vd-pc-bundle__note span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media(max-width:900px){
+  .vd-pc-bundle__grid { grid-template-columns: 1fr; }
+  .vd-pc-bundle__title { font-size: 34px; }
+}
+
+/* ════════════════════════════════════════
+   SUPPLEMENT ANGEBOT (unter Countdown)
+════════════════════════════════════════ */
+.vd-pc-supp-offer {
+  padding: 80px 0;
+  background: #1a3520;
+  position: relative;
+  overflow: hidden;
+}
+.vd-pc-supp-offer::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,132,42,0.07);
+  top: 50%; left: -150px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.vd-pc-supp-offer__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.vd-pc-supp-offer__visual {
+  position: relative;
+}
+.vd-pc-supp-offer__img-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f5f0e8, #e8dcc8);
+  aspect-ratio: 4/5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+}
+.vd-pc-supp-offer__img-wrap img { width: 80%; height: auto; object-fit: contain; }
+.vd-pc-supp-offer__discount-badge {
+  position: absolute;
+  top: 20px; right: -10px;
+  background: linear-gradient(135deg, #c8842a, #e8a040);
+  color: #fff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(200,132,42,0.4);
+}
+.vd-pc-supp-offer__eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c8842a;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.vd-pc-supp-offer__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: #faf8f5;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.vd-pc-supp-offer__sub {
+  font-size: 15px;
+  color: rgba(250,248,245,0.6);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+.vd-pc-supp-offer__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.vd-pc-supp-offer__old {
+  font-size: 18px;
+  color: rgba(250,248,245,0.35);
+  text-decoration: line-through;
+}
+.vd-pc-supp-offer__new {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #faf8f5;
+  line-height: 1;
+}
+.vd-pc-supp-offer__save-tag {
+  background: rgba(200,132,42,0.2);
+  border: 1px solid rgba(200,132,42,0.4);
+  color: #e8a040;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+}
+.vd-pc-supp-offer__tags {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.vd-pc-supp-offer__tags li {
+  font-size: 12px;
+  color: rgba(250,248,245,0.6);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 5px 14px;
+  border-radius: 50px;
+}
+.vd-pc-supp-offer__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 44px;
+  background: #c8842a;
+  color: #fff;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 14px;
+  display: block;
+  width: fit-content;
+}
+.vd-pc-supp-offer__btn:hover {
+  background: #a86820;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(200,132,42,0.35);
+}
+.vd-pc-supp-offer__note {
+  font-size: 12px;
+  color: rgba(250,248,245,0.35);
+  margin-top: 8px;
+}
+@media(max-width:900px){
+  .vd-pc-supp-offer__inner { grid-template-columns: 1fr; gap: 48px; }
+  .vd-pc-supp-offer__title { font-size: 32px; }
+  .vd-pc-supp-offer__new { font-size: 40px; }
+}
+</style>
+
+<div class="vd-pc">
+
+<!-- ════════════════════════════════════════
+     0. COUNTDOWN
+════════════════════════════════════════ -->
+{% if section.settings.show_countdown %}
+<section class="vd-pc-countdown">
+  <div class="vd-pc-wrap">
+    <div class="vd-pc-countdown__inner">
+      <div class="vd-pc-countdown__left">
+        <p class="vd-pc-countdown__eyebrow">Zeitlich begrenztes Angebot · Nur für Produktkäufer</p>
+        <h2 class="vd-pc-countdown__title">{{ section.settings.countdown_title | default: '–20% auf den Darm Komplex — exklusiv zum Guide' }}</h2>
+        <p class="vd-pc-countdown__sub">{{ section.settings.countdown_sub | default: 'Als Käufer dieses Guides erhältst du den Darm Komplex heute mit 20% Rabatt. Angebot endet in:' }}</p>
+      </div>
+      <div class="vd-pc-countdown__timer" id="vd-countdown-timer">
+        <div class="vd-pc-countdown__unit">
+          <div class="vd-pc-countdown__num" id="vd-cd-h">00</div>
+          <div class="vd-pc-countdown__label">Stunden</div>
+        </div>
+        <div class="vd-pc-countdown__sep">:</div>
+        <div class="vd-pc-countdown__unit">
+          <div class="vd-pc-countdown__num" id="vd-cd-m">00</div>
+          <div class="vd-pc-countdown__label">Minuten</div>
+        </div>
+        <div class="vd-pc-countdown__sep">:</div>
+        <div class="vd-pc-countdown__unit">
+          <div class="vd-pc-countdown__num" id="vd-cd-s">00</div>
+          <div class="vd-pc-countdown__label">Sekunden</div>
+        </div>
+      </div>
+      <a href="{{ section.settings.countdown_link | default: '#vd-supplement' }}" class="vd-pc-countdown__btn">
+        {{ section.settings.countdown_btn | default: '–20% jetzt sichern →' }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var hours = {{ section.settings.countdown_hours | default: 23 }};
+  var endKey = 'vd_countdown_end_{{ section.id }}';
+  var stored = localStorage.getItem(endKey);
+  var endTime;
+  if (stored) {
+    endTime = parseInt(stored);
+  } else {
+    endTime = Date.now() + hours * 60 * 60 * 1000;
+    localStorage.setItem(endKey, endTime);
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var diff = endTime - Date.now();
+    if (diff <= 0) {
+      document.getElementById('vd-cd-h').textContent = '00';
+      document.getElementById('vd-cd-m').textContent = '00';
+      document.getElementById('vd-cd-s').textContent = '00';
+      return;
+    }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('vd-cd-h').textContent = pad(h);
+    document.getElementById('vd-cd-m').textContent = pad(m);
+    document.getElementById('vd-cd-s').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+{% endif %}
+
+<!-- ════════════════════════════════════════
+     SUPPLEMENT ANGEBOT (–20% unter Countdown)
+════════════════════════════════════════ -->
+{% if section.settings.show_supp_offer %}
+<section class="vd-pc-supp-offer" id="vd-supplement">
+  <div class="vd-pc-wrap">
+    <div class="vd-pc-supp-offer__inner">
+      <div class="vd-pc-supp-offer__visual">
+        <div class="vd-pc-supp-offer__img-wrap">
+          {% if section.settings.supp_offer_image %}
+            {{ section.settings.supp_offer_image | image_url: width: 700 | image_tag: alt: 'vivoDarm Darm Komplex', loading: 'lazy' }}
+          {% else %}
+            <div style="text-align:center;padding:48px 32px;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:#1a3520;font-style:italic;margin-bottom:12px;">vivoDarm</div>
+              <div style="font-size:13px;color:#5a8c6f;letter-spacing:3px;text-transform:uppercase;">Darm Komplex</div>
+            </div>
+          {% endif %}
+        </div>
+        <div class="vd-pc-supp-offer__discount-badge">–20%</div>
+      </div>
+      <div class="vd-pc-supp-offer__content">
+        <p class="vd-pc-supp-offer__eyebrow">Exklusiv für Guide-Käufer · Zeitlich begrenzt</p>
+        <h2 class="vd-pc-supp-offer__title">{{ section.settings.supp_offer_name | default: 'vivoDarm Darm Komplex' }}</h2>
+        <p class="vd-pc-supp-offer__sub">{{ section.settings.supp_offer_desc | default: 'Das natürliche Supplement, das perfekt zu deinem Guide passt. Speziell für Menschen mit Reizdarm entwickelt — vegan, histaminarm und ohne Füllstoffe.' }}</p>
+        <div class="vd-pc-supp-offer__pricing">
+          <span class="vd-pc-supp-offer__old">{{ section.settings.supp_offer_price_old | default: '39,90 €' }}</span>
+          <span class="vd-pc-supp-offer__new">{{ section.settings.supp_offer_price_new | default: '31,90 €' }}</span>
+          <span class="vd-pc-supp-offer__save-tag">–20% heute</span>
+        </div>
+        <ul class="vd-pc-supp-offer__tags">
+          <li>🌿 Vegan</li>
+          <li>✓ Histaminarm</li>
+          <li>◎ Ohne Füllstoffe</li>
+          <li>🇩🇪 Made in Germany</li>
+        </ul>
+        <a href="{{ section.settings.supp_offer_link | default: '/collections/supplements' }}" class="vd-pc-supp-offer__btn">
+          {{ section.settings.supp_offer_btn | default: 'Jetzt –20% sichern →' }}
+        </a>
+        <p class="vd-pc-supp-offer__note">Das Angebot gilt nur solange der Countdown läuft</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ════════════════════════════════════════
+     1. STATISTIKEN
+════════════════════════════════════════ -->
+<section class="vd-pc-stats">
+  <div class="vd-pc-wrap">
+    <div class="vd-pc-stats__inner">
+      <div>
+        <p class="vd-pc-stats__eyebrow">Reizdarm in Deutschland</p>
+        <h2 class="vd-pc-stats__title">Du bist nicht allein damit.</h2>
+        <p class="vd-pc-stats__sub">Millionen Menschen kämpfen täglich mit Reizdarm — viele davon jahrelang ohne echte Hilfe. vivoDarm gibt dir das Wissen, das Ärzte oft nicht haben.
+        </p>
+        <a href="{{ section.settings.stats_cta_link | default: '#kostenlos' }}" class="vd-pc-stats__btn">
+          {{ section.settings.stats_cta_text | default: 'Finde deinen Reizdarm-Typ →' }}
+        </a>
+      </div>
+      <div class="vd-pc-stats__bars">
+        <div class="vd-pc-stats__bar-row">
+          <div class="vd-pc-stats__bar-header">
+            <span class="vd-pc-stats__bar-name">Betroffene in Deutschland</span>
+            <span class="vd-pc-stats__bar-val">12%</span>
+          </div>
+          <div class="vd-pc-stats__bar-track"><div class="vd-pc-stats__bar-fill" style="width:72%"></div></div>
+          <div class="vd-pc-stats__bar-sub">der Bevölkerung leidet unter Reizdarm</div>
+        </div>
+        <div class="vd-pc-stats__bar-row">
+          <div class="vd-pc-stats__bar-header">
+            <span class="vd-pc-stats__bar-name">Ø Zeit bis zur Diagnose</span>
+            <span class="vd-pc-stats__bar-val">4 J.</span>
+          </div>
+          <div class="vd-pc-stats__bar-track"><div class="vd-pc-stats__bar-fill" style="width:55%; background: linear-gradient(90deg, #c8842a, #e8a040);"></div></div>
+          <div class="vd-pc-stats__bar-sub">jahrelanger Leidensweg ohne Antworten</div>
+        </div>
+        <div class="vd-pc-stats__bar-row">
+          <div class="vd-pc-stats__bar-header">
+            <span class="vd-pc-stats__bar-name">Tägliche Einschränkungen</span>
+            <span class="vd-pc-stats__bar-val">68%</span>
+          </div>
+          <div class="vd-pc-stats__bar-track"><div class="vd-pc-stats__bar-fill" style="width:68%"></div></div>
+          <div class="vd-pc-stats__bar-sub">berichten von täglichen Beschwerden</div>
+        </div>
+        <div class="vd-pc-stats__bar-row">
+          <div class="vd-pc-stats__bar-header">
+            <span class="vd-pc-stats__bar-name">vivoDarm-Kunden</span>
+            <span class="vd-pc-stats__bar-val">90%</span>
+          </div>
+          <div class="vd-pc-stats__bar-track"><div class="vd-pc-stats__bar-fill" style="width:90%; background: linear-gradient(90deg, #c8842a, #e8a040);"></div></div>
+          <div class="vd-pc-stats__bar-sub">berichten von Verbesserungen nach 30 Tagen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     BUNDLE
+════════════════════════════════════════ -->
+<section class="vd-pc-bundle">
+  <div class="vd-pc-wrap">
+    <div class="vd-pc-bundle__header">
+      <p class="vd-pc-bundle__eyebrow">Guide + Darm Komplex · Mehr sparen</p>
+      <h2 class="vd-pc-bundle__title">Wissen trifft Wirkung — im Bundle</h2>
+      <p class="vd-pc-bundle__sub">Kombiniere deinen Guide mit dem Darm Komplex Supplement und spare bis zu 30% gegenüber dem Einzelkauf.</p>
+    </div>
+    <div class="vd-pc-bundle__grid">
+
+      <!-- STARTER: 1 Guide + Supplement -->
+      <div class="vd-pc-bundle__card">
+        <div class="vd-pc-bundle__card-inner">
+          <div class="vd-pc-bundle__guides">
+            <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c8842a;font-weight:600;margin-bottom:12px;">Starter</div>
+            <div class="vd-pc-bundle__guide-row"><div class="vd-pc-bundle__guide-dot"></div>1 Guide deiner Wahl</div>
+            <div class="vd-pc-bundle__guide-row"><div class="vd-pc-bundle__guide-dot" style="background:#5a8c6f;"></div>vivoDarm Darm Komplex</div>
+          </div>
+          <div class="vd-pc-bundle__divider"></div>
+          <div class="vd-pc-bundle__pricing">
+            <div class="vd-pc-bundle__old-price">Einzeln: 52,89 €</div>
+            <div class="vd-pc-bundle__price-row">
+              <div class="vd-pc-bundle__price">44,99 €</div>
+              <div class="vd-pc-bundle__save">–15%</div>
+            </div>
+            <div class="vd-pc-bundle__per">statt 52,89 € · du sparst 7,90 €</div>
+          </div>
+          <a href="{{ section.settings.bundle_combo_1 | default: '/collections/bundles' }}" class="vd-pc-bundle__btn vd-pc-bundle__btn--outline">Bundle wählen</a>
+        </div>
+      </div>
+
+      <!-- BELIEBT: 3 Guides + Supplement -->
+      <div class="vd-pc-bundle__card vd-pc-bundle__card--featured">
+        <div class="vd-pc-bundle__popular">Beliebteste Wahl</div>
+        <div class="vd-pc-bundle__card-inner">
+          <div class="vd-pc-bundle__guides">
+            <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c8842a;font-weight:600;margin-bottom:12px;">Komplett</div>
+            <div class="vd-pc-bundle__guide-row"><div class="vd-pc-bundle__guide-dot"></div>3 Guides deiner Wahl</div>
+            <div class="vd-pc-bundle__guide-row"><div class="vd-pc-bundle__guide-dot" style="background:#5a8c6f;"></div>vivoDarm Darm Komplex</div>
+          </div>
+          <div class="vd-pc-bundle__divider"></div>
+          <div class="vd-pc-bundle__pricing">
+            <div class="vd-pc-bundle__old-price">Einzeln: 78,87 €</div>
+            <div class="vd-pc-bundle__price-row">
+              <div class="vd-pc-bundle__price">61,99 €</div>
+              <div class="vd-pc-bundle__save">–21%</div>
+            </div>
+            <div class="vd-pc-bundle__per">statt 78,87 € · du sparst 16,88 €</div>
+          </div>
+          <a href="{{ section.settings.bundle_combo_3 | default: '/collections/bundles' }}" class="vd-pc-bundle__btn vd-pc-bundle__btn--featured">Bundle wählen →</a>
+        </div>
+      </div>
+
+      <!-- ALLE GUIDES: 6 Guides + Supplement -->
+      <div class="vd-pc-bundle__card">
+        <div class="vd-pc-bundle__card-inner">
+          <div class="vd-pc-bundle__guides">
+            <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c8842a;font-weight:600;margin-bottom:12px;">Das Komplettpaket</div>
+            <div class="vd-pc-bundle__guide-row"><div class="vd-pc-bundle__guide-dot"></div>Alle 6 vivoDarm Guides</div>
+            <div class="vd-pc-bundle__guide-row"><div class="vd-pc-bundle__guide-dot" style="background:#5a8c6f;"></div>vivoDarm Darm Komplex</div>
+          </div>
+          <div class="vd-pc-bundle__divider"></div>
+          <div class="vd-pc-bundle__pricing">
+            <div class="vd-pc-bundle__old-price">Einzeln: 117,84 €</div>
+            <div class="vd-pc-bundle__price-row">
+              <div class="vd-pc-bundle__price">82,99 €</div>
+              <div class="vd-pc-bundle__save">–30%</div>
+            </div>
+            <div class="vd-pc-bundle__per">statt 117,84 € · du sparst 34,85 €</div>
+          </div>
+          <a href="{{ section.settings.bundle_combo_6 | default: '/collections/bundles' }}" class="vd-pc-bundle__btn vd-pc-bundle__btn--primary">Komplettpaket sichern</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="vd-pc-bundle__note">
+      <span>📥 Sofort-Download</span>
+      <span>🔒 Sichere Zahlung</span>
+      <span>↩ 30-Tage-Garantie</span>
+      <span>🌿 Von Betroffenen entwickelt</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     2. KUNDENBEWERTUNGEN
+════════════════════════════════════════ -->
+<section class="vd-pc-reviews">
+  <div class="vd-pc-wrap">
+    <div class="vd-pc-reviews__header">
+      <h2 class="vd-pc-reviews__title">Was Kunden sagen</h2>
+      <div class="vd-pc-reviews__meta">
+        <span class="vd-pc-reviews__stars-lg">★★★★★</span>
+        <span>4.9 / 5 · 1.200+ Bewertungen</span>
+      </div>
+    </div>
+    <div class="vd-pc-reviews__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <div class="vd-pc-review" {{ block.shopify_attributes }}>
+            <div class="vd-pc-review__stars">★★★★★</div>
+            <p class="vd-pc-review__text">{{ block.settings.text }}</p>
+            <div class="vd-pc-review__divider"></div>
+            <div class="vd-pc-review__footer">
+              <div class="vd-pc-review__avatar">
+                {%- if block.settings.photo -%}
+                  {{ block.settings.photo | image_url: width: 120 | image_tag: alt: block.settings.name, loading: 'lazy' }}
+                {%- else -%}
+                  {{ block.settings.name | slice: 0 }}
+                {%- endif -%}
+              </div>
+              <div>
+                <div class="vd-pc-review__name">{{ block.settings.name }}</div>
+                <div class="vd-pc-review__badge">✓ Verifizierter Kauf</div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     3. SUPPLEMENT CROSS-SELL
+════════════════════════════════════════ -->
+{% if section.settings.show_supplement %}
+<section class="vd-pc-supp">
+  <div class="vd-pc-wrap">
+    <div class="vd-pc-supp__inner">
+      <div class="vd-pc-supp__visual">
+        <div class="vd-pc-supp__img-wrap">
+          {% if section.settings.supplement_image %}
+            {{ section.settings.supplement_image | image_url: width: 800 | image_tag: alt: section.settings.supplement_name | default: 'vivoDarm Supplement', loading: 'lazy' }}
+          {% else %}
+            <div style="text-align:center;padding:40px;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#1a3520;font-style:italic;margin-bottom:12px;">vivoDarm</div>
+              <div style="font-size:13px;color:#5a8c6f;letter-spacing:2px;text-transform:uppercase;">Darm Komplex</div>
+            </div>
+          {% endif %}
+        </div>
+        <div class="vd-pc-supp__badge">Ergänzend empfohlen</div>
+        <div class="vd-pc-supp__tag">
+          <div class="vd-pc-supp__tag-icon">🌿</div>
+          <div class="vd-pc-supp__tag-text">
+            <strong>100% natürlich</strong>
+            <span>Vegan · histaminarm · rein</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="vd-pc-supp__eyebrow">Ergänzend zum Guide</p>
+        <h2 class="vd-pc-supp__title">{{ section.settings.supplement_name | default: 'Darm Komplex — Die natürliche Unterstützung' }}</h2>
+        <p class="vd-pc-supp__sub">{{ section.settings.supplement_desc | default: 'Guides geben dir das Wissen. Dieser Darm-Komplex gibt deinem Darm die natürliche Unterstützung, die er braucht — speziell entwickelt für Menschen mit Reizdarm, SIBO und Histaminintoleranz.' }}</p>
+        <ul class="vd-pc-supp__features">
+          <li class="vd-pc-supp__feature">
+            <div class="vd-pc-supp__feat-icon">🌿</div>
+            <div class="vd-pc-supp__feat-body">
+              <strong>Natürliche Pflanzenstoffe</strong>
+              <span>Sanfte Unterstützung der Darmmotilität ohne aggressive Wirkstoffe</span>
+            </div>
+          </li>
+          <li class="vd-pc-supp__feature">
+            <div class="vd-pc-supp__feat-icon">🧠</div>
+            <div class="vd-pc-supp__feat-body">
+              <strong>Darm-Hirn-Achse</strong>
+              <span>Unterstützt das Nervensystem und die Stressregulation des Darms</span>
+            </div>
+          </li>
+          <li class="vd-pc-supp__feature">
+            <div class="vd-pc-supp__feat-icon">✓</div>
+            <div class="vd-pc-supp__feat-body">
+              <strong>Verträglich & rein</strong>
+              <span>Vegan, histaminarm — geeignet bei Reizdarm, SIBO und IMO</span>
+            </div>
+          </li>
+        </ul>
+        <div class="vd-pc-supp__actions">
+          <a href="{{ section.settings.supplement_link | default: '/collections/supplements' }}" class="vd-pc-supp__btn-primary">
+            {{ section.settings.supplement_btn | default: 'Jetzt entdecken →' }}
+          </a>
+          <a href="{{ section.settings.supplement_link | default: '/collections/supplements' }}" class="vd-pc-supp__btn-secondary">Mehr erfahren</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ════════════════════════════════════════
+     4. FAQ
+════════════════════════════════════════ -->
+<section class="vd-pc-faq">
+  <div class="vd-pc-wrap">
+    <div class="vd-pc-faq__inner">
+      <div>
+        <p class="vd-pc-faq__eyebrow">Häufige Fragen</p>
+        <h2 class="vd-pc-faq__title">Noch eine Frage?</h2>
+        <p class="vd-pc-faq__sub">Hier findest du Antworten auf die häufigsten Fragen. Wenn etwas unklar ist, schreib uns direkt — wir antworten persönlich.</p>
+        <a href="mailto:hallo@vivodarm.de" class="vd-pc-faq__contact">✉ Frage stellen</a>
+      </div>
+      <div class="vd-pc-faq__list">
+        <div class="vd-pc-faq__item">
+          <button class="vd-pc-faq__q" onclick="this.parentElement.classList.toggle('open')">
+            Wie erhalte ich meinen Guide nach dem Kauf?
+            <span class="vd-pc-faq__icon">+</span>
+          </button>
+          <div class="vd-pc-faq__a">Sofort nach dem Kauf erhältst du eine E-Mail mit dem Download-Link. Kein Warten, kein Versand — alles digital und sofort verfügbar.</div>
+        </div>
+        <div class="vd-pc-faq__item">
+          <button class="vd-pc-faq__q" onclick="this.parentElement.classList.toggle('open')">
+            Auf welchen Geräten kann ich den Guide lesen?
+            <span class="vd-pc-faq__icon">+</span>
+          </button>
+          <div class="vd-pc-faq__a">Auf allen Geräten — Smartphone, Tablet und Computer. Die Guides sind als PDF optimiert und lassen sich auch problemlos ausdrucken.</div>
+        </div>
+        <div class="vd-pc-faq__item">
+          <button class="vd-pc-faq__q" onclick="this.parentElement.classList.toggle('open')">
+            Ist der Guide auch ohne ärztliche Diagnose geeignet?
+            <span class="vd-pc-faq__icon">+</span>
+          </button>
+          <div class="vd-pc-faq__a">Ja. Die Guides helfen allen, die unter Verdauungsbeschwerden leiden — egal ob mit oder ohne ärztliche Diagnose. Sie ersetzen jedoch keine medizinische Beratung.</div>
+        </div>
+        <div class="vd-pc-faq__item">
+          <button class="vd-pc-faq__q" onclick="this.parentElement.classList.toggle('open')">
+            Gilt die 30-Tage-Garantie wirklich ohne Bedingungen?
+            <span class="vd-pc-faq__icon">+</span>
+          </button>
+          <div class="vd-pc-faq__a">Ja, ohne Wenn und Aber. Wenn du innerhalb von 30 Tagen nicht zufrieden bist, bekommst du dein Geld zurück — keine Fragen gestellt. Einfach eine E-Mail an hallo@vivodarm.de.</div>
+        </div>
+        <div class="vd-pc-faq__item">
+          <button class="vd-pc-faq__q" onclick="this.parentElement.classList.toggle('open')">
+            Was unterscheidet vivoDarm von anderen Ratgebern?
+            <span class="vd-pc-faq__icon">+</span>
+          </button>
+          <div class="vd-pc-faq__a">vivoDarm wurde von Betroffenen für Betroffene entwickelt. Die Guides sind praxisnah, alltagstauglich und auf echte Lebenssituationen zugeschnitten — kein trockenes Fachwissen, sondern Strategien die wirklich funktionieren.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     5. VORTEILE
+════════════════════════════════════════ -->
+<section class="vd-pc-benefits">
+  <div class="vd-pc-wrap">
+    <p class="vd-pc-benefits__eyebrow">Das vivoDarm-Versprechen</p>
+    <h2 class="vd-pc-benefits__title">Warum vivoDarm?</h2>
+    <div class="vd-pc-benefits__grid">
+      <div class="vd-pc-benefit">
+        <div class="vd-pc-benefit__icon">📥</div>
+        <div class="vd-pc-benefit__title">Sofort verfügbar</div>
+        <p class="vd-pc-benefit__text">Download direkt nach dem Kauf — auf allen Geräten, jederzeit</p>
+      </div>
+      <div class="vd-pc-benefit">
+        <div class="vd-pc-benefit__icon">🎯</div>
+        <div class="vd-pc-benefit__title">Von Betroffenen</div>
+        <p class="vd-pc-benefit__text">Entwickelt von Menschen, die Reizdarm selbst erlebt haben — nicht von der Stange</p>
+      </div>
+      <div class="vd-pc-benefit">
+        <div class="vd-pc-benefit__icon">🔄</div>
+        <div class="vd-pc-benefit__title">30-Tage-Garantie</div>
+        <p class="vd-pc-benefit__text">Nicht zufrieden? Geld zurück — keine Fragen, kein Stress</p>
+      </div>
+      <div class="vd-pc-benefit">
+        <div class="vd-pc-benefit__icon">🌿</div>
+        <div class="vd-pc-benefit__title">Praxisnah</div>
+        <p class="vd-pc-benefit__text">Keine Theorie — konkrete Strategien für deinen Alltag</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /vd-pc -->
+
+{% schema %}
+{
+  "name": "vivoDarm Produkt-Content",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Countdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Countdown anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "countdown_title",
+      "label": "Titel",
+      "default": "Nur noch heute - 20% Rabatt auf alle Guides"
+    },
+    {
+      "type": "text",
+      "id": "countdown_sub",
+      "label": "Untertitel",
+      "default": "Sichere dir deinen Guide bevor das Angebot endet."
+    },
+    {
+      "type": "range",
+      "id": "countdown_hours",
+      "label": "Timer Stunden (beim ersten Besuch)",
+      "min": 1,
+      "max": 72,
+      "step": 1,
+      "default": 23
+    },
+    {
+      "type": "url",
+      "id": "countdown_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "countdown_btn",
+      "label": "Button Text",
+      "default": "Jetzt sichern"
+    },
+    {
+      "type": "header",
+      "content": "Supplement Angebot (unter Countdown)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_supp_offer",
+      "label": "Supplement-Angebot unter Countdown anzeigen",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "supp_offer_image",
+      "label": "Produktbild Darm Komplex"
+    },
+    {
+      "type": "text",
+      "id": "supp_offer_name",
+      "label": "Produktname",
+      "default": "vivoDarm Darm Komplex"
+    },
+    {
+      "type": "textarea",
+      "id": "supp_offer_desc",
+      "label": "Kurzbeschreibung",
+      "default": "Das natürliche Supplement, das perfekt zu deinem Guide passt. Speziell für Menschen mit Reizdarm entwickelt."
+    },
+    {
+      "type": "text",
+      "id": "supp_offer_price_old",
+      "label": "Originalpreis (z.B. 39,90 €)",
+      "default": "39,90 €"
+    },
+    {
+      "type": "text",
+      "id": "supp_offer_price_new",
+      "label": "Rabattpreis –20% (z.B. 31,90 €)",
+      "default": "31,90 €"
+    },
+    {
+      "type": "url",
+      "id": "supp_offer_link",
+      "label": "Link zum Supplement"
+    },
+    {
+      "type": "text",
+      "id": "supp_offer_btn",
+      "label": "Button Text",
+      "default": "Jetzt –20% sichern →"
+    },
+    {
+      "type": "header",
+      "content": "Bundle Links (Guide + Supplement)"
+    },
+    {
+      "type": "url",
+      "id": "bundle_combo_1",
+      "label": "Starter Bundle (1 Guide + Supplement)"
+    },
+    {
+      "type": "url",
+      "id": "bundle_combo_3",
+      "label": "Komplett Bundle (3 Guides + Supplement)"
+    },
+    {
+      "type": "url",
+      "id": "bundle_combo_6",
+      "label": "Komplettpaket (6 Guides + Supplement)"
+    },
+    {
+      "type": "header",
+      "content": "Statistiken CTA"
+    },
+    {
+      "type": "url",
+      "id": "stats_cta_link",
+      "label": "CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "stats_cta_text",
+      "label": "CTA Button Text",
+      "default": "Finde deinen Reizdarm-Typ →"
+    },
+    {
+      "type": "header",
+      "content": "Supplement Cross-Sell"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_supplement",
+      "label": "Supplement-Sektion anzeigen",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "supplement_image",
+      "label": "Supplement Produktbild"
+    },
+    {
+      "type": "text",
+      "id": "supplement_name",
+      "label": "Produktname",
+      "default": "Darm Komplex — Die natürliche Unterstützung"
+    },
+    {
+      "type": "textarea",
+      "id": "supplement_desc",
+      "label": "Kurzbeschreibung",
+      "default": "Guides geben dir das Wissen. Dieser Darm-Komplex gibt deinem Darm die natürliche Unterstützung, die er braucht."
+    },
+    {
+      "type": "url",
+      "id": "supplement_link",
+      "label": "Link zum Produkt"
+    },
+    {
+      "type": "text",
+      "id": "supplement_btn",
+      "label": "Button Text",
+      "default": "Jetzt entdecken →"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Kundenbewertung",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Foto der Person"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Laura M."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Bewertungstext",
+          "default": "Endlich jemand der versteht wie es sich anfühlt. vivoDarm hat mein Leben veraendert."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "vivoDarm Produkt-Content",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "name": "Daniel K.",
+            "text": "Ich hatte aufgehoert zu reisen weil mein Darm immer verrueckt spielte. Mit dem Reise-Guide war mein erster Langstreckenflug seit Jahren kein Problem mehr."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "Laura M.",
+            "text": "Endlich jemand der versteht wie es sich anfuehlt. Die Morgenroutine hat meinen Start in den Tag komplett veraendert - keine Bauchkraempfe mehr vor der Arbeit."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "Marie T.",
+            "text": "Als Mutter von zwei Kindern hatte ich keine Zeit fuer komplizierte Diaeten. vivoDarm hat mir gezeigt wie es auch einfach geht - absolut empfehlenswert."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

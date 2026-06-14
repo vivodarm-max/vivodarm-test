@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reizdarm & Morgenroutine – vivoDarm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#e8e4df;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;gap:24px;padding:32px 0;}
+
+:root{
+  --forest:#2c4a2e; --sage-dark:#4a7c5f; --sage-mid:#6a9e7f;
+  --sage-light:#eaf3ee; --sage-bg:#f5f9f6; --sage-text:#3a6b4f;
+  --cream:#faf8f5; --cream-dark:#f2ede6; --cream-border:#e8e0d6;
+  --amber:#c8842a; --amber-light:#fdf0e0; --amber-dark:#8a5a1a;
+  --text-dark:#1a2e1f; --text-body:#2d4a35; --text-medium:#5a7a60;
+  --text-muted:#7a9a80; --sage-muted:#8aaa90;
+  --dawn:#5a3a7a; --dawn-light:#f2ecf8; --dawn-mid:#8a6aaa; --dawn-dark:#3a2058;
+}
+
+.page{width:794px;min-height:1123px;max-height:1123px;overflow:hidden;position:relative;background:var(--cream);box-shadow:0 4px 24px rgba(0,0,0,0.12);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.content-page{padding:50px 58px 46px;}
+.chapter-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;}
+.page-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:9px;}
+.page-intro{font-size:11.5px;line-height:1.7;color:var(--text-medium);margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid var(--cream-border);}
+
+/* COVER */
+.cover-page{background:linear-gradient(155deg,#1e3a20 0%,#2c4a2e 50%,#3a5c2e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cover-deco{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:16px;position:relative;z-index:1;}
+.cover-title{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;line-height:1.1;color:white;margin-bottom:10px;position:relative;z-index:1;}
+.cover-title em{font-style:italic;color:rgba(255,255,255,0.7);}
+.cover-sub{font-size:14px;color:rgba(255,255,255,0.6);max-width:420px;line-height:1.65;margin-bottom:36px;position:relative;z-index:1;}
+.cover-div{width:60px;height:2px;background:rgba(255,255,255,0.25);margin:0 auto 32px;position:relative;z-index:1;}
+.cover-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.cover-pill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);}
+.cover-logo{position:absolute;bottom:36px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:2px;z-index:1;}
+
+/* CHAPTER BREAK */
+.chapter-break{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.cb-number{font-size:110px;font-weight:700;color:rgba(255,255,255,0.07);position:absolute;top:24px;left:50%;transform:translateX(-50%);line-height:1;font-family:'Playfair Display',serif;}
+.cb-label{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px;position:relative;z-index:1;}
+.cb-emoji{font-size:40px;margin-bottom:14px;position:relative;z-index:1;}
+.cb-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:white;line-height:1.2;max-width:480px;position:relative;z-index:1;}
+.cb-desc{font-size:12px;color:rgba(255,255,255,0.6);margin-top:14px;max-width:380px;line-height:1.6;position:relative;z-index:1;}
+.cb-topics{display:flex;gap:10px;margin-top:24px;position:relative;z-index:1;flex-wrap:wrap;justify-content:center;}
+.cb-topic-pill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:10px;color:rgba(255,255,255,0.7);}
+
+/* DAWN BOXES */
+.dawn-box{background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.22);padding:12px 16px;margin:12px 0;}
+.dawn-box-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:4px;}
+
+/* INFO CARDS */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.info-card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;}
+.info-card-icon{font-size:20px;margin-bottom:8px;}
+.info-card-title{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;}
+.info-card-text{font-size:10px;line-height:1.6;color:var(--text-medium);}
+
+/* ROUTINE CARD */
+.routine-step{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;margin-bottom:10px;}
+.routine-dot{width:36px;height:36px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0;}
+.routine-time{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:2px;}
+.routine-title{font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;}
+.routine-text{font-size:10px;line-height:1.6;color:var(--text-medium);}
+
+/* HABIT CARD */
+.habit-card{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;margin-bottom:9px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;}
+.habit-icon{width:40px;height:40px;border-radius:10px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+
+/* STAT */
+.stat-row{display:flex;gap:12px;margin:12px 0;}
+.stat-box{background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;flex:1;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--forest);line-height:1;}
+.stat-label{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+
+/* CHECKLIST */
+.check-row{display:flex;align-items:flex-start;gap:9px;margin-bottom:7px;}
+.check-box{width:14px;height:14px;border:1.5px solid var(--sage-mid);border-radius:3px;flex-shrink:0;margin-top:1px;}
+
+/* TABLE */
+.week-table{width:100%;border-collapse:collapse;font-size:9.5px;margin:10px 0;}
+.week-table th{background:var(--forest);color:white;padding:7px 10px;text-align:left;font-weight:600;}
+.week-table td{padding:7px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-body);}
+.week-table tr:nth-child(even) td{background:var(--cream-dark);}
+
+/* ── INTERACTIVE ─────────────────────────────────── */
+.check-row{cursor:pointer;}
+.check-box{user-select:none;position:relative;}
+.check-box.checked{background:var(--forest) !important;border-color:var(--forest) !important;}
+.check-box.checked::after{content:'✓';color:white;font-size:9px;font-weight:700;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;}
+[contenteditable]{outline:none;cursor:text;}
+[contenteditable]:focus{background:rgba(74,124,95,0.07) !important;border-radius:3px;}
+[contenteditable]:empty::before{content:attr(data-ph);color:#bbb;font-style:italic;pointer-events:none;}
+
+@media print{
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+  html,body{display:block !important;background:white;padding:0;margin:0;width:100%;}
+  .page{
+    position:relative;
+    box-shadow:none;
+    page-break-after:always;
+    page-break-inside:avoid;
+    break-after:page;
+    break-inside:avoid;
+    width:100%;
+    height:100vh;
+    min-height:100vh;
+    max-height:100vh;
+    overflow:hidden;
+  }
+  [contenteditable]:empty::before{content:'';}
+  @page{size:A4;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SEITE 1 – COVER ════════════════════════════════════════ -->
+<div class="page cover-page">
+  <svg class="cover-deco" viewBox="0 0 794 1123" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="150" cy="250" r="300" fill="rgba(255,255,255,0.03)"/>
+    <circle cx="650" cy="850" r="360" fill="rgba(255,255,255,0.025)"/>
+    <circle cx="720" cy="150" r="200" fill="rgba(255,255,255,0.02)"/>
+    <circle cx="80" cy="950" r="180" fill="rgba(255,255,255,0.015)"/>
+  </svg>
+  <div class="cover-eyebrow">vivoDarm · Premium Guide</div>
+  <div style="font-size:52px;margin-bottom:20px;position:relative;z-index:1;">🌅</div>
+  <div class="cover-title">Reizdarm &amp;<br><em>Morgenroutine</em></div>
+  <div class="cover-sub">Wie du deinen Morgen gestaltest, entscheidet über deinen Darm – und damit über deinen ganzen Tag. Der wissenschaftlich fundierte Guide für einen beschwerdefreien Start.</div>
+  <div class="cover-div"></div>
+  <div class="cover-pills">
+    <div class="cover-pill">Gastrokolischer Reflex</div>
+    <div class="cover-pill">Darmfreundliches Frühstück</div>
+    <div class="cover-pill">Stress & Cortisol</div>
+    <div class="cover-pill">Routinen aufbauen</div>
+    <div class="cover-pill">Praxisvorlagen</div>
+  </div>
+  <div class="cover-logo">vivoDarm</div>
+</div>
+
+<!-- ══ SEITE 2 – ÜBER DIESEN GUIDE ════════════════════════════ -->
+<div class="page content-page">
+  <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:40px;height:100%;">
+    <div style="display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:14px;">Über diesen Guide</div>
+      <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--forest);line-height:1.3;margin-bottom:16px;">Der Morgen<br>ist alles.</div>
+      <div style="font-size:11.5px;line-height:1.8;color:var(--text-medium);margin-bottom:16px;">Menschen mit Reizdarm wissen: Der Morgen ist oft die schwierigste Zeit. Darm-Krämpfe, Toilettenstress, Blähungen – bevor der Tag überhaupt begonnen hat.</div>
+      <div style="font-size:11.5px;line-height:1.8;color:var(--text-medium);margin-bottom:16px;">Was die meisten nicht wissen: Genau der Morgen ist auch die größte Chance. Mit der richtigen Routine kannst du deinen Darm aktiv beruhigen, deinen Vagusnerv aktivieren und Cortisol regulieren – bevor der Stress des Tages beginnt.</div>
+      <div style="background:var(--sage-light);border-radius:10px;border-left:4px solid var(--forest);padding:12px 16px;">
+        <div style="font-size:10px;font-weight:700;color:var(--forest);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Das erwartet dich</div>
+        <div style="font-size:10.5px;line-height:1.9;color:var(--text-medium);">40 Seiten wissenschaftlich fundiertes Wissen, praktische Routinen in 3 Zeitformaten, Vorlagen für deinen persönlichen Morgenplan und konkrete Schritt-für-Schritt-Anleitungen.</div>
+      </div>
+    </div>
+    <div style="background:var(--cream-border);"></div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:4px;">Was du lernen wirst</div>
+      <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:20px;">🧬</span><div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Darmbiologie des Morgens</div><div style="font-size:10px;line-height:1.6;color:var(--text-muted);">Warum dein Darm morgens besonders aktiv ist und wie du das nutzt</div></div></div>
+      <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:20px;">🕐</span><div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">3 Routine-Formate</div><div style="font-size:10px;line-height:1.6;color:var(--text-muted);">15, 30 und 60 Minuten – für jeden Lebensrhythmus passend</div></div></div>
+      <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:20px;">🧘</span><div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Vagusnerv & Entspannung</div><div style="font-size:10px;line-height:1.6;color:var(--text-muted);">Bewährte Techniken, die das Nervensystem beruhigen</div></div></div>
+      <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:20px;">🥣</span><div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Ernährung am Morgen</div><div style="font-size:10px;line-height:1.6;color:var(--text-muted);">Was dein Darm als erstes braucht – und was du unbedingt meiden solltest</div></div></div>
+      <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:20px;">📋</span><div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Vorlagen & Tracker</div><div style="font-size:10px;line-height:1.6;color:var(--text-muted);">Checklisten, Journaling-Prompts und 4-Wochen-Aufbauplan</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 3 – INHALTSVERZEICHNIS ══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Übersicht</div>
+  <div class="page-title">Inhaltsverzeichnis</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cream-border);">Teil 1 – Grundlagen</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Der Darm am Morgen</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">5</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Was passiert beim Aufwachen?</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">6</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Der gastrokolische Reflex</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">7</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Schlaf & Darmgesundheit</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">8</span></div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin:10px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--cream-border);">Teil 2 – Die erste Stunde</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Morgenhydration & das erste Glas</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">10</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Bewegung & Darm-Yoga</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">11</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Atemübungen & Vagusnerv</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">12</span></div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin:10px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--cream-border);">Teil 3 – Ernährung am Morgen</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Das darmfreundliche Frühstück</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">14</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Was du morgens meiden solltest</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">15</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Kaffee & Tee – was stimmt?</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">16</span></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cream-border);">Teil 4 – Stress & Mindset</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Cortisol am Morgen</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">18</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Journaling & Dankbarkeit</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">19</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Meditation & Visualisierung</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">20</span></div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin:10px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--cream-border);">Teil 5 – Deine Routinen</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">15-Minuten-Routine</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">22</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">30-Minuten-Routine</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">23</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">60-Minuten-Routine</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">24</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Minimal-Routine bei schlechten Tagen</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">25</span></div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin:10px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--cream-border);">Extras & Vorlagen</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Ergänzungen am Morgen</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">27</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Licht, Zirkadianrhythmus & Darm</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">29</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Habit Stacking & 30-Tage-Plan</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">31</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11px;color:var(--text-body);">Routinen-Checklisten & Vorlagen</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">35</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 4 – VORWORT ══════════════════════════════════════ -->
+<div class="page content-page" style="background:var(--sage-light);">
+  <div style="max-width:580px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;height:100%;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:20px;">Vorwort</div>
+    <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--forest);line-height:1.3;margin-bottom:24px;">"Der erste Gedanke am Morgen formt den Ton für alles, was folgt."</div>
+    <div style="font-size:12px;line-height:1.9;color:var(--text-body);margin-bottom:18px;">Bei Reizdarm ist das mehr als eine Floskel. Denn der Morgen ist biologisch gesehen die kritischste Zeit für dein Verdauungssystem. Cortisol erreicht seinen Tages-Höchststand, der Darm erwacht aus dem Nachtmodus – und wie du diese ersten Minuten gestaltest, beeinflusst direkt, ob du den Tag mit einem ruhigen oder einem rebellierenden Darm beginnst.</div>
+    <div style="font-size:12px;line-height:1.9;color:var(--text-body);margin-bottom:18px;">Dieser Guide ist für alle, die es satt haben, den Morgen im Bad zu verbringen oder mit Angst aufzuwachen, was der Tag bringen könnte. Er ist praxisorientiert, wissenschaftlich fundiert – und ehrlich: Es gibt keine Magie. Aber es gibt Wissen und Strukturen, die einen echten Unterschied machen.</div>
+    <div style="background:rgba(74,124,95,0.08);border-radius:10px;border-left:4px solid var(--forest);padding:14px 18px;">
+      <div style="font-size:12px;line-height:1.8;color:var(--forest);">Starte klein. Bleib konsistent. Dein Darm belohnt Regelmäßigkeit mehr als Perfektion.</div>
+      <div style="font-size:10px;color:var(--sage-mid);margin-top:8px;font-weight:600;">— Dein vivoDarm Team</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 5 – KAPITEL 1 BREAK ══════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1e3a20 0%,#2a4a3a 100%);">
+  <div class="cb-number">1</div>
+  <div class="cb-emoji">🧬</div>
+  <div class="cb-label">Kapitel Eins</div>
+  <div class="cb-title">Der Darm<br>am Morgen</div>
+  <div class="cb-desc">Was in deinem Verdauungssystem passiert, während du aufwachst – und warum der Morgen biologisch deine größte Chance ist.</div>
+  <div class="cb-topics">
+    <div class="cb-topic-pill">Aufwach-Biologie</div>
+    <div class="cb-topic-pill">Gastrokolischer Reflex</div>
+    <div class="cb-topic-pill">Schlaf & Darm</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 6 – WAS PASSIERT BEIM AUFWACHEN? ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1 · Grundlagen</div>
+  <div class="page-title">Was passiert beim Aufwachen?</div>
+  <div class="page-intro">Dein Körper ist alles andere als passiv, wenn du die Augen öffnest. In den ersten 30 Minuten laufen komplexe biologische Prozesse ab – die deinen Darm direkt betreffen.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--forest);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">⏰</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Cortisol-Awakening-Response</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">In den ersten 20–30 Minuten nach dem Aufwachen steigt Cortisol um bis zu 50–100 % an. Das ist normal und gewollt – es mobilisiert Energie. Bei Reizdarm kann dieser Anstieg aber den Darm reizen.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--forest);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">🦠</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Mikrobiom erwacht</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Während des Schlafs folgt das Mikrobiom seinem eigenen Takt. Beim Aufwachen beginnt eine neue Aktivitätsphase der Darmbakterien – Produktion von Signalstoffen und Aufbau der Schleimhaut.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--sage-mid);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">🌊</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Migrierende Motorische Komplexe</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Diese reinigenden Wellen (MMC) laufen nachts durch den Darm – und enden beim Aufwachen. Der Darm ist morgens oft leer und bereit für den ersten Impuls des Tages.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-top:3px solid var(--sage-mid);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">🧠</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Darm-Hirn-Achse aktiviert</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Der Vagusnerv überträgt Signale zwischen Darm und Gehirn. Morgens nach dem Aufwachen ist diese Kommunikation besonders aktiv – und besonders empfänglich für Stresssignale.</div>
+    </div>
+  </div>
+  <div class="dawn-box">
+    <div class="dawn-box-label">Die wichtigste Erkenntnis</div>
+    <div style="font-size:11px;line-height:1.7;color:var(--text-medium);">Die ersten 30 Minuten nach dem Aufwachen setzen den Ton für die gesamte Darmaktivität des Tages. Stress in dieser Phase erhöht die Darmmotilität und kann zu Krämpfen, Durchfall und Blähungen führen. Ruhe in dieser Phase kann Symptome signifikant reduzieren.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 7 – DER GASTROKOLISCHE REFLEX ═══════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1 · Grundlagen</div>
+  <div class="page-title">Der gastrokolische Reflex</div>
+  <div class="page-intro">Kaum etwas beeinflusst Reizdarm-Betroffene morgens so stark wie dieser Reflex – und kaum etwas ist so wenig bekannt. Es ist Zeit, das zu ändern.</div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:16px 18px;margin-bottom:14px;">
+    <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--forest);margin-bottom:8px;">Was ist der gastrokolische Reflex?</div>
+    <div style="font-size:11px;line-height:1.8;color:var(--text-body);">Sobald Nahrung (oder auch nur warme Flüssigkeit) in den Magen gelangt, sendet dieser ein Signal an den Dickdarm: "Mach Platz!" Der Dickdarm reagiert mit Kontraktionen, die Stuhl in Richtung Ausgang bewegen. Bei gesunden Menschen ist das ein sanftes Gefühl. Bei Reizdarm ist dieser Reflex oft überaktiv – und erzeugt starken Stuhldrang, Krämpfe oder Durchfall.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-size:22px;margin-bottom:8px;">☕</div>
+      <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:4px;">Koffein</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Verstärkt den Reflex erheblich. Kaffee auf nüchternen Magen kann den Reflex um bis zu 60 % intensivieren.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-size:22px;margin-bottom:8px;">🍞</div>
+      <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:4px;">Fett & Zucker</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Fettreiche und zuckerreiche Mahlzeiten lösen den stärksten Reflex aus. Bestimmte Frühstücke beruhigen ihn.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-size:22px;margin-bottom:8px;">😰</div>
+      <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:4px;">Stress</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Cortisol potenziert den Reflex. Hektisches Aufstehen + Kaffee = maximaler Reizeffekt.</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:rgba(192,57,43,0.06);border-radius:10px;border:1px solid rgba(192,57,43,0.2);padding:12px 14px;">
+      <div style="font-size:10px;font-weight:700;color:#8a1a0a;margin-bottom:7px;text-transform:uppercase;letter-spacing:1.5px;">🔴 Den Reflex anfachen</div>
+      <div style="font-size:10px;line-height:1.8;color:var(--text-body);">Sofort Kaffee trinken · Hektisch aufstehen · Fettiges Frühstück · Stress & Eile · Kalte Getränke · Rauchen</div>
+    </div>
+    <div style="background:rgba(39,174,96,0.06);border-radius:10px;border:1px solid rgba(39,174,96,0.2);padding:12px 14px;">
+      <div style="font-size:10px;font-weight:700;color:#1a7a40;margin-bottom:7px;text-transform:uppercase;letter-spacing:1.5px;">🟢 Den Reflex beruhigen</div>
+      <div style="font-size:10px;line-height:1.8;color:var(--text-body);">Warmes Wasser als erstes · Langsam aufstehen · Leichtes Frühstück · Bauchatemübung · Wärme auf den Bauch</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 8 – SCHLAF & DARMGESUNDHEIT ═════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 1 · Grundlagen</div>
+  <div class="page-title">Schlaf &amp; Darmgesundheit</div>
+  <div class="page-intro">Guter Schlaf ist die unsichtbarste Medizin für deinen Darm. Und schlechter Schlaf ist einer der häufigsten – und am meisten unterschätzten – Reizdarm-Verstärker.</div>
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-num">73%</div><div class="stat-label">der Reizdarm-Betroffenen leiden unter Schlafstörungen</div></div>
+    <div class="stat-box"><div class="stat-num">7–9h</div><div class="stat-label">optimale Schlafdauer für Darmgesundheit</div></div>
+    <div class="stat-box"><div class="stat-num">2–3h</div><div class="stat-label">Pause vor dem Schlafen nach der letzten Mahlzeit</div></div>
+  </div>
+  <div style="margin:12px 0;display:flex;flex-direction:column;gap:8px;">
+    <div class="habit-card">
+      <div class="habit-icon">🌙</div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Schlafdauer & Mikrobiom</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Schlafmangel (unter 6 Stunden) verringert die Diversität der Darmbakterien nachweislich. Besonders Lactobacillus und Bifidobacterium – beides protektive Stämme – nehmen bei Schlafentzug ab.</div></div>
+    </div>
+    <div class="habit-card">
+      <div class="habit-icon">🕐</div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Regelmäßige Schlafzeiten</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Dein Darm hat eine eigene innere Uhr (Zirkadianrhythmus). Unregelmäßige Schlafzeiten verwirren diese Uhr – was zu Blähungen, Verstopfung oder Durchfall führen kann. Konstante Aufwachzeiten sind wichtiger als Schlafdauer.</div></div>
+    </div>
+    <div class="habit-card">
+      <div class="habit-icon">🌡️</div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Körpertemperatur & Schlafqualität</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Ein kühles Schlafzimmer (17–19 °C) fördert Tiefschlafphasen – in denen der Darm seine stärkste Regeneration durchläuft. Wärme im Bett und kaltes Zimmer = optimale Kombination.</div></div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:12px 16px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Abend-Routine für besseren Darm-Schlaf</div>
+    <div style="font-size:10.5px;line-height:1.9;color:var(--text-medium);">Letzte Mahlzeit 2–3 h vor dem Schlafen · Warmes Bad oder Dusche (senkt Körperkerntemperatur) · Kein Alkohol (stört Darm-Regeneration) · Magnesium-Citrat 400 mg (entspannt Darmmuskulatur) · Kein Blaulicht 1 h vorher</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 9 – KAPITEL 2 BREAK ══════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1a3a2a 0%,#2a5a4a 100%);">
+  <div class="cb-number">2</div>
+  <div class="cb-emoji">💧</div>
+  <div class="cb-label">Kapitel Zwei</div>
+  <div class="cb-title">Die erste Stunde</div>
+  <div class="cb-desc">Was du in der ersten Stunde nach dem Aufwachen tust (oder nicht tust), ist entscheidend – für deinen Darm, deinen Cortisolspiegel und deinen Tag.</div>
+  <div class="cb-topics">
+    <div class="cb-topic-pill">Morgenhydration</div>
+    <div class="cb-topic-pill">Darm-Yoga</div>
+    <div class="cb-topic-pill">Vagusnerv</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 10 – MORGENHYDRATION ════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2 · Die erste Stunde</div>
+  <div class="page-title">Morgenhydration &amp; das erste Glas</div>
+  <div class="page-intro">Das erste, was du trinkst, sendet ein Signal an deinen Darm. Warmes Wasser ist nicht nur eine Tradition – es hat wissenschaftlich belegte Effekte.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--cream-border);">✅ Warmes Wasser (38–42 °C)</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">Sanfter gastrokolischer Reflex · Fördert Peristaltik · Löst Schleim im Darm · Kein Cortisol-Spike · Wärmt Darmschleimhaut · Fördert regulären Stuhlgang · Ideal: 300–500 ml</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--cream-border);">⚠️ Kaltes Wasser / Eiswasser</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">Kann Darmkrämpfe auslösen · Stört Peristaltik · Vasokonstriktion im Darmbereich · Erhöht Stressreaktion · Kann Übelkeit auslösen · Nicht empfohlen bei empfindlichem Darm</div>
+    </div>
+  </div>
+  <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:10px;">Morgen-Getränke im Vergleich</div>
+  <div style="display:flex;flex-direction:column;gap:7px;">
+    <div style="display:grid;grid-template-columns:180px 1fr 60px;gap:10px;align-items:center;background:rgba(39,174,96,0.06);border-radius:8px;padding:8px 12px;border:1px solid rgba(39,174,96,0.2);">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);">Warmes Wasser + Zitrone</div>
+      <div style="font-size:10px;color:var(--text-medium);">Optimal – regt sanft an, Vitamin C, kein Koffein</div>
+      <div style="font-size:11px;font-weight:700;color:#1a7a40;text-align:right;">🟢 Top</div>
+    </div>
+    <div style="display:grid;grid-template-columns:180px 1fr 60px;gap:10px;align-items:center;background:rgba(39,174,96,0.06);border-radius:8px;padding:8px 12px;border:1px solid rgba(39,174,96,0.2);">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);">Ingwer-Tee (warm)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Entzündungshemmend, beruhigt Übelkeit, fördert Verdauung</div>
+      <div style="font-size:11px;font-weight:700;color:#1a7a40;text-align:right;">🟢 Top</div>
+    </div>
+    <div style="display:grid;grid-template-columns:180px 1fr 60px;gap:10px;align-items:center;background:rgba(39,174,96,0.06);border-radius:8px;padding:8px 12px;border:1px solid rgba(39,174,96,0.2);">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);">Pfefferminztee</div>
+      <div style="font-size:10px;color:var(--text-medium);">Entspannt Darmmuskulatur, reduziert Krämpfe und Blähungen</div>
+      <div style="font-size:11px;font-weight:700;color:#1a7a40;text-align:right;">🟢 Gut</div>
+    </div>
+    <div style="display:grid;grid-template-columns:180px 1fr 60px;gap:10px;align-items:center;background:rgba(243,156,18,0.06);border-radius:8px;padding:8px 12px;border:1px solid rgba(243,156,18,0.2);">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);">Kaffee (nach dem Frühstück)</div>
+      <div style="font-size:10px;color:var(--text-medium);">Akzeptabel mit Nahrung – nicht auf nüchternen Magen</div>
+      <div style="font-size:11px;font-weight:700;color:#a0600a;text-align:right;">🟡 Ok</div>
+    </div>
+    <div style="display:grid;grid-template-columns:180px 1fr 60px;gap:10px;align-items:center;background:rgba(192,57,43,0.06);border-radius:8px;padding:8px 12px;border:1px solid rgba(192,57,43,0.2);">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);">Kaffee auf nüchternen Magen</div>
+      <div style="font-size:10px;color:var(--text-medium);">Starker Cortisol-Boost + gastrokolischer Reflex = Krämpfe</div>
+      <div style="font-size:11px;font-weight:700;color:#8a1a0a;text-align:right;">🔴 Nein</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 11 – BEWEGUNG & DARM-YOGA ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2 · Die erste Stunde</div>
+  <div class="page-title">Sanfte Morgenbewegung &amp; Darm-Yoga</div>
+  <div class="page-intro">Bewegung am Morgen fördert die Darmmotilität, reduziert Cortisol und aktiviert das parasympathische Nervensystem – der beste Start für einen ruhigen Darm.</div>
+  <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:10px;">5 Yoga-Positionen für den Darm (je 30–60 Sek.)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--forest);flex-shrink:0;font-family:'Playfair Display',serif;">1</div>
+      <div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Knie zur Brust (Pawanmuktasana)</div><div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Auf dem Rücken liegend beide Knie zur Brust ziehen, leicht wiegen. Löst Gase und stimuliert den Dickdarm.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--forest);flex-shrink:0;font-family:'Playfair Display',serif;">2</div>
+      <div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Liegende Drehung (Supta Matsyendrasana)</div><div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Auf dem Rücken ein Knie zur Seite drehen, Schulter bleibt am Boden. Massiert Darm sanft von innen.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--forest);flex-shrink:0;font-family:'Playfair Display',serif;">3</div>
+      <div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Katze-Kuh (Marjaryasana)</div><div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Im Vierfüßler Rücken runden und strecken im Atemrhythmus. Massiert Bauchorgane und fördert Peristaltik.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--forest);flex-shrink:0;font-family:'Playfair Display',serif;">4</div>
+      <div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Kind-Pose (Balasana)</div><div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Knie weit, Stirn zum Boden, Arme vor. Entlastet Bauch, beruhigt Nervensystem und Cortisolspiegel.</div></div>
+    </div>
+  </div>
+  <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;display:grid;grid-template-columns:32px 1fr;gap:10px;margin-bottom:12px;">
+    <div style="width:28px;height:28px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--forest);flex-shrink:0;font-family:'Playfair Display',serif;">5</div>
+    <div><div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Sitzende Vorwärtsbeuge (Paschimottanasana)</div><div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Beide Beine gestreckt, sanft nach vorne beugen. Stimuliert Leber, Nieren und Darm. Fördert Stuhlgang.</div></div>
+  </div>
+  <div class="dawn-box">
+    <div class="dawn-box-label">5-Minuten-Sequenz</div>
+    <div style="font-size:10.5px;line-height:1.7;color:var(--text-medium);">Mach diese 5 Positionen direkt im Bett oder auf einer Matte – noch vor dem Aufstehen. Je 1 Minute. Das dauert nur 5 Minuten und kann Blähungen und Krämpfe am Morgen erheblich reduzieren.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 12 – ATEMÜBUNGEN & VAGUSNERV ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 2 · Die erste Stunde</div>
+  <div class="page-title">Atemübungen &amp; Vagusnerv</div>
+  <div class="page-intro">Der Vagusnerv ist die direkte Leitung zwischen Gehirn und Darm. Atemübungen sind der effektivste und schnellste Weg, ihn zu aktivieren – ohne Aufwand, ohne Equipment.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">4-7-8 Atemtechnik</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;display:flex;gap:10px;align-items:center;"><div style="width:32px;height:32px;border-radius:50%;background:var(--forest);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">4 Sek einatmen</div><div style="font-size:9.5px;color:var(--text-muted);">Durch die Nase, Bauch wölbt sich</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;display:flex;gap:10px;align-items:center;"><div style="width:32px;height:32px;border-radius:50%;background:var(--sage-mid);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">7</div><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">7 Sek halten</div><div style="font-size:9.5px;color:var(--text-muted);">Ruhig halten, nicht pressen</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;display:flex;gap:10px;align-items:center;"><div style="width:32px;height:32px;border-radius:50%;background:var(--sage-dark);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">8</div><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">8 Sek ausatmen</div><div style="font-size:9.5px;color:var(--text-muted);">Durch den Mund, lang und vollständig</div></div></div>
+      </div>
+      <div style="background:var(--sage-light);border-radius:8px;padding:9px 12px;margin-top:9px;font-size:9.5px;line-height:1.6;color:var(--text-medium);">4 Runden, morgens vor dem Aufstehen. Aktiviert Parasympathikus, senkt Cortisol, beruhigt Darmnerven.</div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">Box Breathing (4-4-4-4)</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;display:flex;gap:10px;align-items:center;"><div style="width:32px;height:32px;border-radius:8px;background:var(--sage-light);border:2px solid var(--forest);color:var(--forest);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">▲</div><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">4 Sek einatmen</div><div style="font-size:9.5px;color:var(--text-muted);">Langsam durch die Nase</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;display:flex;gap:10px;align-items:center;"><div style="width:32px;height:32px;border-radius:8px;background:var(--sage-light);border:2px solid var(--forest);color:var(--forest);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">▶</div><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">4 Sek halten</div><div style="font-size:9.5px;color:var(--text-muted);">Entspannt halten</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;display:flex;gap:10px;align-items:center;"><div style="width:32px;height:32px;border-radius:8px;background:var(--sage-light);border:2px solid var(--forest);color:var(--forest);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">▼</div><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">4 Sek ausatmen</div><div style="font-size:9.5px;color:var(--text-muted);">Vollständig durch den Mund</div></div></div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;display:flex;gap:10px;align-items:center;"><div style="width:32px;height:32px;border-radius:8px;background:var(--sage-light);border:2px solid var(--forest);color:var(--forest);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">◀</div><div><div style="font-size:10.5px;font-weight:600;color:var(--forest);">4 Sek halten</div><div style="font-size:9.5px;color:var(--text-muted);">Dann wieder von vorn</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:11px 15px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px;">Weitere Vagusnerv-Aktivatoren am Morgen</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="background:white;border-radius:8px;padding:6px 11px;font-size:10px;color:var(--text-body);border:1px solid rgba(74,124,95,0.18);">Kaltes Wasser im Gesicht</div>
+      <div style="background:white;border-radius:8px;padding:6px 11px;font-size:10px;color:var(--text-body);border:1px solid rgba(74,124,95,0.18);">Gurgeln mit Wasser</div>
+      <div style="background:white;border-radius:8px;padding:6px 11px;font-size:10px;color:var(--text-body);border:1px solid rgba(74,124,95,0.18);">Summen oder Singen</div>
+      <div style="background:white;border-radius:8px;padding:6px 11px;font-size:10px;color:var(--text-body);border:1px solid rgba(74,124,95,0.18);">Ohrmuscheln massieren</div>
+      <div style="background:white;border-radius:8px;padding:6px 11px;font-size:10px;color:var(--text-body);border:1px solid rgba(74,124,95,0.18);">Lachen</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 13 – KAPITEL 3 BREAK ═════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1e3a20 0%,#5a3818 100%);">
+  <div class="cb-number">3</div>
+  <div class="cb-emoji">🥣</div>
+  <div class="cb-label">Kapitel Drei</div>
+  <div class="cb-title">Ernährung<br>am Morgen</div>
+  <div class="cb-desc">Das richtige Frühstück beruhigt den Darm – das falsche kann den ganzen Tag ruinieren. Hier erfährst du, worauf es wirklich ankommt.</div>
+  <div class="cb-topics">
+    <div class="cb-topic-pill">Darmfreundliches Frühstück</div>
+    <div class="cb-topic-pill">Was vermeiden</div>
+    <div class="cb-topic-pill">Kaffee & Tee</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 14 – DARMFREUNDLICHES FRÜHSTÜCK ═════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3 · Ernährung</div>
+  <div class="page-title">Das darmfreundliche Frühstück</div>
+  <div class="page-intro">Ein gutes Frühstück für Reizdarm-Betroffene ist leicht verdaulich, entzündungshemmend, sättigt aber ausreichend – und schickt deinen Darm in den Ruhemodus statt in den Alarm.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 14px;">
+      <div style="font-size:18px;margin-bottom:7px;">🌾</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:5px;">Warmer Hafer-Porridge</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);margin-bottom:7px;">Lösliche Ballaststoffe beruhigen den Darm. Mit Reismilch, Banane und Zimt – sanft, sättigend, präbiotisch.</div>
+      <div style="background:rgba(39,174,96,0.1);border-radius:6px;padding:4px 8px;font-size:9px;color:#1a7a40;font-weight:600;display:inline-block;">🟢 Empfohlen</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 14px;">
+      <div style="font-size:18px;margin-bottom:7px;">🍌</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:5px;">Bananen-Smoothie</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);margin-bottom:7px;">Reife Banane, Reismilch, Ingwer, Chiasamen. Leicht verständlich, schnell, präbiotisch durch Inulin.</div>
+      <div style="background:rgba(39,174,96,0.1);border-radius:6px;padding:4px 8px;font-size:9px;color:#1a7a40;font-weight:600;display:inline-block;">🟢 Empfohlen</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 14px;">
+      <div style="font-size:18px;margin-bottom:7px;">🍳</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:5px;">Rührei auf GF-Toast</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);margin-bottom:7px;">Eier sind FODMAP-arm und eiweißreich. Mit Schnittlauch und Knoblauchöl – satt und bekömmlich.</div>
+      <div style="background:rgba(39,174,96,0.1);border-radius:6px;padding:4px 8px;font-size:9px;color:#1a7a40;font-weight:600;display:inline-block;">🟢 Empfohlen</div>
+    </div>
+  </div>
+  <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">Die goldenen Regeln für das Morgenessen</div>
+  <div style="display:flex;flex-direction:column;gap:7px;">
+    <div style="display:flex;gap:10px;align-items:flex-start;background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;"><span style="font-size:14px;">⏱️</span><div><span style="font-size:10.5px;font-weight:700;color:var(--forest);">Wann essen?</span><span style="font-size:10px;color:var(--text-medium);"> Frühestens 30–45 Minuten nach dem Aufwachen – nach Wasser und Bewegung. Den Magen nicht sofort überfluten.</span></div></div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;"><span style="font-size:14px;">🌡️</span><div><span style="font-size:10.5px;font-weight:700;color:var(--forest);">Warm oder kalt?</span><span style="font-size:10px;color:var(--text-medium);"> Warme Mahlzeiten sind morgens leichter verdaulich. Kalte Gerichte erfordern mehr Energie für die Verdauung und können Krämpfe auslösen.</span></div></div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;"><span style="font-size:14px;">🍽️</span><div><span style="font-size:10.5px;font-weight:700;color:var(--forest);">Portionsgröße?</span><span style="font-size:10px;color:var(--text-medium);"> Mittelgroß und konsistent. Große Portionen am Morgen überfordern den Darm. Lieber zwei kleinere Mahlzeiten in 2–3 Stunden Abstand.</span></div></div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:white;border-radius:8px;border:1px solid var(--cream-border);padding:9px 12px;"><span style="font-size:14px;">🧘</span><div><span style="font-size:10.5px;font-weight:700;color:var(--forest);">Wie essen?</span><span style="font-size:10px;color:var(--text-medium);"> Sitzend, langsam, ohne Handy oder TV. Kaufrequenz und Stresslevel beim Essen beeinflussen die Verdauung direkt über die Darm-Hirn-Achse.</span></div></div>
+  </div>
+</div>
+
+<!-- ══ SEITE 15 – WAS DU MORGENS MEIDEN SOLLTEST ═════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3 · Ernährung</div>
+  <div class="page-title">Was du morgens meiden solltest</div>
+  <div class="page-intro">Einige Lebensmittel und Gewohnheiten sind am Morgen besonders problematisch für einen empfindlichen Darm – auch wenn sie zu anderen Tageszeiten verträglicher wären.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+    <div style="background:rgba(192,57,43,0.05);border-radius:10px;border:1px solid rgba(192,57,43,0.2);padding:13px 15px;">
+      <div style="font-size:10px;font-weight:700;color:#8a1a0a;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px;">Morgens vermeiden</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>❌</span><div><strong>Kaffee nüchtern</strong> – starker Cortisol- und Refluxauslöser</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>❌</span><div><strong>Orangensaft</strong> – hohe Fruktoselast, reizt Schleimhaut</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>❌</span><div><strong>Hoch-FODMAP-Früchte</strong> – Mango, Äpfel, Birnen auf nüchternem Magen</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>❌</span><div><strong>Fettreiche Frühstücke</strong> – Speck, Würste, frittiertes Gebäck</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>❌</span><div><strong>Weizen & Gluten</strong> – für viele Reizdarm-Betroffene morgens problematisch</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>❌</span><div><strong>Milchprodukte</strong> – Laktose morgens oft schlechter verträglich</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>❌</span><div><strong>Hast-Essen</strong> – Luft schlucken erhöht Blähungsrisiko erheblich</div></div>
+      </div>
+    </div>
+    <div style="background:rgba(39,174,96,0.05);border-radius:10px;border:1px solid rgba(39,174,96,0.2);padding:13px 15px;">
+      <div style="font-size:10px;font-weight:700;color:#1a7a40;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px;">Besser ersetzen durch</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>✅</span><div><strong>Warmes Zitronenwasser</strong> oder Ingwertee als erster Drink</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>✅</span><div><strong>Reissirup / Ahornsirup</strong> statt Fruchtzucker zum Süßen</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>✅</span><div><strong>Bananen, Erdbeeren, Kiwi</strong> – FODMAP-arme Morgenfrüchte</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>✅</span><div><strong>Eier, Tofu, Rührei</strong> – leicht und eiweißreich</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>✅</span><div><strong>Reismehl, Hafer (GF)</strong> als Basis für Pfannkuchen & Porridge</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>✅</span><div><strong>Laktosefreier Joghurt</strong> oder Kokosjoghurt mit Granola</div></div>
+        <div style="font-size:10.5px;color:var(--text-body);display:flex;gap:8px;"><span>✅</span><div><strong>Bewusst sitzen</strong>, tief atmen vor dem Essen, langsam kauen</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dawn-box">
+    <div class="dawn-box-label">Morgen-Fasting – Sinnvoll oder nicht?</div>
+    <div style="font-size:11px;line-height:1.7;color:var(--text-medium);">Intermittierendes Fasten kann für manche Reizdarm-Betroffene hilfreich sein (weniger Auslöser, mehr Darmruhe). Für andere verstärkt langes Fasten die Cortisol-Reaktion und macht den ersten Bissen explosiv. Teste es individuell – nie länger als 12–14 Stunden beim Einstieg.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 16 – KAFFEE & TEE ════════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 3 · Ernährung</div>
+  <div class="page-title">Kaffee &amp; Tee – Was stimmt wirklich?</div>
+  <div class="page-intro">Kaffee ist eines der diskutiertesten Themen im Reizdarm-Bereich. Die Wahrheit ist differenzierter als „Kaffee ist schlecht" – und hängt stark davon ab, wann und wie du ihn trinkst.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:13px;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:9px;">☕ Kaffee & Reizdarm</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Das Problem</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Koffein stimuliert die Darmmuskulatur und erhöht den gastrokolischen Reflex. Auf nüchternem Magen steigt zudem der Cortisolspiegel, was Krämpfe auslösen kann.</div>
+        </div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Nicht für alle gleich</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Manche Reizdarm-Betroffene vertragen Kaffee mit Frühstück gut. Andere reagieren empfindlich auf jede Menge. Führe ein Tagebuch – das ist aussagekräftiger als Pauschalempfehlungen.</div>
+        </div>
+        <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.18);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Die bessere Strategie</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Erst 90 Minuten nach dem Aufwachen · Immer nach einer Mahlzeit · Milchkaffee mit Reismilch oder Hafer · Max. 1–2 Tassen/Tag · Kein Kaffee bei Durchfallphase</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:9px;">🍵 Tee-Guide</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="background:rgba(39,174,96,0.06);border-radius:8px;border:1px solid rgba(39,174,96,0.2);padding:10px 13px;">
+          <div style="font-size:10px;font-weight:700;color:#1a7a40;margin-bottom:5px;">🟢 Empfohlen</div>
+          <div style="font-size:10px;line-height:1.9;color:var(--text-body);">Pfefferminze (Krämpfe ↓) · Ingwer (Übelkeit ↓) · Fenchel (Blähungen ↓) · Kamille (Entspannung) · Kurkuma (Entzündung ↓) · Grüner Tee (schonend)</div>
+        </div>
+        <div style="background:rgba(243,156,18,0.06);border-radius:8px;border:1px solid rgba(243,156,18,0.2);padding:10px 13px;">
+          <div style="font-size:10px;font-weight:700;color:#a0600a;margin-bottom:5px;">🟡 Mit Vorsicht</div>
+          <div style="font-size:10px;line-height:1.9;color:var(--text-body);">Schwarzer Tee (etwas Koffein) · Früchtetees (Fruktoselast beachten) · Chai (Gewürze prüfen)</div>
+        </div>
+        <div style="background:rgba(192,57,43,0.06);border-radius:8px;border:1px solid rgba(192,57,43,0.2);padding:10px 13px;">
+          <div style="font-size:10px;font-weight:700;color:#8a1a0a;margin-bottom:5px;">🔴 Meiden</div>
+          <div style="font-size:10px;line-height:1.9;color:var(--text-body);">Energy Drinks · Grüntee-Extrakt (hochdosiert) · Tees mit Senna (laxativ)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 17 – KAPITEL 4 BREAK ═════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1e3a20 0%,#3a3020 100%);">
+  <div class="cb-number">4</div>
+  <div class="cb-emoji">🧠</div>
+  <div class="cb-label">Kapitel Vier</div>
+  <div class="cb-title">Stress &amp;<br>Mindset</div>
+  <div class="cb-desc">Über 90 % der Serotonin-Rezeptoren befinden sich im Darm. Dein emotionaler Zustand am Morgen ist deshalb keine Nebensache – er ist Biologie.</div>
+  <div class="cb-topics">
+    <div class="cb-topic-pill">Cortisol</div>
+    <div class="cb-topic-pill">Journaling</div>
+    <div class="cb-topic-pill">Meditation</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 18 – CORTISOL AM MORGEN ═════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4 · Stress & Mindset</div>
+  <div class="page-title">Cortisol am Morgen</div>
+  <div class="page-intro">Cortisol ist kein Feind – es ist ein notwendiges Hormon. Aber bei Reizdarm kann der morgendliche Cortisol-Peak zur größten täglichen Herausforderung werden.</div>
+  <div class="stat-row" style="margin-bottom:13px;">
+    <div class="stat-box"><div class="stat-num">+50%</div><div class="stat-label">Cortisol-Anstieg in den ersten 30 Min nach dem Aufwachen</div></div>
+    <div class="stat-box"><div class="stat-num">8–9 Uhr</div><div class="stat-label">Tages-Höchststand von Cortisol</div></div>
+    <div class="stat-box"><div class="stat-num">2× höher</div><div class="stat-label">Cortisol-Werte bei chronischem Stress</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:8px;">Was Cortisol mit dem Darm macht</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-medium);">Erhöht Darmdurchlässigkeit ("Leaky Gut") · Steigert Mastzell-Aktivierung (Entzündung) · Verstärkt Schmerzempfindlichkeit im Darm · Beschleunigt Darmtransit (→ Durchfall) · Verringert Schleimhaut-Schutzschicht</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:8px;">Was Cortisol erhöht</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-medium);">Wecker-Schock (Alarm-Aufwachen) · Sofortiger Blick aufs Handy · Koffein nüchtern · Hektisches Aufstehen · Gedanken ans Tagespensum · Soziale Vergleiche (Social Media) · Hunger + Eile</div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:12px 16px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;">Cortisol senken – konkrete Morgenstrategien</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="font-size:10.5px;line-height:1.8;color:var(--text-medium);"><strong>Sanft aufwachen:</strong> Sonnenlichtwecker oder natürliches Licht statt Alarmton. Die Art des Aufwachens beeinflusst den Cortisol-Spike direkt.</div>
+      <div style="font-size:10.5px;line-height:1.8;color:var(--text-medium);"><strong>Handy-freie Zone:</strong> Erste 30 Minuten ohne Smartphone. Jede Nachricht oder Nachricht aktiviert eine Stressreaktion – kumulativ.</div>
+      <div style="font-size:10.5px;line-height:1.8;color:var(--text-medium);"><strong>Atemübungen:</strong> 5 Minuten 4-7-8 Atmung können den Cortisol-Peak um bis zu 20 % dämpfen. (Seite 12)</div>
+      <div style="font-size:10.5px;line-height:1.8;color:var(--text-medium);"><strong>Sonnenlicht:</strong> 5–10 Minuten Tageslicht in den Augen senkt den Cortisol-Überschuss und kalibriert die innere Uhr für den Tag.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 19 – JOURNALING & DANKBARKEIT ═══════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4 · Stress & Mindset</div>
+  <div class="page-title">Journaling &amp; Dankbarkeit</div>
+  <div class="page-intro">Schreiben am Morgen klingt nach Lifestyle – ist aber nachweislich wirksam gegen Stress, Angst und Symptomwahrnehmung. Fünf Minuten können viel bewirken.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:8px;">🔬 Was Forschung zeigt</div>
+      <div style="font-size:10px;line-height:1.8;color:var(--text-medium);">Regelmäßiges Dankbarkeits-Journaling (3× wöchentlich, 5 Min) erhöht nach 8 Wochen nachweislich das Wohlbefinden, senkt Cortisolwerte und reduziert die subjektiv erlebte Schmerzintensität bei chronischen Erkrankungen – zu denen Reizdarm zählt.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:8px;">⏱️ So geht's – 5 Minuten</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-body);">1. Drei Dinge, für die du heute dankbar bist<br>2. Eine Sache, auf die du dich heute freust<br>3. Ein positiver Gedanke über deinen Körper<br>4. Eine Affirmation (z.B. "Mein Darm kann sich beruhigen")</div>
+    </div>
+  </div>
+  <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">Morgen-Journal-Prompts speziell für Reizdarm</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.18);padding:10px 13px;">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:4px;">"Heute fühlt sich mein Bauch __ an, weil …"</div>
+      <div style="font-size:9.5px;color:var(--text-medium);">Bewusstsein statt Angst – körperliche Wahrnehmung ohne Katastrophisieren schulen.</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.18);padding:10px 13px;">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:4px;">"Was kann ich heute für meinen Darm tun?"</div>
+      <div style="font-size:9.5px;color:var(--text-medium);">Aktives Planen statt passiver Angst. Lenkung auf Selbstwirksamkeit.</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.18);padding:10px 13px;">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:4px;">"Gestern hat mir __ gut getan – ich wiederhole es."</div>
+      <div style="font-size:9.5px;color:var(--text-medium);">Positive Verstärkung erfolgreicher Verhaltensweisen aus dem Vortag.</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.18);padding:10px 13px;">
+      <div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:4px;">"Mein Darm ist nicht mein Feind – er zeigt mir …"</div>
+      <div style="font-size:9.5px;color:var(--text-medium);">Umdeuten von Symptomen als Kommunikation des Körpers, nicht als Versagen.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 20 – MEDITATION & VISUALISIERUNG ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 4 · Stress & Mindset</div>
+  <div class="page-title">Meditation &amp; Visualisierung</div>
+  <div class="page-intro">Meditieren klingt nach viel Aufwand. Aber bereits 5 Minuten stilles Sitzen mit Fokus auf den Atem verändern messbar die Nervenaktivität im Darm.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-size:22px;margin-bottom:7px;">🧘</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Body Scan</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">5–10 Min auf dem Rücken liegend. Aufmerksamkeit langsam von Kopf bis Fuß wandern lassen. Bauch bewusst entspannen.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-size:22px;margin-bottom:7px;">🌅</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Visualisierung</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Stell dir vor, wie dein Darm sich entspannt, die Wellen sanft und gleichmäßig sind. Bilder wirken direkt auf das enterische Nervensystem.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 14px;text-align:center;">
+      <div style="font-size:22px;margin-bottom:7px;">🎧</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Geführte Meditation</div>
+      <div style="font-size:9.5px;line-height:1.6;color:var(--text-medium);">Apps wie Calm, Headspace oder Insight Timer bieten 5-Min-Morgensessionen speziell für Stressabbau. Ideal für Einstieg.</div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:14px 18px;margin-bottom:12px;">
+    <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:10px;">Die 5-Minuten-Darm-Visualisierung</div>
+    <div style="display:flex;flex-direction:column;gap:7px;">
+      <div style="font-size:10.5px;line-height:1.6;color:var(--text-body);display:flex;gap:8px;"><span style="color:var(--sage-mid);font-weight:700;">Min 1:</span> Augen schließen, drei tiefe Atemzüge. Spüre, wie der Bauch sich mit jedem Ausatmen weicher anfühlt.</div>
+      <div style="font-size:10.5px;line-height:1.6;color:var(--text-body);display:flex;gap:8px;"><span style="color:var(--sage-mid);font-weight:700;">Min 2–3:</span> Stelle dir einen ruhigen, warmen Fluss vor, der sanft durch deinen Bauch fließt. Gleichmäßig, ruhig, ohne Hindernisse.</div>
+      <div style="font-size:10.5px;line-height:1.6;color:var(--text-body);display:flex;gap:8px;"><span style="color:var(--sage-mid);font-weight:700;">Min 4:</span> Sage innerlich: "Mein Darm ist ruhig. Mein Körper weiß, was er tut. Ich vertraue meinem Verdauungssystem."</div>
+      <div style="font-size:10.5px;line-height:1.6;color:var(--text-body);display:flex;gap:8px;"><span style="color:var(--sage-mid);font-weight:700;">Min 5:</span> Tief einatmen, die Handfläche auf den Bauch legen, drei Sekunden Wärme spüren. Dann die Augen öffnen.</div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.2);padding:10px 14px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:4px;">Gut-Directed Hypnotherapy</div>
+    <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Klinisch validierte Methode bei Reizdarm. Studien zeigen bis zu 80 % Symptomreduktion nach 12 Wochen. Informiere deinen Arzt oder suche einen zertifizierten Therapeuten.</div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 21 – KAPITEL 5 BREAK ═════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#2a3a1a 0%,#4a5a2a 100%);">
+  <div class="cb-number">5</div>
+  <div class="cb-emoji">🕐</div>
+  <div class="cb-label">Kapitel Fünf</div>
+  <div class="cb-title">Deine Morgen-<br>routinen</div>
+  <div class="cb-desc">Drei Zeitformate für drei Lebensrealitäten: 15, 30 und 60 Minuten – plus eine Minimalroutine für schwierige Tage.</div>
+  <div class="cb-topics">
+    <div class="cb-topic-pill">15-Min-Routine</div>
+    <div class="cb-topic-pill">30-Min-Routine</div>
+    <div class="cb-topic-pill">60-Min-Routine</div>
+    <div class="cb-topic-pill">Minimal-Routine</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 22 – 15-MINUTEN-ROUTINE ════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5 · Routinen</div>
+  <div class="page-title">Die 15-Minuten-Routine</div>
+  <div class="page-intro">Für Eltern kleiner Kinder, Frühaufsteher und alle, die es knapp haben. Kompakt, aber wirkungsvoll – diese Routine enthält die wichtigsten Elemente in minimaler Zeit.</div>
+  <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+    <div class="routine-step">
+      <div class="routine-dot">1</div>
+      <div>
+        <div class="routine-time">Min 1–2 · Noch im Bett</div>
+        <div class="routine-title">Knie-zur-Brust + 3 Atemzüge</div>
+        <div class="routine-text">Beide Knie zur Brust ziehen, 3 tiefe Bauchatmungen. Darm sanft aktivieren, Cortisol-Spike dämpfen. Kein Handy aufgreifen.</div>
+      </div>
+    </div>
+    <div class="routine-step">
+      <div class="routine-dot">2</div>
+      <div>
+        <div class="routine-time">Min 3–5 · Im Bad</div>
+        <div class="routine-title">Gesicht kalt abspülen + Zähne putzen</div>
+        <div class="routine-text">Kaltes Wasser im Gesicht aktiviert den Vagusnerv sofort. Zähne putzen mit hummendem Ton – aktiviert Vagus zusätzlich.</div>
+      </div>
+    </div>
+    <div class="routine-step">
+      <div class="routine-dot">3</div>
+      <div>
+        <div class="routine-time">Min 6–7 · Küche</div>
+        <div class="routine-title">300 ml warmes Wasser trinken</div>
+        <div class="routine-text">Während das Wasser warm wird, ein Fenster öffnen und 5 Sek Tageslicht in die Augen lassen – kalibriert die innere Uhr.</div>
+      </div>
+    </div>
+    <div class="routine-step">
+      <div class="routine-dot">4</div>
+      <div>
+        <div class="routine-time">Min 8–10 · Überall</div>
+        <div class="routine-title">Box Breathing (4-4-4-4) × 5 Runden</div>
+        <div class="routine-text">Während Frühstück zubereiten oder ankommen im Moment. Keine Ablenkung, kein Nachrichtencheck in dieser Zeit.</div>
+      </div>
+    </div>
+    <div class="routine-step">
+      <div class="routine-dot">5</div>
+      <div>
+        <div class="routine-time">Min 11–15 · Sitzend</div>
+        <div class="routine-title">Bewusstes Frühstück</div>
+        <div class="routine-text">Warmer Porridge oder Rührei, sitzend, ohne Bildschirm. Jeden Bissen kauen. Bauch spüren. Erste 3 Dankbarkeits-Gedanken im Kopf.</div>
+      </div>
+    </div>
+  </div>
+  <div class="dawn-box">
+    <div class="dawn-box-label">Das Wichtigste dieser Routine</div>
+    <div style="font-size:11px;line-height:1.7;color:var(--text-medium);">Konsequenz schlägt Perfektionismus. Lieber 15 Minuten jeden Tag als 60 Minuten zweimal pro Woche. Dein Darm liebt Vorhersehbarkeit und Routine.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 23 – 30-MINUTEN-ROUTINE ════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5 · Routinen</div>
+  <div class="page-title">Die 30-Minuten-Routine</div>
+  <div class="page-intro">Der goldene Mittelweg – wirkungsvoll, aber realistisch für die meisten Lebensrealitäten. Diese Routine enthält alle Kernelemente für einen beschwerdeärmeren Tag.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="routine-step">
+        <div class="routine-dot">1</div>
+        <div>
+          <div class="routine-time">Min 1–3 · Im Bett</div>
+          <div class="routine-title">Sanftes Erwachen</div>
+          <div class="routine-text">Darm-Yoga-Sequenz (Knie zur Brust, Drehung, Knie-zu-Seite). Noch kein Handy. Drei tiefe Bauchatmungen.</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="routine-dot">2</div>
+        <div>
+          <div class="routine-time">Min 4–8 · Bad</div>
+          <div class="routine-title">Hygiene + Vagus-Aktivierung</div>
+          <div class="routine-text">Zähne putzen mit Summen. Gesicht kalt abspülen. Optional: 30 Sek kalt duschen (Nacken/Schultern). Weckt Körper und Vagusnerv.</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="routine-dot">3</div>
+        <div>
+          <div class="routine-time">Min 9–12 · Küche / Draußen</div>
+          <div class="routine-title">Warmes Wasser + Sonnenlicht</div>
+          <div class="routine-text">300–500 ml warmes Zitronenwasser oder Ingwertee. Dabei 5–10 Min Tageslicht – auf dem Balkon, am Fenster oder im Freien.</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="routine-step">
+        <div class="routine-dot">4</div>
+        <div>
+          <div class="routine-time">Min 13–18 · Matte / Sessel</div>
+          <div class="routine-title">Atemübung + Journaling</div>
+          <div class="routine-text">3 Min 4-7-8 Atmung (Cortisol senken). Dann 3 Min Journaling: 3 Dankbarkeiten + 1 Intention für den Tag.</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="routine-dot">5</div>
+        <div>
+          <div class="routine-time">Min 19–22 · Küche</div>
+          <div class="routine-title">Frühstück zubereiten</div>
+          <div class="routine-text">Warmer Porridge, Rührei oder Smoothie. Bewusst zubereiten, keine Ablenkung. Kein Handy noch immer.</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="routine-dot">6</div>
+        <div>
+          <div class="routine-time">Min 23–30 · Sitzend</div>
+          <div class="routine-title">Essen + 5-Min-Verdauungspause</div>
+          <div class="routine-text">Sitzend essen, langsam kauen. 5 Min danach ruhig sitzen bleiben – kein Aufspringen. Verdauung braucht Ruhe im Start.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:11px 14px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Erster Handy-Check: frühestens nach 30 Minuten</div>
+    <div style="font-size:10.5px;line-height:1.6;color:var(--text-medium);">Studien zeigen: Der erste Handy-Blick innerhalb von 10 Minuten nach dem Aufwachen aktiviert Stresshormone und erhöht Angstgefühle für den gesamten Tag. Schütze diese erste halbe Stunde.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 24 – 60-MINUTEN-ROUTINE ════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5 · Routinen</div>
+  <div class="page-title">Die 60-Minuten-Routine</div>
+  <div class="page-intro">Für ruhige Morgen, Wochenenden oder alle, die bereit sind, eine transformative Routine aufzubauen. Diese Stunde kann deinen Darm und dein Wohlbefinden grundlegend verändern.</div>
+  <table class="week-table" style="margin-bottom:12px;">
+    <thead>
+      <tr><th style="width:100px;">Zeit</th><th>Aktivität</th><th>Ziel</th></tr>
+    </thead>
+    <tbody>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 1–5</td><td>Sanftes Aufwachen, Darm-Yoga im Bett (5 Positionen)</td><td>Darm aktivieren, Cortisol dämpfen</td></tr>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 6–10</td><td>Morgenhygiene + kaltes Gesicht, Gurgeln, Summen</td><td>Vagusnerv aktivieren</td></tr>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 11–15</td><td>Warmes Wasser + Spaziergang ans Licht</td><td>Zirkadianrhythmus kalibrieren</td></tr>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 16–25</td><td>Meditation oder Body Scan (10 Min geführt)</td><td>Nervensystem beruhigen</td></tr>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 26–33</td><td>4-7-8 Atemübung (4 Runden) + Darm-Visualisierung</td><td>Cortisol senken, Darmruhe</td></tr>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 34–40</td><td>Journaling: Dankbarkeit, Intention, Körper-Check</td><td>Positives Framing für den Tag</td></tr>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 41–50</td><td>Frühstück zubereiten und bewusst essen</td><td>Darmfreundliche Ernährung</td></tr>
+      <tr><td style="font-weight:600;color:var(--forest);">Min 51–60</td><td>Verdauungspause + leichter Spaziergang (5 Min)</td><td>Peristaltik fördern</td></tr>
+    </tbody>
+  </table>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="dawn-box" style="margin:0;">
+      <div class="dawn-box-label">Warum das wirklich wirkt</div>
+      <div style="font-size:10.5px;line-height:1.7;color:var(--text-medium);">Jedes Element dieser Routine zielt auf einen anderen Aspekt des Reizdarm-Mechanismus: Cortisol, Vagusnerv, Mikrobiom-Zirkadianrhythmus, Darm-Hirn-Achse und gastrokolischer Reflex.</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:12px 14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Aufbau-Empfehlung</div>
+      <div style="font-size:10.5px;line-height:1.7;color:var(--text-medium);">Starte nicht sofort mit 60 Minuten. Beginne mit der 15-Min-Routine (Woche 1–2), erweitere auf 30 Min (Woche 3–4), dann auf 60 Min. Dein Körper braucht Anpassungszeit.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 25 – MINIMAL-ROUTINE ═══════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 5 · Routinen</div>
+  <div class="page-title">Minimal-Routine bei schlechten Tagen</div>
+  <div class="page-intro">Manche Morgen sind brutal. Schmerzen, schlechter Schlaf, emotionale Erschöpfung – an diesen Tagen ist eine Minimal-Routine besser als keine Routine.</div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:14px 18px;margin-bottom:14px;">
+    <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--forest);margin-bottom:10px;">Die 5-Dinge-Regel bei schlechten Tagen</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="width:22px;height:22px;border-radius:50%;background:var(--forest);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span><div style="font-size:11px;line-height:1.6;color:var(--text-body);"><strong>Warmes Wasser trinken</strong> – auch wenn nichts anderes geht. 300 ml. Das ist das Minimum.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="width:22px;height:22px;border-radius:50%;background:var(--forest);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span><div style="font-size:11px;line-height:1.6;color:var(--text-body);"><strong>Drei Atemzüge</strong> – tief, durch den Bauch, Ausatmen doppelt so lang wie Einatmen.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="width:22px;height:22px;border-radius:50%;background:var(--forest);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span><div style="font-size:11px;line-height:1.6;color:var(--text-body);"><strong>Eine Sache sagen</strong> – "Heute ist ein schwieriger Tag. Das ist ok. Mein Körper tut sein Bestes."</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="width:22px;height:22px;border-radius:50%;background:var(--forest);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</span><div style="font-size:11px;line-height:1.6;color:var(--text-body);"><strong>Etwas Warmes essen</strong> – auch wenn der Appetit fehlt. Ein kleiner Brei, ein Toast. Der Darm braucht Struktur.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="width:22px;height:22px;border-radius:50%;background:var(--forest);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</span><div style="font-size:11px;line-height:1.6;color:var(--text-body);"><strong>Wärme auf den Bauch</strong> – Wärmflasche, Kirschkernkissen oder heißes Handtuch. Entspannt Darmmuskulatur sofort.</div></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:7px;">Was du dir erlauben darfst</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-medium);">✅ Langsamer sein · ✅ Pläne absagen · ✅ Länger im Bett bleiben · ✅ Nur flüssig essen · ✅ Kein Sport heute · ✅ Dich selbst beruhigen statt pushen</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:7px;">Was auf keinen Fall hilft</div>
+      <div style="font-size:10px;line-height:1.9;color:var(--text-medium);">❌ Dich schämen · ❌ Die Routine komplett vergessen · ❌ Koffein aus Verzweiflung · ❌ Auf leeren Magen Sport · ❌ Dich mit gesunden Anderen vergleichen</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 26 – KAPITEL 6 BREAK ═════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1e3a20 0%,#1a3a50 100%);">
+  <div class="cb-number">6</div>
+  <div class="cb-emoji">💊</div>
+  <div class="cb-label">Kapitel Sechs</div>
+  <div class="cb-title">Ergänzungen<br>&amp; Extras</div>
+  <div class="cb-desc">Nahrungsergänzungsmittel, Licht, Temperatur und Zirkadianrhythmus – die Stellschrauben, die viele übersehen.</div>
+  <div class="cb-topics">
+    <div class="cb-topic-pill">Supplements</div>
+    <div class="cb-topic-pill">Morgenöle</div>
+    <div class="cb-topic-pill">Licht & Circadian</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 27 – ERGÄNZUNGEN AM MORGEN ══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6 · Extras</div>
+  <div class="page-title">Nahrungsergänzung am Morgen</div>
+  <div class="page-intro">Nicht jedes Supplement macht Sinn – aber einige haben gute Evidenz speziell bei Reizdarm. Hier die wichtigsten, sortiert nach Zeitpunkt und Wirkung.</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Probiotika (morgens, nüchtern)</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Stämme wie Lactobacillus rhamnosus GG, Bifidobacterium infantis. Auf nüchternem Magen überstehen mehr Bakterien die Magensäure. Mindestens 10 Mrd. KBE/Tag für Wirkung.</div></div>
+      <div style="background:rgba(39,174,96,0.1);border-radius:6px;padding:5px 10px;font-size:9px;color:#1a7a40;font-weight:700;text-align:center;white-space:nowrap;">Evidenz: ★★★</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Pfefferminzöl-Kapseln (magensaftresistent, vor Mahlzeit)</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Entspannt glatte Darmmuskulatur, reduziert Krämpfe und Blähungen. Magensaftresistente Kapseln sind entscheidend – damit das Öl im Darm wirkt, nicht im Magen.</div></div>
+      <div style="background:rgba(39,174,96,0.1);border-radius:6px;padding:5px 10px;font-size:9px;color:#1a7a40;font-weight:700;text-align:center;white-space:nowrap;">Evidenz: ★★★</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Magnesium-Citrat (abends, aber morgens bewerten)</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Abends genommen → morgens entspanntere Darmmuskulatur. Reguliert Stuhlgang sanft ohne Abhängigkeit. 300–400 mg Citrat-Form (bessere Absorption).</div></div>
+      <div style="background:rgba(39,174,96,0.1);border-radius:6px;padding:5px 10px;font-size:9px;color:#1a7a40;font-weight:700;text-align:center;white-space:nowrap;">Evidenz: ★★☆</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">L-Glutamin (morgens, nüchtern)</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Aminosäure, die die Darmschleimhaut unterstützt. Besonders bei erhöhter Darmpermeabilität. 5 g im warmen Wasser aufgelöst. Gut verträglich, mild.</div></div>
+      <div style="background:rgba(243,156,18,0.1);border-radius:6px;padding:5px 10px;font-size:9px;color:#a0600a;font-weight:700;text-align:center;white-space:nowrap;">Evidenz: ★★☆</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:3px;">Vitamin D3 + K2 (morgens mit Fett)</div><div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Vitamin D-Mangel ist bei Reizdarm-Betroffenen häufig und verschlimmert Entzündungsmarker. Fettlöslich → immer mit einer fetthaltigen Mahlzeit einnehmen.</div></div>
+      <div style="background:rgba(243,156,18,0.1);border-radius:6px;padding:5px 10px;font-size:9px;color:#a0600a;font-weight:700;text-align:center;white-space:nowrap;">Evidenz: ★★☆</div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:8px;padding:10px 14px;border-left:3px solid var(--forest);">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:4px;">Wichtiger Hinweis</div>
+    <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Alle Nahrungsergänzungsmittel sollten mit einem Arzt oder Ernährungsberater abgesprochen werden. Dieser Guide ersetzt keine medizinische Beratung.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 28 – MORGENÖLE & KÜCHEN-EXTRAS ══════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6 · Extras</div>
+  <div class="page-title">Funktionelle Morgen-Elixiere</div>
+  <div class="page-intro">Diese einfachen Hausmittel und Zutaten haben überraschend starke Evidenz für die Darmgesundheit – und können leicht in die Morgenroutine integriert werden.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">🫒</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:5px;">1 EL Olivenöl nüchtern</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">In mehreren Studien wirksam bei Verstopfungs-dominantem Reizdarm. Oleocanthal hat anti-inflammatorische Wirkung ähnlich Ibuprofen. Extra-Virgin, kaltgepresst – morgens vor dem Frühstück.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">🫚</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:5px;">Knoblauchöl (im Frühstück)</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Die FODMAP-sichere Alternative zu Knoblauch. FODMAPs sind wasserlöslich, lösen sich nicht ins Öl. Entzündungshemmend, antimikrobiell. Zum Rührei oder Toast perfekt.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">🌿</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:5px;">Frischer Ingwer (im Wasser oder Tee)</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">2–3 Scheiben in warmes Wasser → Gingerole hemmen Entzündung, fördern Magenentleerung. Besonders gut bei Übelkeit am Morgen oder Blähungen nach dem ersten Essen.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:18px;margin-bottom:8px;">💛</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:5px;">Kurkuma (im Morgentee oder Porridge)</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Curcumin reduziert Entzündungsmarker im Darm. Immer mit schwarzem Pfeffer kombinieren (Piperinwirkung: +2000 % Aufnahme). ½ TL morgens reicht.</div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:12px 16px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:7px;">Das perfekte Morgen-Elixier</div>
+    <div style="font-size:11px;line-height:1.8;color:var(--text-medium);">300 ml warmes Wasser · 1 TL Zitronensaft · 2 Scheiben Ingwer · ½ TL Kurkuma · Prise schwarzer Pfeffer · Optional: 1 TL Ahornsirup<br><span style="font-size:9.5px;color:var(--text-muted);">→ Alles verrühren, warm trinken. Aktiviert Vagusnerv, hemmt Entzündung, fördert Verdauung – in 5 Minuten.</span></div>
+  </div>
+</div>
+
+<!-- ══ SEITE 29 – LICHT & ZIRKADIANRHYTHMUS ══════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 6 · Extras</div>
+  <div class="page-title">Licht, Temperatur &amp; Zirkadianrhythmus</div>
+  <div class="page-intro">Dein Darm hat seine eigene innere Uhr – und sie ist direkt mit deinem Licht-Dunkel-Rhythmus verknüpft. Schlaflicht und Morgenroutine beeinflussen das Mikrobiom direkt.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">Tageslicht am Morgen</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Warum Licht so wichtig ist</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Retinale Ganglienzellen im Auge registrieren Blaulicht (aus Tageslicht) und stoppen die Melatonin-Produktion. Das gibt dem gesamten Körper – einschließlich Darm – das Signal: "Jetzt ist Tag."</div>
+        </div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Wie viel Licht brauchst du?</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">5–10 Min direktes Tageslicht (kein Glas dazwischen) innerhalb der ersten Stunde nach dem Aufwachen. An bewölkten Tagen: Tageslichtlampe mit 10.000 Lux, 20–30 Min.</div>
+        </div>
+        <div style="background:var(--sage-light);border-radius:8px;padding:10px 13px;border:1px solid rgba(74,124,95,0.18);">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Darm-Daten bestätigen es</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Schichtarbeiter – die dem natürlichen Licht-Dunkel-Rhythmus widersprechen – zeigen signifikant höhere Reizdarm-Raten und veränderte Mikrobiom-Zusammensetzung.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:8px;">Temperatur & Darmrhythmus</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Kalte Dusche – pro & contra</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Kurze Kaltphasen (30–60 Sek, Nacken/Schultern) aktivieren Vagusnerv und erhöhen Noradrenalin – was Energie und Fokus steigert. Nicht empfohlen bei akuten Krämpfen.</div>
+        </div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Wärme auf den Bauch</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Wärme entspannt die Darmmuskulatur und erhöht die Durchblutung. Wärmflasche, Kirschkernkissen oder Heizkissen auf dem Bauch (38–40 °C) für 10–15 Min morgens.</div>
+        </div>
+        <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--forest);margin-bottom:3px;">Schlafzimmer-Temperatur</div>
+          <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">17–19 °C für optimalen Tiefschlaf. Das Absinken der Körperkerntemperatur signalisiert dem Darm: "Reinigungsphase beginnt." Zu warme Schlafumgebung → schlechtere Darmregeneration.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 30 – KAPITEL 7 BREAK ═════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(140deg,#1a2a1a 0%,#2a4a2a 100%);">
+  <div class="cb-number">7</div>
+  <div class="cb-emoji">🏗️</div>
+  <div class="cb-label">Kapitel Sieben</div>
+  <div class="cb-title">Routinen<br>aufbauen</div>
+  <div class="cb-desc">Eine Routine, die nicht bleibt, bringt nichts. Hier lernst du, wie Gewohnheiten wirklich entstehen – und wie du in 30 Tagen eine Morgenroutine etablierst, die hält.</div>
+  <div class="cb-topics">
+    <div class="cb-topic-pill">Habit Stacking</div>
+    <div class="cb-topic-pill">30-Tage-Plan</div>
+    <div class="cb-topic-pill">Fehler vermeiden</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 31 – HABIT STACKING ════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7 · Aufbau</div>
+  <div class="page-title">Habit Stacking – Gewohnheiten verknüpfen</div>
+  <div class="page-intro">Die effektivste Methode, neue Routinen zu etablieren: Neue Verhaltensweisen an bestehende Gewohnheiten anhängen. Dein Gehirn braucht keine neue Energie – es nutzt vorhandene Signale.</div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:14px 18px;margin-bottom:13px;">
+    <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--forest);margin-bottom:8px;">Die Formel: "Nachdem ich [ANKER], werde ich [NEUE GEWOHNHEIT]."</div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="font-size:10.5px;color:var(--text-body);line-height:1.6;">Nachdem ich <strong>die Augen öffne</strong>, werde ich <strong>Knie zur Brust ziehen und 3 Atemzüge nehmen.</strong></div>
+      <div style="font-size:10.5px;color:var(--text-body);line-height:1.6;">Nachdem ich <strong>aufgestanden bin</strong>, werde ich <strong>ein Glas warmes Wasser einschenken.</strong></div>
+      <div style="font-size:10.5px;color:var(--text-body);line-height:1.6;">Nachdem ich <strong>das Wasser trinke</strong>, werde ich <strong>3 Min atmen oder ans Fenster treten.</strong></div>
+      <div style="font-size:10.5px;color:var(--text-body);line-height:1.6;">Nachdem ich <strong>die Küche betrete</strong>, werde ich <strong>das Frühstück ohne Handy zubereiten.</strong></div>
+      <div style="font-size:10.5px;color:var(--text-body);line-height:1.6;">Nachdem ich <strong>das Frühstück gegessen habe</strong>, werde ich <strong>3 Dankbarkeiten aufschreiben.</strong></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:7px;">Warum Habit Stacking funktioniert</div>
+      <div style="font-size:10px;line-height:1.8;color:var(--text-medium);">Bestehende Gewohnheiten haben starke neuronale Pfade. Wenn du eine neue Handlung an eine bestehende knüpfst, "leihst" du dir diese Pfade – statt neue von Grund auf aufzubauen. Das spart Willenskraft und erhöht die Erfolgsrate erheblich.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:7px;">Die Zwei-Minuten-Regel</div>
+      <div style="font-size:10px;line-height:1.8;color:var(--text-medium);">Jede neue Gewohnheit sollte in unter 2 Minuten machbar sein – zumindest in der Startversion. "Ich meditiere 20 Minuten" → "Ich setze mich auf die Matte." Das Gehirn kann Einstieg und Vollständigkeit oft nicht unterscheiden.</div>
+    </div>
+  </div>
+  <div class="dawn-box">
+    <div class="dawn-box-label">Deine Anker-Gewohnheiten</div>
+    <div style="font-size:10.5px;line-height:1.7;color:var(--text-medium);">Schreibe deine eigenen Morgen-Anker auf (Seite 38): Was tust du jeden Morgen automatisch? Aufstehen, Zähne putzen, Kaffee kochen – das sind deine stärksten Anker für neue Darmgesundheits-Gewohnheiten.</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 32 – 30-TAGE-AUFBAUPLAN ═══════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7 · Aufbau</div>
+  <div class="page-title">Die ersten 30 Tage – Aufbauplan</div>
+  <div class="page-intro">Kein Schock-Start, kein Alles-auf-einmal. Dieser Plan führt dich in vier Wochen von Null zu einer stabilen, wirkungsvollen Morgenroutine.</div>
+  <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--forest);padding:13px 16px;display:grid;grid-template-columns:80px 1fr;gap:14px;">
+      <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);">Woche 1</div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Tag 1–7</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Fundament: Wasser + Licht</div><div style="font-size:10px;line-height:1.7;color:var(--text-medium);">Jeden Morgen: 300 ml warmes Wasser als erstes + 5 Min ans Tageslicht. Kein Handy in den ersten 15 Min. Mehr nicht. Nur das.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--sage-mid);padding:13px 16px;display:grid;grid-template-columns:80px 1fr;gap:14px;">
+      <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--sage-mid);">Woche 2</div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Tag 8–14</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">+ Bewegung & Atmung</div><div style="font-size:10px;line-height:1.7;color:var(--text-medium);">Woche 1 beibehalten + 3 Darm-Yoga-Positionen im Bett (5 Min) + eine Atemübung (4-4-4-4, 3 Runden). Gesamt: ~15 Min Routine.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--amber);padding:13px 16px;display:grid;grid-template-columns:80px 1fr;gap:14px;">
+      <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--amber);">Woche 3</div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Tag 15–21</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">+ Frühstück & Journaling</div><div style="font-size:10px;line-height:1.7;color:var(--text-medium);">Wochen 1–2 beibehalten + bewusstes darmfreundliches Frühstück (sitzend, ohne Handy) + 3 Dankbarkeiten aufschreiben. Gesamt: ~25 Min.</div></div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);border-left:5px solid var(--forest);padding:13px 16px;display:grid;grid-template-columns:80px 1fr;gap:14px;">
+      <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);">Woche 4</div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Tag 22–30</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">+ Meditation & Verfeinern</div><div style="font-size:10px;line-height:1.7;color:var(--text-medium);">Volle 30-Min-Routine. 5 Min Darm-Meditation oder Visualisierung hinzufügen. Persönliche Routine nach dem verfeinern, was für dich am besten wirkt.</div></div>
+    </div>
+  </div>
+  <div style="background:var(--sage-light);border-radius:8px;padding:11px 14px;border:1px solid rgba(74,124,95,0.2);">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:4px;">Nach 30 Tagen</div>
+    <div style="font-size:10.5px;line-height:1.6;color:var(--text-medium);">Bewerte: Was hat Symptome reduziert? Was fühlt sich gut an? Passe an und mache weiter. Konsistenz über 66 Tage ist der wissenschaftliche Benchmark für stabile Gewohnheiten.</div>
+  </div>
+</div>
+
+
+<!-- ══ SEITE 33 – HÄUFIGE FEHLER ════════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7 · Aufbau</div>
+  <div class="page-title">Häufige Fehler bei Morgenroutinen</div>
+  <div class="page-intro">Diese Fehler machen die meisten Reizdarm-Betroffenen, wenn sie eine Morgenroutine aufbauen – und warum sie die Routine zum Scheitern bringen.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px;">
+    <div style="background:rgba(192,57,43,0.05);border-radius:10px;border:1px solid rgba(192,57,43,0.2);padding:13px 15px;border-top:3px solid #c0392b;">
+      <div style="font-size:13px;margin-bottom:6px;">❌</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Zu viel auf einmal starten</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Eine 60-Min-Routine am ersten Tag scheitert zu 90 %. Das Gehirn und der Körper brauchen Anpassungszeit. Starte immer mit dem kleinsten sinnvollen Schritt.</div>
+    </div>
+    <div style="background:rgba(192,57,43,0.05);border-radius:10px;border:1px solid rgba(192,57,43,0.2);padding:13px 15px;border-top:3px solid #c0392b;">
+      <div style="font-size:13px;margin-bottom:6px;">❌</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Perfektion statt Konsistenz</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">"Wenn ich nicht alles schaffe, zählt es nicht." Diese Denkweise ist der größte Routine-Killer. Auch 5 Minuten Atemübung zählen. Nie 2 Tage in Folge auslassen.</div>
+    </div>
+    <div style="background:rgba(243,156,18,0.05);border-radius:10px;border:1px solid rgba(243,156,18,0.2);padding:13px 15px;border-top:3px solid var(--amber);">
+      <div style="font-size:13px;margin-bottom:6px;">⚠️</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Handy als erstes aufgreifen</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Jede Nachricht, jede App, jede News aktiviert das Stresssystem. Dein Cortisol-Peak plus externe Stressoren = maximale Darmsensibilisierung in der kritischsten Phase.</div>
+    </div>
+    <div style="background:rgba(243,156,18,0.05);border-radius:10px;border:1px solid rgba(243,156,18,0.2);padding:13px 15px;border-top:3px solid var(--amber);">
+      <div style="font-size:13px;margin-bottom:6px;">⚠️</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Routine als Pflicht erleben</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Wenn sich die Routine wie eine Last anfühlt, ist sie falsch gestaltet. Jedes Element sollte sich machbar oder sogar angenehm anfühlen. Passe an, was sich stressig anfühlt.</div>
+    </div>
+    <div style="background:rgba(39,174,96,0.05);border-radius:10px;border:1px solid rgba(39,174,96,0.2);padding:13px 15px;border-top:3px solid var(--sage-dark);">
+      <div style="font-size:13px;margin-bottom:6px;">💡</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Keine Vorbereitung abends</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Eine gute Morgenroutine beginnt am Vorabend. Wasserglas bereitstellen, Matte ausrollen, Journal zurechtlegen. Abends 2 Min Vorbereitung = morgens 0 Hürden.</div>
+    </div>
+    <div style="background:rgba(39,174,96,0.05);border-radius:10px;border:1px solid rgba(39,174,96,0.2);padding:13px 15px;border-top:3px solid var(--sage-dark);">
+      <div style="font-size:13px;margin-bottom:6px;">💡</div>
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:4px;">Keinen Plan B haben</div>
+      <div style="font-size:10px;line-height:1.6;color:var(--text-medium);">Was tust du, wenn es ein schlechter Tag ist? Ein definierter "Minimal-Plan" (Seite 25) verhindert, dass du an schlechten Tagen alles aufgibst und den Schwung verlierst.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 34 – WENN DIE ROUTINE SCHEITERT ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Kapitel 7 · Aufbau</div>
+  <div class="page-title">Wenn die Routine scheitert – was dann?</div>
+  <div class="page-intro">Jede Routine scheitert zwischenzeitlich. Das ist kein Zeichen des Versagens – es ist Teil des Prozesses. Entscheidend ist, was danach passiert.</div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.2);padding:16px 18px;margin-bottom:14px;">
+    <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--forest);margin-bottom:10px;">Das "Nie zwei in Folge"-Prinzip</div>
+    <div style="font-size:11px;line-height:1.8;color:var(--text-body);">Einen Tag auslassen ist menschlich. Zwei Tage in Folge auslassen ist der Beginn des Aufgebens. Richte nicht "alle auslassen" – richte "gleich morgen wieder anfangen, egal wie klein." Selbst 2 Minuten Atemübung hält die Gewohnheit am Leben.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px;">
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:7px;">Selbstmitgefühl statt Selbstkritik</div>
+      <div style="font-size:10px;line-height:1.8;color:var(--text-medium);">Studien zeigen: Menschen, die sich nach einem Rückschlag Selbstmitgefühl entgegenbringen, machen danach signifikant schneller weiter als Menschen, die sich kritisieren. Sei so freundlich zu dir wie zu einer guten Freundin.</div>
+    </div>
+    <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:13px 15px;">
+      <div style="font-size:11px;font-weight:700;color:var(--forest);margin-bottom:7px;">Den Auslöser analysieren</div>
+      <div style="font-size:10px;line-height:1.8;color:var(--text-medium);">Was hat die Routine unterbrochen? Zu wenig Schlaf? Reise? Krankheit? Stress? Verstehe den Auslöser – nicht um dich zu schämen, sondern um einen Plan B für genau diese Situationen zu haben.</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:2px;">5-Satz-Reset nach einer Pause</div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;font-size:10.5px;line-height:1.7;color:var(--text-body);">1. "Ich habe meine Routine unterbrochen. Das ist ok."</div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;font-size:10.5px;line-height:1.7;color:var(--text-body);">2. "Es war aus einem bestimmten Grund – und das war verständlich."</div>
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:10px 13px;font-size:10.5px;line-height:1.7;color:var(--text-body);">3. "Morgen fange ich wieder an – auch wenn es nur 2 Minuten sind."</div>
+    <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.2);padding:10px 13px;font-size:10.5px;line-height:1.7;color:var(--forest);">4. "Mein Darm und mein Körper verdienen diese Investition."</div>
+    <div style="background:var(--sage-light);border-radius:8px;border:1px solid rgba(74,124,95,0.2);padding:10px 13px;font-size:10.5px;line-height:1.7;color:var(--forest);">5. "Ich bin nicht perfekt – ich bin konsequent. Das ist stärker."</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 35 – MORGENROUTINE CHECKLISTE ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Deine Vorlagen · Praxis</div>
+  <div class="page-title">Meine Morgenroutine – Tages-Checkliste</div>
+  <div class="page-intro" style="margin-bottom:10px;padding-bottom:9px;">Drucke diese Seite aus oder verwende sie digital. Hake ab, was du heute getan hast – nicht was du solltest, sondern was du geschafft hast.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div>
+      <div style="background:var(--forest);color:white;border-radius:8px 8px 0 0;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🌅 Aufwachen & Körper</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:12px 14px;">
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Knie zur Brust + 3 Atemzüge (im Bett)</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Kein Handy in den ersten 30 Min</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">300 ml warmes Wasser getrunken</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">5–10 Min Tageslicht bekommen</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Vagusnerv aktiviert (Gurgeln/Kalt)</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Darm-Yoga-Sequenz (5 Min)</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Atemübung gemacht (4-7-8 o. Box)</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--forest);color:white;border-radius:8px 8px 0 0;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">🧠 Mindset & Ernährung</div>
+      <div style="background:white;border-radius:0 0 8px 8px;border:1px solid var(--cream-border);border-top:none;padding:12px 14px;">
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Meditation oder Visualisierung (5 Min)</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">3 Dankbarkeiten aufgeschrieben</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Intention für den Tag gesetzt</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Darmfreundliches Frühstück</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Sitzend gegessen, kein Handy</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">5 Min Verdauungspause nach dem Essen</div></div>
+          <div class="check-row"><div class="check-box"></div><div style="font-size:10.5px;color:var(--text-body);">Kein Kaffee nüchtern</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="background:var(--sage-light);border-radius:8px;padding:11px 14px;border:1px solid rgba(74,124,95,0.18);">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Heutiger Darm-Status (1–10)</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.2;">Schmerzen: __/10 · Blähungen: __/10<br>Stuhlgang: Normal / Durchfall / Verstopfung<br>Energie: __/10 · Stimmung: __/10</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;padding:11px 14px;border:1px solid rgba(74,124,95,0.2);">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Was heute besonders gut war</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.2;">_________________________________<br>_________________________________</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 36 – 4-WOCHEN-AUFBAUPLAN VORLAGE ════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Deine Vorlagen · Planung</div>
+  <div class="page-title">4-Wochen-Aufbauplan Vorlage</div>
+  <div class="page-intro" style="margin-bottom:10px;padding-bottom:9px;">Trage jede Woche dein Ziel ein und hake am Ende der Woche ab, was du erreicht hast. Ehrlichkeit ist wichtiger als Perfektion.</div>
+  <table style="width:100%;border-collapse:collapse;font-size:9.5px;margin-bottom:12px;">
+    <thead>
+      <tr style="background:var(--forest);color:white;">
+        <th style="padding:7px 10px;text-align:left;font-weight:600;width:70px;">Woche</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Mein Fokus diese Woche</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;">Täglich erledigt</th>
+        <th style="padding:7px 10px;text-align:left;font-weight:600;width:100px;">Symptom-Trend</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:white;height:46px;"><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);font-weight:700;color:var(--forest);">Woche 1</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">_______________________________</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);font-size:9px;color:var(--text-muted);">Mo Di Mi Do Fr Sa So</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">↑ = / ↓</td></tr>
+      <tr style="background:var(--cream-dark);height:46px;"><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);font-weight:700;color:var(--forest);">Woche 2</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">_______________________________</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);font-size:9px;color:var(--text-muted);">Mo Di Mi Do Fr Sa So</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">↑ = / ↓</td></tr>
+      <tr style="background:white;height:46px;"><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);font-weight:700;color:var(--forest);">Woche 3</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">_______________________________</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);font-size:9px;color:var(--text-muted);">Mo Di Mi Do Fr Sa So</td><td style="padding:7px 10px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);font-size:9px;">↑ = / ↓</td></tr>
+      <tr style="background:var(--cream-dark);height:46px;"><td style="padding:7px 10px;font-weight:700;color:var(--forest);">Woche 4</td><td style="padding:7px 10px;color:var(--text-muted);font-size:9px;">_______________________________</td><td style="padding:7px 10px;font-size:9px;color:var(--text-muted);">Mo Di Mi Do Fr Sa So</td><td style="padding:7px 10px;color:var(--text-muted);font-size:9px;">↑ = / ↓</td></tr>
+    </tbody>
+  </table>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="background:var(--sage-light);border-radius:8px;padding:11px 14px;border:1px solid rgba(74,124,95,0.18);">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Was ich nach 30 Tagen anders mache</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.2;">_________________________________<br>_________________________________<br>_________________________________</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;padding:11px 14px;border:1px solid rgba(74,124,95,0.2);">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Größte Erkenntnis der 30 Tage</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.2;">_________________________________<br>_________________________________<br>_________________________________</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 37 – SYMPTOM-TRACKER MORGEN ════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Deine Vorlagen · Tracker</div>
+  <div class="page-title">Morgen-Symptom-Tracker</div>
+  <div class="page-intro" style="margin-bottom:10px;padding-bottom:9px;">Trage jeden Morgen kurz ein, wie du dich fühlst und was du gemacht hast. Muster werden sichtbar – oft erst nach 2–3 Wochen.</div>
+  <table style="width:100%;border-collapse:collapse;font-size:9px;">
+    <thead>
+      <tr style="background:var(--forest);color:white;">
+        <th style="padding:6px 8px;text-align:left;font-weight:600;width:55px;">Datum</th>
+        <th style="padding:6px 8px;text-align:center;font-weight:600;width:55px;">Schlaf (h)</th>
+        <th style="padding:6px 8px;text-align:center;font-weight:600;width:60px;">Bauch (1–5)</th>
+        <th style="padding:6px 8px;text-align:center;font-weight:600;width:60px;">Stuhlgang</th>
+        <th style="padding:6px 8px;text-align:center;font-weight:600;width:55px;">Stimmung</th>
+        <th style="padding:6px 8px;text-align:left;font-weight:600;">Routine ✓ / Was war anders?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:white;height:32px;"><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">__/__</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">_______________________</td></tr>
+      <tr style="background:var(--cream-dark);height:32px;"><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">__/__</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">_______________________</td></tr>
+      <tr style="background:white;height:32px;"><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">__/__</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">_______________________</td></tr>
+      <tr style="background:var(--cream-dark);height:32px;"><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">__/__</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">_______________________</td></tr>
+      <tr style="background:white;height:32px;"><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">__/__</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">_______________________</td></tr>
+      <tr style="background:var(--cream-dark);height:32px;"><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">__/__</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">_______________________</td></tr>
+      <tr style="background:white;height:32px;"><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">__/__</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;border-bottom:1px solid var(--cream-border);color:var(--text-muted);">_______________________</td></tr>
+      <tr style="background:var(--cream-dark);height:32px;"><td style="padding:5px 8px;color:var(--text-muted);">__/__</td><td style="padding:5px 8px;text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;text-align:center;color:var(--text-muted);">___</td><td style="padding:5px 8px;color:var(--text-muted);">_______________________</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:10px;background:var(--sage-light);border-radius:8px;padding:10px 14px;border:1px solid rgba(74,124,95,0.18);">
+    <div style="font-size:9px;font-weight:700;color:var(--forest);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px;">Bauchgefühl-Skala: 1 = keine Beschwerden · 3 = mittel · 5 = stark</div>
+    <div style="font-size:9px;color:var(--text-medium);">Stuhlgang-Kürzel: N = Normal · D = Durchfall · V = Verstopfung · G = Gemischt · K = Kein</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 38 – MEIN MORGEN-JOURNAL ════════════════════════ -->
+<div class="page content-page">
+  <div class="chapter-label">Deine Vorlagen · Journaling</div>
+  <div class="page-title">Mein Morgen-Journal</div>
+  <div class="page-intro" style="margin-bottom:10px;padding-bottom:9px;">Eine freie Journal-Seite für deine Gedanken, Beobachtungen und persönlichen Erkenntnisse – jeden Morgen ein leeres Blatt.</div>
+  <div style="background:var(--sage-light);border-radius:10px;border:1px solid rgba(74,124,95,0.18);padding:14px 16px;margin-bottom:12px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div><div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Heute fühlt sich mein Darm … an</div><div style="font-size:9px;line-height:2.3;color:var(--text-muted);">__________________<br>__________________<br>__________________</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">3 Dinge, für die ich dankbar bin</div><div style="font-size:9px;line-height:2.3;color:var(--text-muted);">1. ________________<br>2. ________________<br>3. ________________</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:5px;">Meine Intention heute</div><div style="font-size:9px;line-height:2.3;color:var(--text-muted);">__________________<br>__________________<br>__________________</div></div>
+    </div>
+  </div>
+  <div style="background:white;border-radius:10px;border:1px solid var(--cream-border);padding:14px 16px;margin-bottom:12px;">
+    <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:8px;">Freier Raum – schreibe alles, was dir durch den Kopf geht</div>
+    <div style="font-size:9px;color:var(--text-muted);line-height:2.6;">_______________________________________________________________________________________<br>_______________________________________________________________________________________<br>_______________________________________________________________________________________<br>_______________________________________________________________________________________<br>_______________________________________________________________________________________<br>_______________________________________________________________________________________<br>_______________________________________________________________________________________</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="background:white;border-radius:8px;border:1px solid var(--cream-border);padding:12px 14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Was ich heute für meinen Darm tue</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.3;">_________________________________<br>_________________________________<br>_________________________________</div>
+    </div>
+    <div style="background:var(--sage-light);border-radius:8px;padding:12px 14px;border:1px solid rgba(74,124,95,0.18);">
+      <div style="font-size:10px;font-weight:700;color:var(--forest);margin-bottom:6px;">Meine Affirmation heute</div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:2.3;">_________________________________<br>_________________________________<br>_________________________________</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEITE 39 – BRIEF AN MEINEN MORGEN ════════════════════ -->
+<div class="page content-page" style="background:var(--sage-light);">
+  <div style="max-width:580px;margin:0 auto;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-mid);margin-bottom:20px;">Persönliche Reflexion</div>
+    <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);line-height:1.3;margin-bottom:18px;">Brief an meinen<br>zukünftigen Morgen</div>
+    <div style="font-size:11.5px;line-height:1.9;color:var(--text-body);margin-bottom:20px;font-style:italic;">Lieber Morgen-Ich in 30 Tagen,</div>
+    <div style="background:rgba(90,58,122,0.06);border-radius:10px;border:1px solid rgba(74,124,95,0.15);padding:16px 18px;margin-bottom:16px;">
+      <div style="font-size:10.5px;color:var(--forest);font-weight:600;margin-bottom:10px;">Was ich mir für dich wünsche:</div>
+      <div style="font-size:9.5px;line-height:3;color:var(--text-muted);">_____________________________________________________________________________<br>_____________________________________________________________________________<br>_____________________________________________________________________________<br>_____________________________________________________________________________</div>
+    </div>
+    <div style="background:rgba(90,58,122,0.06);border-radius:10px;border:1px solid rgba(74,124,95,0.15);padding:16px 18px;margin-bottom:16px;">
+      <div style="font-size:10.5px;color:var(--forest);font-weight:600;margin-bottom:10px;">Was ich mir heute vornehme zu tun:</div>
+      <div style="font-size:9.5px;line-height:3;color:var(--text-muted);">_____________________________________________________________________________<br>_____________________________________________________________________________<br>_____________________________________________________________________________</div>
+    </div>
+    <div style="background:rgba(90,58,122,0.06);border-radius:10px;border:1px solid rgba(74,124,95,0.15);padding:16px 18px;">
+      <div style="font-size:10.5px;color:var(--forest);font-weight:600;margin-bottom:10px;">Was ich meinem Darm sagen möchte:</div>
+      <div style="font-size:9.5px;line-height:3;color:var(--text-muted);">_____________________________________________________________________________<br>_____________________________________________________________________________</div>
+    </div>
+    <div style="margin-top:18px;font-size:10px;color:var(--sage-mid);font-style:italic;">Mit Geduld und Zuversicht, _________________ (Datum)</div>
+  </div>
+</div>
+
+<!-- ══ SEITE 40 – CLOSING ════════════════════════════════════ -->
+<div class="page chapter-break" style="background:linear-gradient(155deg,#1e3a20 0%,#2c4a2e 50%,#3a5c2e 100%);">
+  <svg class="cover-deco" viewBox="0 0 794 1123" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="200" r="280" fill="rgba(255,255,255,0.025)"/><circle cx="700" cy="900" r="340" fill="rgba(255,255,255,0.02)"/><circle cx="750" cy="120" r="180" fill="rgba(255,255,255,0.015)"/></svg>
+  <div style="font-size:50px;margin-bottom:24px;position:relative;z-index:1;">🌅</div>
+  <div style="font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;position:relative;z-index:1;">vivoDarm · Reizdarm &amp; Morgenroutine</div>
+  <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:white;line-height:1.3;max-width:500px;text-align:center;margin-bottom:16px;position:relative;z-index:1;">Jeder Morgen ist<br><em style="font-style:italic;color:rgba(255,255,255,0.7);">ein neuer Anfang.</em></div>
+  <div style="width:60px;height:2px;background:rgba(255,255,255,0.25);margin:0 auto 20px;position:relative;z-index:1;"></div>
+  <div style="font-size:12px;color:rgba(255,255,255,0.6);max-width:420px;line-height:1.8;text-align:center;margin-bottom:32px;position:relative;z-index:1;">Du hast jetzt das Wissen und die Werkzeuge, um deinen Morgen so zu gestalten, dass dein Darm – und du – entspannt in den Tag starten. Kein perfekter Tag. Keine perfekte Routine. Nur ein konsequenter nächster Schritt.</div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:30px;">
+    <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);">Vagusnerv</div>
+    <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);">Cortisol</div>
+    <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);">Darm-Hirn-Achse</div>
+    <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,0.72);">Konsequenz</div>
+  </div>
+  <div style="position:absolute;bottom:40px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:2px;z-index:1;">vivoDarm</div>
+</div>
+
+
+<script>
+(function(KEY){
+  var n=0;
+  function gid(el){if(!el.dataset.iid)el.dataset.iid='i'+(n++);return el.dataset.iid;}
+
+  // 1. Table cells: empty, underscore-only, or symbol-only content
+  document.querySelectorAll('td').forEach(function(td){
+    if(td.children.length)return;
+    var t=td.innerText.trim();
+    var isEmpty=t===''||t===' ';
+    var isUnderscore=t.includes('_')&&!/[a-zA-Z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df]/.test(t);
+    var isSymbol=/^[\s\u2191\u2193=\/\u00b7]+$/.test(t)&&t.length>0;
+    if(isEmpty||isUnderscore||isSymbol){
+      td.contentEditable='true';
+      td.innerText='';
+      td.dataset.ph='\u2026';
+      gid(td);
+    }
+  });
+
+  // 2. Divs/p containing fill-in underscores (no real child elements)
+  document.querySelectorAll('div,p').forEach(function(el){
+    if(el.dataset.iid||el.getAttribute('contenteditable'))return;
+    var childEls=[].slice.call(el.children).filter(function(c){return c.tagName!=='BR';});
+    if(childEls.length)return;
+    var text=el.innerText.trim();
+    if(text.length<3||text.length>600)return;
+    if(!text.includes('__'))return;
+    el.contentEditable='true';
+    el.dataset.ph='Hier eingeben\u2026';
+    gid(el);
+    var ratio=(text.match(/_/g)||[]).length/Math.max(text.replace(/\n/g,'').length,1);
+    if(ratio>0.55)el.innerHTML='';
+  });
+
+  // 3. Checkboxes – click whole row to toggle
+  document.querySelectorAll('.check-row').forEach(function(row,i){
+    var cb=row.querySelector('.check-box');
+    if(!cb)return;
+    cb.dataset.iid='cb'+i;
+    row.addEventListener('click',function(){cb.classList.toggle('checked');save();});
+  });
+
+  // Save / Load
+  function save(){
+    var s={};
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      if(el.getAttribute('contenteditable'))s[el.dataset.iid]=el.innerText;
+      else s[el.dataset.iid]=el.classList.contains('checked')?'1':'';
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  }
+  function load(){
+    var s;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+    if(!s)return;
+    document.querySelectorAll('[data-iid]').forEach(function(el){
+      var v=s[el.dataset.iid];
+      if(!v)return;
+      if(el.getAttribute('contenteditable'))el.innerText=v;
+      else if(v==='1')el.classList.add('checked');
+    });
+  }
+
+  document.addEventListener('input',function(e){if(e.target.dataset.iid)save();});
+  document.addEventListener('keydown',function(e){
+    if(!document.activeElement.dataset.iid)return;
+    if(e.key==='Enter'&&document.activeElement.tagName==='TD')e.preventDefault();
+    if(e.key==='Tab'){
+      e.preventDefault();
+      var all=[].slice.call(document.querySelectorAll('[data-iid][contenteditable]'));
+      var next=all[all.indexOf(document.activeElement)+(e.shiftKey?-1:1)];
+      if(next)next.focus();
+    }
+  });
+  document.addEventListener('paste',function(e){
+    if(!e.target.dataset.iid)return;
+    e.preventDefault();
+    document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));
+  });
+
+  load();
+})('vd_morningroutine_v1');
+</script>
+</body>
+</html>

@@ -1,0 +1,3830 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reizdarm & Beruf – vivoDarm Ratgeber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── DESIGN TOKENS ─────────────────────────────── */
+:root {
+  --cream:        #f5f1eb;
+  --cream-dark:   #ece6da;
+  --cream-border: #ddd5c8;
+  --forest:       #1c3518;
+  --sage-bg:      #cdd9c8;
+  --sage-light:   #e4ede1;
+  --sage-mid:     #9eb99a;
+  --sage-dark:    #4e6b4a;
+  --sage-text:    #3a5236;
+  --sage-muted:   #7a9476;
+  --sage-deep:    #243f20;
+  --amber:        #b8772c;
+  --amber-light:  #f5e8d3;
+  --amber-dark:   #8a5820;
+  --text-dark:    #1a2818;
+  --text-body:    #2e2e2e;
+  --text-muted:   #666;
+  --border:       rgba(78,107,74,0.18);
+}
+
+/* ── RESET ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #d0cec8; font-family: 'Inter', sans-serif; }
+
+/* ── PAGE FRAME ────────────────────────────────── */
+.page {
+  width: 794px;
+  min-height: 1123px;
+  max-height: 1123px;
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto 32px;
+  background: var(--cream);
+}
+
+/* ── COVER PAGE ────────────────────────────────── */
+.cover {
+  background: var(--forest);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  overflow: hidden;
+}
+.cover-deco {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.cover-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 1123px;
+  padding: 56px 72px 52px;
+}
+.cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cover-brand-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--sage-mid);
+}
+.cover-brand-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sage-mid);
+}
+.cover-badge {
+  display: inline-block;
+  background: rgba(205,217,200,0.15);
+  border: 1px solid rgba(205,217,200,0.35);
+  color: var(--sage-mid);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.cover-title-amp {
+  color: var(--sage-mid);
+  font-style: italic;
+}
+.cover-subtitle {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(245,241,235,0.75);
+  line-height: 1.5;
+  max-width: 520px;
+  margin-bottom: 0;
+  letter-spacing: 0.3px;
+}
+.cover-divider {
+  width: 64px;
+  height: 2px;
+  background: var(--sage-mid);
+  margin: 28px 0;
+}
+.cover-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cover-chapter-item {
+  font-size: 12px;
+  color: rgba(245,241,235,0.55);
+  letter-spacing: 0.5px;
+}
+.cover-chapter-item span {
+  color: var(--sage-mid);
+  margin-right: 8px;
+  font-weight: 600;
+}
+.cover-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.cover-author {
+  font-size: 13px;
+  color: rgba(245,241,235,0.55);
+  letter-spacing: 1px;
+}
+.cover-author strong {
+  color: var(--sage-mid);
+  font-weight: 600;
+}
+.cover-edition {
+  font-size: 11px;
+  color: rgba(245,241,235,0.35);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── CHAPTER BREAK PAGES ───────────────────────── */
+.chapter-break {
+  background: var(--sage-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.chapter-break.light {
+  background: var(--sage-bg);
+}
+.chapter-break-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 160px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255,255,255,0.08);
+  position: absolute;
+  right: 56px;
+  bottom: 40px;
+  letter-spacing: -4px;
+  user-select: none;
+}
+.chapter-break.light .chapter-break-num {
+  color: rgba(78,107,74,0.15);
+}
+.chapter-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+}
+.chapter-break.light .chapter-label {
+  color: var(--sage-muted);
+}
+.chapter-break-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cream);
+  max-width: 560px;
+  margin-bottom: 28px;
+}
+.chapter-break.light .chapter-break-title {
+  color: var(--forest);
+}
+.chapter-break-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.65);
+  max-width: 480px;
+}
+.chapter-break.light .chapter-break-desc {
+  color: var(--sage-text);
+}
+.chapter-break-line {
+  width: 56px;
+  height: 3px;
+  background: var(--sage-mid);
+  margin-bottom: 28px;
+}
+.chapter-break.light .chapter-break-line {
+  background: var(--sage-dark);
+}
+.chapter-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 32px;
+  opacity: 0.7;
+}
+
+/* ── CONTENT PAGES ─────────────────────────────── */
+.content-page {
+  padding: 56px 60px;
+  display: flex;
+  flex-direction: column;
+  height: 1123px;
+  position: relative;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.page-chapter {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+}
+.page-brand {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+}
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+  margin-bottom: 10px;
+}
+.content-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--forest);
+  margin-bottom: 20px;
+}
+.content-title em {
+  font-style: italic;
+  color: var(--sage-dark);
+}
+.body-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+.body-text + .body-text {
+  margin-top: 12px;
+}
+
+/* ── STAT HIGHLIGHTS ───────────────────────────── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+.stat-box {
+  background: var(--sage-light);
+  border-radius: 8px;
+  padding: 18px 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--sage-text);
+  font-weight: 500;
+}
+
+/* ── CARDS & BOXES ─────────────────────────────── */
+.tip-card {
+  background: var(--sage-light);
+  border-left: 4px solid var(--sage-dark);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.tip-card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  margin-bottom: 5px;
+}
+.tip-card-text {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--sage-text);
+}
+
+.warning-card {
+  background: var(--amber-light);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.warning-card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--amber-dark);
+  margin-bottom: 5px;
+}
+.warning-card-text {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #5a3b12;
+}
+
+.insight-box {
+  background: var(--cream-dark);
+  border: 1px solid var(--cream-border);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 14px 0;
+}
+.insight-box-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+  margin-bottom: 6px;
+}
+.insight-box-text {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+/* ── PULL QUOTE ────────────────────────────────── */
+.pull-quote {
+  border-top: 2px solid var(--sage-dark);
+  border-bottom: 2px solid var(--sage-dark);
+  padding: 20px 24px;
+  margin: 22px 0;
+  position: relative;
+}
+.pull-quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--sage-text);
+  text-align: center;
+}
+.pull-quote-deco {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  line-height: 0.5;
+  color: var(--sage-mid);
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  opacity: 0.5;
+}
+
+/* ── TWO COLUMN ────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 16px 0;
+}
+.two-col-wide {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 18px;
+  margin: 16px 0;
+}
+
+/* ── LIST ITEMS ────────────────────────────────── */
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.item-block {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 18px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+}
+.item-icon {
+  width: 36px; height: 36px;
+  background: var(--sage-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.item-icon svg {
+  width: 18px; height: 18px;
+}
+.item-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 3px;
+  letter-spacing: 0.2px;
+}
+.item-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ── TRIGGER ITEMS (larger) ────────────────────── */
+.trigger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.trigger-item {
+  padding: 13px 18px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  border-left: 4px solid var(--sage-mid);
+}
+.trigger-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 2px;
+}
+.trigger-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ── AXIS DIAGRAM ──────────────────────────────── */
+.axis-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 20px 0;
+  padding: 24px 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--cream-border);
+}
+.axis-node {
+  text-align: center;
+  width: 120px;
+}
+.axis-circle {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: var(--sage-light);
+  border: 2px solid var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+}
+.axis-circle svg { width: 32px; height: 32px; }
+.axis-node-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 2px;
+}
+.axis-node-sub {
+  font-size: 10px;
+  color: var(--sage-muted);
+  line-height: 1.3;
+}
+.axis-arrow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+.axis-arrow-line {
+  width: 100%;
+  height: 2px;
+  background: var(--sage-mid);
+  position: relative;
+}
+.axis-arrow-label {
+  font-size: 10px;
+  color: var(--sage-muted);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── TOC ───────────────────────────────────────── */
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.toc-group {
+  margin-bottom: 6px;
+}
+.toc-chapter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0 10px;
+  border-bottom: 1px solid var(--cream-border);
+}
+.toc-chapter-num {
+  width: 32px; height: 32px;
+  background: var(--sage-dark);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+.toc-chapter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--forest);
+  flex: 1;
+}
+.toc-chapter-sub {
+  font-size: 11px;
+  color: var(--sage-muted);
+  margin-top: 1px;
+}
+.toc-dots {
+  flex: none;
+  border-bottom: 1.5px dotted var(--cream-border);
+  width: 40px;
+}
+.toc-page {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sage-muted);
+  min-width: 20px;
+  text-align: right;
+}
+.toc-bonus {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid rgba(184,119,44,0.2);
+}
+.toc-bonus-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--amber-dark);
+  margin-bottom: 4px;
+}
+.toc-bonus-items {
+  font-size: 12px;
+  color: #6b4a1a;
+  line-height: 1.7;
+}
+
+/* ── MEAL CARDS ────────────────────────────────── */
+.meal-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.meal-option {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--cream-border);
+  padding: 16px 14px;
+  text-align: center;
+}
+.meal-option-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.meal-option-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 5px;
+}
+.meal-option-desc {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.meal-option-tag {
+  display: inline-block;
+  margin-top: 7px;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* ── SNACK GRID ────────────────────────────────── */
+.snack-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.snack-card {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  padding: 13px 15px;
+}
+.snack-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.snack-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.snack-dot.green { background: var(--sage-dark); }
+.snack-dot.amber { background: var(--amber); }
+.snack-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest);
+}
+.snack-desc {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ── EXERCISE CARDS ────────────────────────────── */
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.exercise-card {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 14px;
+  align-items: flex-start;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--cream-border);
+  padding: 14px 18px;
+}
+.exercise-num {
+  width: 44px; height: 44px;
+  background: var(--sage-dark);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+.exercise-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 3px;
+}
+.exercise-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.exercise-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  background: var(--sage-light);
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* ── PROTOCOL / 5-DAY ──────────────────────────── */
+.day-block {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--cream-border);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.day-header {
+  background: var(--sage-dark);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.day-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.5px;
+}
+.day-theme {
+  font-size: 11px;
+  color: rgba(245,241,235,0.65);
+  font-style: italic;
+}
+.day-body {
+  padding: 12px 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.day-slot {
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: var(--cream);
+  border: 1px solid var(--cream-border);
+}
+.day-slot-time {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+  margin-bottom: 3px;
+}
+.day-slot-action {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1.4;
+}
+.day-slot-note {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* ── RECIPE CARD ───────────────────────────────── */
+.recipe-block {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--cream-border);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.recipe-header {
+  background: var(--sage-light);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.recipe-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.recipe-meta {
+  display: flex;
+  gap: 12px;
+}
+.recipe-meta-item {
+  text-align: center;
+}
+.recipe-meta-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  display: block;
+}
+.recipe-meta-key {
+  font-size: 10px;
+  color: var(--sage-muted);
+}
+.recipe-body {
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.recipe-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+  margin-bottom: 7px;
+}
+.recipe-ingredients li,
+.recipe-steps li {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-body);
+  padding: 2px 0;
+  padding-left: 14px;
+  position: relative;
+}
+.recipe-ingredients li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--sage-mid);
+  font-size: 10px;
+}
+.recipe-steps { list-style: decimal; padding-left: 16px; }
+.recipe-steps li::marker {
+  color: var(--sage-dark);
+  font-weight: 700;
+  font-size: 12px;
+}
+.recipe-tag {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--amber-light);
+  color: var(--amber-dark);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+/* ── COMMUNICATION / SCRIPT ────────────────────── */
+.script-block {
+  background: var(--cream-dark);
+  border-radius: 10px;
+  border: 1px solid var(--cream-border);
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+.script-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+  margin-bottom: 8px;
+}
+.script-text {
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--text-body);
+  border-left: 3px solid var(--sage-mid);
+  padding-left: 14px;
+}
+
+/* ── CLOSING PAGE ──────────────────────────────── */
+.closing-page {
+  background: var(--forest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 72px;
+  text-align: center;
+}
+.closing-icon {
+  width: 56px; height: 56px;
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+.closing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+.closing-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(245,241,235,0.7);
+  max-width: 500px;
+  margin-bottom: 16px;
+}
+.closing-handle {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--sage-mid);
+  margin: 20px 0;
+}
+.closing-divider {
+  width: 56px; height: 2px;
+  background: rgba(255,255,255,0.15);
+  margin: 20px auto;
+}
+.closing-hint {
+  font-size: 11px;
+  color: rgba(245,241,235,0.4);
+  letter-spacing: 1px;
+}
+.closing-disclaimer {
+  margin-top: 24px;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  max-width: 500px;
+}
+.closing-disclaimer-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,241,235,0.4);
+  margin-bottom: 5px;
+}
+.closing-disclaimer-text {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(245,241,235,0.4);
+}
+
+/* ── INTRO PAGE ────────────────────────────────── */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.intro-item {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.intro-num {
+  width: 28px; height: 28px;
+  background: var(--sage-dark);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.intro-item-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 3px;
+}
+.intro-item-desc {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ── VORWORT ───────────────────────────────────── */
+.vorwort-page {
+  background: var(--sage-bg);
+}
+.vorwort-content {
+  padding: 56px 60px;
+  height: 1123px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.vorwort-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--forest);
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(78,107,74,0.25);
+}
+.vorwort-text {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--sage-text);
+  margin-bottom: 16px;
+}
+.vorwort-signature {
+  margin-top: 24px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--sage-dark);
+}
+.vorwort-name {
+  font-size: 12px;
+  color: var(--sage-muted);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ── PROTOCOL OVERVIEW TABLE ───────────────────── */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.overview-col {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  overflow: hidden;
+}
+.overview-col-head {
+  background: var(--sage-dark);
+  padding: 8px 10px;
+  text-align: center;
+}
+.overview-col-head-day {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cream);
+}
+.overview-col-head-focus {
+  font-size: 9px;
+  color: rgba(245,241,235,0.6);
+  margin-top: 2px;
+  font-style: italic;
+}
+.overview-col-body {
+  padding: 8px 10px;
+}
+.overview-time-slot {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--cream-border);
+}
+.overview-time-slot:last-child { border-bottom: none; }
+.overview-time {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--sage-muted);
+  text-transform: uppercase;
+}
+.overview-action {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-body);
+  line-height: 1.35;
+  margin-top: 1px;
+}
+
+/* ── NOTFALL / EMERGENCY ───────────────────────── */
+.emergency-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.emergency-card {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--cream-border);
+  padding: 16px 18px;
+}
+.emergency-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.emergency-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--sage-dark);
+  flex-shrink: 0;
+}
+.emergency-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+}
+.emergency-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.emergency-step {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding-left: 12px;
+  position: relative;
+}
+.emergency-step::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--sage-mid);
+  font-size: 11px;
+}
+
+/* ── DRAWER LIST ───────────────────────────────── */
+.drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+.drawer-item {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  padding: 12px 14px;
+  text-align: center;
+}
+.drawer-icon {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.drawer-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 3px;
+}
+.drawer-note {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── IBS TYPE CARDS ───────────────────────────── */
+.type-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 14px 0; }
+.type-card { background: white; border-radius: 10px; border: 1px solid var(--cream-border); padding: 14px; }
+.type-badge { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; display: inline-block; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; }
+.type-title { font-size: 13px; font-weight: 700; color: var(--forest); margin-bottom: 5px; }
+.type-list { font-size: 11px; line-height: 1.65; color: var(--text-muted); }
+.type-strategy { font-size: 11px; line-height: 1.55; color: var(--sage-text); border-top: 1px solid var(--cream-border); padding-top: 8px; margin-top: 8px; }
+/* ── FODMAP TABLE ──────────────────────────────── */
+.fodmap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+.fodmap-col { background: white; border-radius: 10px; border: 1px solid var(--cream-border); overflow: hidden; }
+.fodmap-head { padding: 10px 14px; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.fodmap-head.ok { background: var(--sage-light); color: var(--sage-dark); }
+.fodmap-head.avoid { background: var(--amber-light); color: var(--amber-dark); }
+.fodmap-body { padding: 8px 14px; }
+.fodmap-row { font-size: 12px; line-height: 1.75; color: var(--text-body); border-bottom: 1px solid var(--cream-border); padding: 3px 0; }
+.fodmap-row:last-child { border-bottom: none; }
+.fodmap-row strong { color: var(--forest); font-weight: 600; }
+/* ── SUPPLEMENT CARDS ──────────────────────────── */
+.supp-card { background: white; border-radius: 8px; border: 1px solid var(--cream-border); padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-bottom: 8px; }
+.supp-name { font-size: 13px; font-weight: 700; color: var(--forest); margin-bottom: 2px; }
+.supp-desc { font-size: 11px; line-height: 1.5; color: var(--text-muted); }
+.supp-badge { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 10px; white-space: nowrap; }
+.supp-badge.high { background: var(--sage-light); color: var(--sage-dark); }
+.supp-badge.med { background: var(--cream-dark); color: var(--sage-muted); }
+.supp-badge.amber { background: var(--amber-light); color: var(--amber-dark); }
+/* ── 30-DAY WEEK CARDS ─────────────────────────── */
+.weeks-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin: 14px 0; }
+.week-box { background: white; border-radius: 8px; border: 1px solid var(--cream-border); overflow: hidden; }
+.week-head-block { background: var(--sage-dark); padding: 8px 12px; }
+.week-head-num { font-size: 11px; font-weight: 700; color: var(--cream); }
+.week-head-theme { font-size: 10px; color: rgba(245,241,235,0.65); font-style: italic; margin-top: 1px; }
+.week-body { padding: 10px 12px; }
+.week-focus { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sage-muted); margin-bottom: 5px; }
+.week-actions { font-size: 11px; line-height: 1.7; color: var(--text-body); }
+/* ── STRETCH CARDS ─────────────────────────────── */
+.stretch-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.stretch-card { display: grid; grid-template-columns: 44px 1fr; gap: 14px; background: white; border-radius: 8px; border: 1px solid var(--cream-border); padding: 12px 16px; align-items: flex-start; }
+.stretch-num { width: 44px; height: 44px; background: var(--sage-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.stretch-title { font-size: 13px; font-weight: 700; color: var(--forest); margin-bottom: 2px; }
+.stretch-how { font-size: 11px; line-height: 1.55; color: var(--text-muted); }
+.stretch-benefit { font-size: 11px; color: var(--sage-dark); font-weight: 600; margin-top: 3px; }
+/* ── RESOURCE CARDS ────────────────────────────── */
+.resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.resource-card { background: white; border-radius: 8px; border: 1px solid var(--cream-border); padding: 14px 16px; }
+.resource-type { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage-muted); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--cream-border); }
+.resource-item { font-size: 12px; line-height: 1.75; color: var(--text-body); }
+.resource-item strong { color: var(--forest); }
+/* ── SHOPPING LIST ─────────────────────────────── */
+.shopping-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.shopping-cat { background: white; border-radius: 8px; border: 1px solid var(--cream-border); padding: 13px 16px; }
+.shopping-cat-head { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage-muted); margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid var(--cream-border); }
+.shopping-item { font-size: 12px; line-height: 1.8; color: var(--text-body); display: flex; align-items: center; gap: 6px; }
+.shopping-check { width: 13px; height: 13px; border: 1.5px solid var(--sage-mid); border-radius: 3px; flex-shrink: 0; }
+/* ── TRACKER TEMPLATE ──────────────────────────── */
+.tracker-wrap { margin: 12px 0; }
+.tracker-table { width: 100%; border-collapse: separate; border-spacing: 4px; }
+.tracker-table th { background: var(--sage-dark); color: var(--cream); font-size: 10px; font-weight: 600; letter-spacing: 0.5px; padding: 7px 6px; border-radius: 4px; text-align: left; white-space: nowrap; }
+.tracker-table td { background: white; border: 1px solid var(--cream-border); border-radius: 4px; padding: 5px 6px; font-size: 10px; color: var(--text-muted); height: 30px; vertical-align: top; }
+.tracker-table tr.ex td { background: var(--sage-light); color: var(--sage-text); font-size: 10px; font-style: italic; }
+/* ── MISTAKE ROWS ──────────────────────────────── */
+.mistake-block { display: flex; flex-direction: column; gap: 9px; margin: 12px 0; }
+.mistake-row { background: white; border-radius: 8px; border: 1px solid var(--cream-border); border-left: 4px solid var(--amber); padding: 12px 16px; }
+.mistake-row-title { font-size: 13px; font-weight: 700; color: var(--forest); margin-bottom: 2px; }
+.mistake-row-desc { font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+.mistake-row-fix { font-size: 11px; color: var(--sage-dark); font-weight: 600; margin-top: 4px; }
+
+/* ── PRINT ─────────────────────────────────────── */
+/* ── TRIGGER PROTOKOLL INTERACTIVE ──────────────── */
+.tp-toolbar { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+.tp-btn { background: var(--forest); color: white; border: none; border-radius: 6px; padding: 5px 12px; font-size: 10px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; letter-spacing: 0.3px; }
+.tp-btn:hover { background: var(--sage-dark); }
+.tp-btn-ghost { background: white; color: var(--text-body); border: 1px solid var(--cream-border); }
+.tp-btn-ghost:hover { background: var(--cream-dark); border-color: var(--sage-mid); }
+.tp-btn-danger { background: white; color: #c0392b; border: 1px solid #e8b0aa; }
+.tp-btn-danger:hover { background: #fdf0ee; }
+.tracker-table td[contenteditable] { cursor: text; transition: background 0.15s; }
+.tracker-table td[contenteditable]:focus { background: var(--sage-light) !important; border-color: var(--sage-mid) !important; outline: none; box-shadow: 0 0 0 2px rgba(74,124,95,0.15); }
+.tracker-table td[contenteditable]:empty::before { content: attr(data-ph); color: #ddd; font-style: italic; pointer-events: none; }
+.tp-low  { background: #eaf7ee !important; color: #2a6a3a !important; font-weight: 600; }
+.tp-mid  { background: #fdf7e3 !important; color: #7a5a10 !important; font-weight: 600; }
+.tp-high { background: #fdf0ee !important; color: #8a2a2a !important; font-weight: 600; }
+.tp-ok   { background: #eaf7ee !important; color: #2a6a3a !important; font-weight: 600; }
+.tp-warn { background: #fdf0ee !important; color: #8a2a2a !important; font-weight: 600; }
+.tp-save-hint { font-size: 9px; color: var(--sage-mid); margin-left: auto; align-self: center; opacity: 0; transition: opacity 0.3s; }
+.tp-save-hint.show { opacity: 1; }
+
+@media print {
+  body { background: white; }
+  .page {
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .tp-toolbar { display: none !important; }
+  .tracker-table td[contenteditable]:empty::before { content: ''; }
+  @page { size: A4; margin: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 1 – COVER
+═══════════════════════════════════════════════════════ -->
+<div class="page cover">
+  <!-- Decorative SVG background -->
+  <svg class="cover-deco" viewBox="0 0 794 1123" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Large organic leaf shapes -->
+    <ellipse cx="680" cy="220" rx="180" ry="260" transform="rotate(-30 680 220)" fill="rgba(78,107,74,0.12)"/>
+    <ellipse cx="700" cy="180" rx="120" ry="200" transform="rotate(-20 700 180)" fill="rgba(78,107,74,0.10)"/>
+    <ellipse cx="160" cy="900" rx="140" ry="200" transform="rotate(20 160 900)" fill="rgba(78,107,74,0.10)"/>
+    <ellipse cx="120" cy="950" rx="90" ry="160" transform="rotate(10 120 950)" fill="rgba(78,107,74,0.08)"/>
+    <!-- Small leaf accents -->
+    <circle cx="550" cy="520" r="3" fill="rgba(158,185,154,0.25)"/>
+    <circle cx="580" cy="540" r="2" fill="rgba(158,185,154,0.18)"/>
+    <circle cx="200" cy="300" r="2" fill="rgba(158,185,154,0.2)"/>
+    <!-- Horizontal line decoration -->
+    <line x1="72" y1="920" x2="220" y2="920" stroke="rgba(158,185,154,0.2)" stroke-width="1"/>
+    <line x1="574" y1="200" x2="722" y2="200" stroke="rgba(158,185,154,0.15)" stroke-width="1"/>
+  </svg>
+
+  <div class="cover-inner">
+    <!-- Top brand -->
+    <div class="cover-brand">
+      <div class="cover-brand-dot"></div>
+      <div class="cover-brand-name">vivoDarm · Ratgeber</div>
+    </div>
+
+    <!-- Main content block -->
+    <div>
+      <div class="cover-badge">Praxisratgeber</div>
+      <div class="cover-title">Reizdarm<br><span class="cover-title-amp">&amp;</span><br>Beruf</div>
+      <div class="cover-divider"></div>
+      <div class="cover-subtitle">Dein persönlicher Leitfaden für schmerzfreie, produktive Arbeitstage – mit konkreten Strategien für Ernährung, Stressmanagement und Notfallplan.</div>
+      <div style="margin-top: 32px;" class="cover-chapters">
+        <div class="cover-chapter-item"><span>01</span> Die Stress-Darm-Achse verstehen</div>
+        <div class="cover-chapter-item"><span>02</span> Ernährung im Büroalltag meistern</div>
+        <div class="cover-chapter-item"><span>03</span> Bewegung &amp; Pausen strategisch nutzen</div>
+        <div class="cover-chapter-item"><span>04</span> Stressmanagement am Arbeitsplatz</div>
+        <div class="cover-chapter-item"><span>05</span> Dein Notfallplan &amp; Supplementierung</div>
+        <div class="cover-chapter-item"><span>06</span> Kommunikation mit Kollegen &amp; Chef</div>
+        <div class="cover-chapter-item"><span>07</span> Das 5-Tage-Büroprotokoll</div>
+        <div class="cover-chapter-item"><span>+</span> Trigger-Protokoll, Rezepte &amp; Ressourcen</div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="cover-bottom">
+      <div class="cover-author">Von <strong>vivoDarm</strong> · Darmgesundheit im Alltag</div>
+      <div class="cover-edition">Erste Ausgabe · 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 2 – ÜBER DIESEN RATGEBER
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Über diesen Ratgeber</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Einführung</div>
+  <div class="content-title">Was dich <em>erwartet</em></div>
+
+  <p class="body-text">
+    Reizdarm macht keinen Urlaub – auch nicht während der Arbeit. Bauchschmerzen im Meeting, Blähungen am Schreibtisch, die Angst vor dem nächsten Kunden-Lunch: Für viele Menschen mit Reizdarm ist das Büroleben eine tägliche Herausforderung, über die kaum jemand offen spricht.
+  </p>
+  <p class="body-text" style="margin-top: 10px; margin-bottom: 18px;">
+    Dieser Ratgeber füllt diese Lücke. Du bekommst keine allgemeinen Tipps aus dem Internet – sondern ein durchdachtes System, das du direkt in deinen Arbeitsalltag integrieren kannst.
+  </p>
+
+  <div class="intro-grid">
+    <div class="intro-item">
+      <div class="intro-num">01</div>
+      <div>
+        <div class="intro-item-title">Verstehen, nicht raten</div>
+        <div class="intro-item-desc">Du lernst, warum Bürostress deinen Darm direkt angreift – mit dem nötigen Hintergrundwissen, um kluge Entscheidungen zu treffen.</div>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-num">02</div>
+      <div>
+        <div class="intro-item-title">Essen im Büroalltag</div>
+        <div class="intro-item-desc">Von Frühstücksroutine bis Kantine-Survival: konkrete Mahlzeiten, Snacks und Getränke, die deinen Darm schützen.</div>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-num">03</div>
+      <div>
+        <div class="intro-item-title">Bewegung &amp; Stressschutz</div>
+        <div class="intro-item-desc">Micro-Pausen, Vagus-Übungen am Schreibtisch und diskrete Atemtechniken – für mehr Ruhe mitten im Arbeitsalltag.</div>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-num">04</div>
+      <div>
+        <div class="intro-item-title">Notfallplan &amp; Kommunikation</div>
+        <div class="intro-item-desc">Was tun, wenn ein Schub kommt? Wie redest du mit Kollegen und Chef? Klare Strategien für schwierige Situationen.</div>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-num">05</div>
+      <div>
+        <div class="intro-item-title">Das 5-Tage-Protokoll</div>
+        <div class="intro-item-desc">Ein fertiger Wochenplan, den du sofort übernehmen kannst – strukturiert, realistisch und auf Büroalltag zugeschnitten.</div>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-num">06</div>
+      <div>
+        <div class="intro-item-title">Bonus: Rezepte &amp; Meal Prep</div>
+        <div class="intro-item-desc">Drei schnelle Rezepte, die du abends vorbereiten und morgens mitnehmen kannst – darmfreundlich und bürotauglich.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">So nutzt du diesen Ratgeber</div>
+    <div class="tip-card-text">Lies Kapitel 1 und 2 zuerst vollständig durch – sie bilden die Grundlage. Danach kannst du mit dem 5-Tage-Protokoll (Kapitel 7) sofort starten und die anderen Kapitel als Nachschlagewerk nutzen.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 3 – INHALTSVERZEICHNIS
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Inhaltsverzeichnis</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Übersicht</div>
+  <div class="content-title">Inhalt</div>
+
+  <div class="toc-list">
+    <div class="toc-group">
+      <div class="toc-chapter">
+        <div class="toc-chapter-num">01</div>
+        <div>
+          <div class="toc-chapter-title">Die Stress-Darm-Achse</div>
+          <div class="toc-chapter-sub">Warum Bürostress direkt in den Bauch geht</div>
+        </div>
+        <div class="toc-dots"></div>
+        <div class="toc-page">6</div>
+      </div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-chapter">
+        <div class="toc-chapter-num">02</div>
+        <div>
+          <div class="toc-chapter-title">Ernährung im Büroalltag</div>
+          <div class="toc-chapter-sub">Frühstück, Kantine, Snacks &amp; Getränke</div>
+        </div>
+        <div class="toc-dots"></div>
+        <div class="toc-page">9</div>
+      </div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-chapter">
+        <div class="toc-chapter-num">03</div>
+        <div>
+          <div class="toc-chapter-title">Bewegung &amp; Pausen</div>
+          <div class="toc-chapter-sub">Micro-Bewegung und aktive Erholung</div>
+        </div>
+        <div class="toc-dots"></div>
+        <div class="toc-page">13</div>
+      </div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-chapter">
+        <div class="toc-chapter-num">04</div>
+        <div>
+          <div class="toc-chapter-title">Stressmanagement im Büro</div>
+          <div class="toc-chapter-sub">Vagus-Aktivierung, Atemtechniken &amp; mentale Werkzeuge</div>
+        </div>
+        <div class="toc-dots"></div>
+        <div class="toc-page">15</div>
+      </div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-chapter">
+        <div class="toc-chapter-num">05</div>
+        <div>
+          <div class="toc-chapter-title">Dein Notfallplan</div>
+          <div class="toc-chapter-sub">Vorbereitung &amp; Sofortmaßnahmen bei einem Schub</div>
+        </div>
+        <div class="toc-dots"></div>
+        <div class="toc-page">17</div>
+      </div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-chapter">
+        <div class="toc-chapter-num">06</div>
+        <div>
+          <div class="toc-chapter-title">Kommunikation</div>
+          <div class="toc-chapter-sub">Mit Kollegen, Chef und HR sprechen</div>
+        </div>
+        <div class="toc-dots"></div>
+        <div class="toc-page">19</div>
+      </div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-chapter">
+        <div class="toc-chapter-num">07</div>
+        <div>
+          <div class="toc-chapter-title">Das 5-Tage-Büroprotokoll</div>
+          <div class="toc-chapter-sub">Dein fertiger Wochenplan</div>
+        </div>
+        <div class="toc-dots"></div>
+        <div class="toc-page">21</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toc-bonus">
+    <div class="toc-bonus-label">Vertiefung &amp; Bonus</div>
+    <div class="toc-bonus-items">
+      Häufige Fehler &amp; Missverständnisse · Professionelle Unterstützung finden · Trigger-Protokoll-Vorlage ·
+      5 Meal-Prep-Rezepte für unterwegs · Vollständige Einkaufsliste · Weiterführende Ressourcen &amp; Empfehlungen
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 4 – VORWORT
+═══════════════════════════════════════════════════════ -->
+<div class="page vorwort-page">
+  <div class="vorwort-content">
+    <div class="section-label" style="color: var(--sage-dark); margin-bottom: 14px;">Vorwort</div>
+    <div class="vorwort-quote">
+      „Ich kann so nicht mehr arbeiten" – dieser Gedanke kennt jeder, der mit Reizdarm im Büro sitzt. Dieser Ratgeber ist die Antwort darauf.
+    </div>
+    <p class="vorwort-text">
+      Reizdarm im Büroalltag ist kein Nischenthema. Schätzungsweise jede fünfte Person in Deutschland leidet unter Reizdarmsyndrom – und der Großteil von ihnen sitzt täglich an einem Schreibtisch. Doch während es unzählige Ratgeber zu Ernährung und Reizdarm gibt, wird der Bürokontext fast vollständig ignoriert.
+    </p>
+    <p class="vorwort-text">
+      Dabei ist er entscheidend: Stress durch Deadlines, stundenlanges Sitzen, Kantinenessen ohne Kontrolle, Meetings in denen man nicht einfach die Toilette aufsuchen kann – das alles trifft den Darm auf eine sehr spezifische Art und Weise, die besondere Strategien verlangt.
+    </p>
+    <p class="vorwort-text">
+      Dieser Ratgeber ist aus echten Erfahrungen entstanden. Die Strategien hier basieren auf dem aktuellen Stand der Darm-Hirn-Forschung und wurden so aufbereitet, dass du sie direkt im Arbeitsalltag umsetzen kannst – ohne große Vorbereitung, ohne Blicke von Kollegen, ohne dein Leben auf den Kopf zu stellen.
+    </p>
+    <p class="vorwort-text">
+      Du wirst lernen, deinen Darm zu verstehen, ihn zu schützen und – wenn er sich trotzdem meldet – souverän damit umzugehen. Bereit?
+    </p>
+    <div class="vorwort-signature">Dein vivoDarm-Team</div>
+    <div class="vorwort-name">vivoDarm · Reizdarm verstehen, Alltag zurückgewinnen</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 5 – CHAPTER BREAK 01
+═══════════════════════════════════════════════════════ -->
+<div class="page chapter-break">
+  <!-- Decorative number background -->
+  <div class="chapter-break-num">01</div>
+
+  <!-- Chapter icon: brain + gut -->
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 14C20 14 14 16 14 24C14 32 20 34 20 34" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M44 14C44 14 50 16 50 24C50 32 44 34 44 34" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20 34C20 34 26 40 32 40C38 40 44 34 44 34" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M28 40C28 40 24 44 24 50C24 53 27 54 32 54C37 54 40 53 40 50C40 44 36 40 36 40" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20 14C23 10 29 8 32 8C35 8 41 10 44 14" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="2" fill="rgba(205,217,200,0.4)"/>
+  </svg>
+
+  <div class="chapter-label">Kapitel 01</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Die Stress-Darm-Achse verstehen</div>
+  <div class="chapter-break-desc">
+    Dein Darm ist kein eigenständiges Organ – er ist direkt mit deinem Gehirn vernetzt. In diesem Kapitel erfährst du, warum Bürostress so effektiv deinen Darm aus dem Gleichgewicht bringt und welche biologischen Mechanismen dahinterstecken.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 6 – DIE STRESS-DARM-ACHSE
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 01 · Die Stress-Darm-Achse</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Der Mechanismus</div>
+  <div class="content-title">Wenn der Kopf mit dem<br>Bauch <em>spricht</em></div>
+
+  <p class="body-text">
+    Dein Darm enthält rund <strong>100 Millionen Nervenzellen</strong> – mehr als Rückenmark und peripheres Nervensystem zusammen. Kein Zufall, dass Gastroenterologen ihn das „zweite Gehirn" nennen. Diese Nervenzellen kommunizieren bidirektional mit dem Kopfhirn über den Vagusnerv – in beide Richtungen, in Echtzeit.
+  </p>
+
+  <div class="stat-row" style="margin: 16px 0;">
+    <div class="stat-box">
+      <div class="stat-number">20%</div>
+      <div class="stat-label">der Bevölkerung leidet an Reizdarmsyndrom</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">70%</div>
+      <div class="stat-label">berichten stressbedingte Verschlimmerung</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">90%</div>
+      <div class="stat-label">aller Serotonin-Produktion findet im Darm statt</div>
+    </div>
+  </div>
+
+  <!-- Axis diagram -->
+  <div class="axis-diagram">
+    <div class="axis-node">
+      <div class="axis-circle">
+        <svg viewBox="0 0 32 32" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="16" cy="12" r="6"/>
+          <path d="M10 12C8 14 8 18 10 20"/>
+          <path d="M22 12C24 14 24 18 22 20"/>
+          <path d="M13 20C13 24 16 26 16 26C16 26 19 24 19 20"/>
+        </svg>
+      </div>
+      <div class="axis-node-title">Gehirn</div>
+      <div class="axis-node-sub">Kortisol-<br>Ausschüttung</div>
+    </div>
+    <div class="axis-arrow">
+      <div class="axis-arrow-label">Vagusnerv</div>
+      <div class="axis-arrow-line"></div>
+      <div class="axis-arrow-label">bidirektional</div>
+    </div>
+    <div class="axis-node">
+      <div class="axis-circle">
+        <svg viewBox="0 0 32 32" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round">
+          <path d="M8 16C8 12 11 9 14 10C14 7 18 6 20 9C23 8 26 11 25 14C27 16 26 20 23 21C22 25 18 26 16 24C14 26 10 25 9 21C6 20 6 17 8 16Z"/>
+        </svg>
+      </div>
+      <div class="axis-node-title">Darm</div>
+      <div class="axis-node-sub">Motilität &amp;<br>Entzündung</div>
+    </div>
+  </div>
+
+  <p class="body-text" style="margin-top: 8px;">
+    Wenn dein Gehirn Stress wahrnimmt, schüttet die Nebenniere <strong>Kortisol</strong> aus. Kortisol erhöht die Darmdurchlässigkeit, verändert die Darmmotilität und verschiebt die Zusammensetzung des Mikrobioms – innerhalb von Minuten. Bei Menschen mit Reizdarm reagiert diese Achse sensitiver und früher als beim Durchschnitt.
+  </p>
+
+  <div class="insight-box" style="margin-top: 12px;">
+    <div class="insight-box-label">Wissenschaftlicher Hintergrund</div>
+    <div class="insight-box-text">Kortisol hemmt die Aktivität des Parasympathikus (Vagusnerv) und aktiviert den Sympathikus. Das führt zu verlangsamter oder beschleunigter Darmbewegung, erhöhter Schmerzwahrnehmung im Darm und veränderter Schleimhautbarriere. Beim Reizdarmsyndrom ist diese viszerale Hypersensitivität messbar erhöht.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 7 – BÜROSTRESS & AUSLÖSER
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 01 · Die Stress-Darm-Achse</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Typische Auslöser</div>
+  <div class="content-title">Was im Büroalltag<br><em>deinen Darm</em> stresst</div>
+
+  <p class="body-text" style="margin-bottom: 16px;">
+    Nicht jeder Stress ist gleich. Bürostress hat spezifische Eigenschaften, die ihn für den Reizdarm besonders problematisch machen: Er ist chronisch, schwer kontrollierbar und sozial. Das ist eine schlechte Kombination.
+  </p>
+
+  <div class="trigger-list">
+    <div class="trigger-item">
+      <div class="trigger-title">Chronischer Niedrigschwellistress durch Deadlines &amp; Erwartungsdruck</div>
+      <div class="trigger-desc">Nicht der akute Stress ist das Problem – sondern der dauernde Hintergrundrauschen. Kortisol bleibt chronisch erhöht, der Parasympathikus bekommt nie eine Erholungsphase. Genau das destabilisiert das Darmmikrobiom langfristig.</div>
+    </div>
+    <div class="trigger-item">
+      <div class="trigger-title">Soziale Angst vor Situationen ohne Rückzugsmöglichkeit</div>
+      <div class="trigger-desc">Meetings, Präsentationen, Zugfahrten zur Arbeit: Die Angst, keinen Zugang zur Toilette zu haben, löst einen eigenen Stresskreislauf aus – und macht die Symptome wahrscheinlicher. Ein klassisches Paradox des Reizdarms.</div>
+    </div>
+    <div class="trigger-item">
+      <div class="trigger-title">Unregelmäßige Esszeiten durch Meetings und Arbeitsdruck</div>
+      <div class="trigger-desc">Der Darm ist ein Gewohnheitstier. Wer unregelmäßig isst, bringt seinen zirkadianen Rhythmus durcheinander. Die Folge: schlechtere Verdauung, schwächere Schleimhautbarriere und mehr Symptome.</div>
+    </div>
+    <div class="trigger-item">
+      <div class="trigger-title">Bewegungsmangel durch stundenlanges Sitzen</div>
+      <div class="trigger-desc">Sitzen verlangsamt die Darmbewegung messbar. Wer 8 Stunden sitzt, reduziert seine Darmtransitzeit um bis zu 40%. Das begünstigt Blähungen, Völlegefühl und Stuhlunregelmäßigkeiten.</div>
+    </div>
+    <div class="trigger-item">
+      <div class="trigger-title">Mangelnde Kontrolle über das Essen (Kantine, Geschäftsessen)</div>
+      <div class="trigger-desc">In der Kantine, beim Kunden-Lunch oder auf Dienstreise ist es kaum möglich, FODMAP-arme Mahlzeiten zu bekommen. Die fehlende Kontrolle über Zutaten erhöht sowohl die biologische als auch die psychologische Belastung.</div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 10px;">
+    <div class="tip-card-label">Dein erster Schritt</div>
+    <div class="tip-card-text">Führe drei Tage lang ein kurzes Symptom-Trigger-Tagebuch: Wann war der Stress am höchsten? Was hast du gegessen? Wann kamen Symptome? Muster werden schneller sichtbar, als du denkst.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 8 – DEIN REIZDARM-TYP
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 01 · Die Stress-Darm-Achse</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Selbsteinschätzung</div>
+  <div class="content-title">Dein <em>Reizdarm-Typ</em> –<br>und was das bedeutet</div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Nicht jeder Reizdarm ist gleich. Je nachdem, welches Symptommuster bei dir überwiegt, brauchst du unterschiedliche Strategien im Büroalltag. Diese Einteilung ist der erste Schritt zu einem wirklich personalisierten Ansatz.
+  </p>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="type-badge" style="background: #fdecea; color: #c0392b;">IBS-D</div>
+      <div class="type-title">Diarrhoe-dominant</div>
+      <div class="type-list">Häufige, dringende Stuhlgänge · weicher oder flüssiger Stuhl · Krämpfe vor dem Gang · Schmerzen, die nach dem Stuhlgang nachlassen · Übelkeit</div>
+      <div class="type-strategy"><strong>Im Büro:</strong> Toilettennähe priorisieren. Kein Kaffee auf nüchternen Magen. FODMAP-Reduktion konsequent. Vagus-Übungen vor stressigen Meetings.</div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge" style="background: var(--amber-light); color: var(--amber-dark);">IBS-C</div>
+      <div class="type-title">Verstopfungs-dominant</div>
+      <div class="type-list">Seltener Stuhlgang · harter Stuhl · starkes Druckgefühl · Blähbauch ohne Entlastung · Schmerzen die nicht verschwinden</div>
+      <div class="type-strategy"><strong>Im Büro:</strong> Bewegung ist dein stärkstes Werkzeug – Sitzen verschlimmert alles. Mehr Wasser. Magnesium abends. Bauchmassage täglich.</div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge" style="background: var(--sage-light); color: var(--sage-dark);">IBS-M</div>
+      <div class="type-title">Gemischter Typ</div>
+      <div class="type-list">Wechsel zwischen Durchfall und Verstopfung · unberechenbare Tage · starke Variabilität je nach Stresslevel und Ernährung</div>
+      <div class="type-strategy"><strong>Im Büro:</strong> Trigger-Tagebuch ist essenziell. Beide Strategien kennen und flexibel anwenden. Regelmäßige Esszeiten stabilisieren.</div>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top: 12px;">
+    <div class="insight-box-label">Typen können sich verändern</div>
+    <div class="insight-box-text">Der Reizdarm-Typ ist keine fixe Diagnose – er kann sich durch Stress, Therapie, Ernährungsumstellung oder Lebensphase verschieben. Nutze diesen Ratgeber als lebendiges Werkzeug, das du regelmäßig anpasst.</div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 10px;">
+    <div class="tip-card-label">Nicht sicher, welcher Typ du bist?</div>
+    <div class="tip-card-text">Dokumentiere 2 Wochen täglich: Stuhlkonsistenz (Bristol-Skala 1–7), Schmerzintensität (0–10), Stresslevel (0–10) und Ernährung. Muster werden nach 5–7 Tagen sichtbar. Die Bristol-Skala findest du in jeder Apotheke oder online.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 9 – DAS MIKROBIOM UNTER STRESS
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 01 · Die Stress-Darm-Achse</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Dein inneres Ökosystem</div>
+  <div class="content-title">Was Bürostress mit<br>deinem <em>Mikrobiom</em> macht</div>
+
+  <p class="body-text">
+    In deinem Darm leben rund <strong>38 Billionen Bakterien</strong> – mehr als Zellen im gesamten menschlichen Körper. Diese Gemeinschaft, das Mikrobiom, reguliert Verdauung, Immunsystem und sogar deine Stimmung. Unter chronischem Stress verändert sie sich messbar – und zwar schnell.
+  </p>
+
+  <div class="stat-row" style="margin: 14px 0;">
+    <div class="stat-box">
+      <div class="stat-number">24h</div>
+      <div class="stat-label">Nach akutem Stress sinkt Lactobacillus messbar</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">1.000+</div>
+      <div class="stat-label">verschiedene Bakterienarten im gesunden Darm</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">40%</div>
+      <div class="stat-label">weniger Mikrobiom-Diversität bei chronischem Stress</div>
+    </div>
+  </div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Kortisol hemmt die Ausschüttung von sekretorischem IgA – dem wichtigsten Antikörper an der Darmschleimhaut. Schützende Lactobacillus- und Bifidobacterium-Arten nehmen ab, während entzündungsfördernde Bakterien Raum gewinnen. Das Resultat: mehr Entzündung, mehr Symptome, schlechtere Stressresistenz.
+  </p>
+
+  <div class="two-col">
+    <div class="tip-card" style="margin: 0;">
+      <div class="tip-card-label">Schütze dein Mikrobiom täglich</div>
+      <div class="tip-card-text">
+        <strong>Präbiotika:</strong> Haferflocken, reife Bananen, Karotten – füttern schützende Bakterien direkt.<br><br>
+        <strong>Fermentiertes (in Maßen):</strong> Naturjoghurt, Kefir oder Sauerkraut liefern lebende Kulturen. Starte mit kleinen Mengen, da FODMAPs enthalten sein können.
+      </div>
+    </div>
+    <div class="warning-card" style="margin: 0;">
+      <div class="warning-card-label">Mikrobiom-Killer im Büroalltag</div>
+      <div class="warning-card-text">
+        <strong>Antibiotika</strong> nur wenn medizinisch nötig ·
+        <strong>Schlafmangel</strong> unter 6h verändert das Mikrobiom binnen Tagen ·
+        <strong>Süßstoffe</strong> (Sucralose, Saccharin) reduzieren Diversität ·
+        <strong>Emulgatoren</strong> in hochverarbeiteten Snacks
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top: 10px;">
+    <div class="insight-box-label">Der Kreislauf durchbrechen</div>
+    <div class="insight-box-text">Stress verschlechtert das Mikrobiom → schlechteres Mikrobiom produziert weniger GABA und Serotonin → niedrigere Stressresistenz → mehr Stressreaktion. Präbiotische Ernährung, ausreichend Schlaf und Vagus-Aktivierung sind die drei wirksamsten Hebel, um diesen Kreislauf zu unterbrechen.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 10 – CHAPTER BREAK 02
+═══════════════════════════════════════════════════════ -->
+<div class="page chapter-break light">
+  <div class="chapter-break-num">02</div>
+
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 8C32 8 20 16 20 28C20 36 26 40 32 40C38 40 44 36 44 28C44 16 32 8 32 8Z" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round" fill="rgba(78,107,74,0.12)"/>
+    <path d="M32 40L32 56" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 48L32 56L40 48" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 24C24 24 28 26 32 24C36 22 38 26 38 26" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  </svg>
+
+  <div class="chapter-label">Kapitel 02</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Ernährung im<br>Büroalltag meistern</div>
+  <div class="chapter-break-desc">
+    Was du isst, wann du isst und wie du deinen Arbeitsalltag kulinarisch planst – das macht den größten Unterschied. Hier bekommst du konkrete Mahlzeiten, Snack-Strategien und einen Plan für schwierige Situationen wie Kantine und Geschäftsessen.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 9 – FRÜHSTÜCK & MEAL PREP
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 02 · Ernährung im Büroalltag</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Morgenroutine &amp; Vorbereitung</div>
+  <div class="content-title">Frühstück, das dich<br><em>trägt</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Das Frühstück setzt den Ton für den Darm. Wer morgens hastig isst, zu viel Kaffee trinkt oder ganz fastend ins Büro geht, riskiert bereits in der ersten Arbeitsstunde Symptome. Die Formel ist simpel: ruhig essen, darmfreundlich wählen, vorbereiten.
+  </p>
+
+  <div class="meal-options">
+    <div class="meal-option">
+      <div class="meal-option-icon">🌾</div>
+      <div class="meal-option-title">Haferbrei mit Blaubeeren</div>
+      <div class="meal-option-desc">50 g Haferflocken + 200 ml Mandelmilch + 80 g Blaubeeren. Abends vorbereiten, morgens 2 Min. erhitzen.</div>
+      <div class="meal-option-tag">Prep: 5 Min.</div>
+    </div>
+    <div class="meal-option">
+      <div class="meal-option-icon">🥚</div>
+      <div class="meal-option-title">Rührei &amp; Reiswaffeln</div>
+      <div class="meal-option-desc">2 Eier + Zucchini + Petersilie. Mit 2 Reiswaffeln. Low-FODMAP, sättigend, wenig Ballast.</div>
+      <div class="meal-option-tag">Prep: 8 Min.</div>
+    </div>
+    <div class="meal-option">
+      <div class="meal-option-icon">🍌</div>
+      <div class="meal-option-title">Overnight Smoothie</div>
+      <div class="meal-option-desc">Reife Banane + Hafermilch + 1 EL Mandelmus + Ingwer. Abends mixen, morgens trinken.</div>
+      <div class="meal-option-tag">Prep: 3 Min.</div>
+    </div>
+  </div>
+
+  <div class="warning-card">
+    <div class="warning-card-label">Kaffee: Das Timing entscheidet</div>
+    <div class="warning-card-text">Kaffee auf leeren Magen erhöht die Magensäure und stimuliert den gastrokolischen Reflex – bei vielen Reizdarm-Betroffenen ein direkter Auslöser. Besser: erst nach dem Frühstück, maximal 2 Tassen täglich, und beobachten, ob du zu den Kaffee-sensitiven gehörst.</div>
+  </div>
+
+  <div class="section-label" style="margin-top: 16px;">Meal Prep Strategie</div>
+
+  <div class="two-col" style="margin-top: 8px;">
+    <div class="tip-card" style="margin: 0;">
+      <div class="tip-card-label">Sonntagabend-Ritual (30 Min.)</div>
+      <div class="tip-card-text">Quinoa oder Reis kochen · Gemüse schneiden &amp; rösten · 2 Portionen Mittagessen vorkochen · Snacks portionieren</div>
+    </div>
+    <div class="insight-box" style="margin: 0;">
+      <div class="insight-box-label">Warum Vorbereitung hilft</div>
+      <div class="insight-box-text">Wer in Stress-Situationen nicht nachdenken muss, was er isst, trifft automatisch bessere Entscheidungen. Meal Prep nimmt die Entscheidungslast weg.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 10 – MITTAGESSEN & KANTINE
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 02 · Ernährung im Büroalltag</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Mittagessen</div>
+  <div class="content-title">Kantine, Restaurant<br>&amp; <em>Lunchbox</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Das Mittagessen ist die schwierigste Mahlzeit im Büroalltag. Oft wenig Zeit, wenig Kontrolle über die Zutaten, und manchmal sozialer Druck. Mit den richtigen Strategien kannst du auch in der Kantine gut für dich sorgen.
+  </p>
+
+  <div class="item-list">
+    <div class="item-block">
+      <div class="item-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><path d="M9 3v12M5 7l4-4 4 4"/></svg>
+      </div>
+      <div>
+        <div class="item-title">Die Lunchbox – deine beste Option</div>
+        <div class="item-desc">Selbst mitgebrachtes Essen ist die sicherste Variante. Quinoa-Bowl mit gegrilltem Hähnchen, Gurke, Zucchini und Olivenöl – darmfreundlich, sättigend, in 15 Min. am Vorabend vorbereitet.</div>
+      </div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M6 9l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="item-title">Kantine: Sicher bestellen</div>
+        <div class="item-desc">Wähle gegrilltes Fleisch oder Fisch + einfaches Gemüse (keine Mischgemüse-Saucen). Vermeide Hülsenfrüchte, Krautsalat, Zwiebelsaucen und Frittiertes. Frag nach Zutaten – du hast das Recht.</div>
+      </div>
+    </div>
+    <div class="item-block">
+      <div class="item-icon">
+        <svg viewBox="0 0 18 18" fill="none" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M7 9h4M9 7v4"/></svg>
+      </div>
+      <div>
+        <div class="item-title">Restaurant &amp; Geschäftsessen</div>
+        <div class="item-desc">Asiatische Restaurants (Sushi, Reisgerichte) sind oft eine gute Wahl. Mediterrane Küche mit Grillgerichten ebenfalls. Sag bei Bedarf: „Ich vermeide gerne Zwiebeln und Knoblauch – ist das möglich?" – kein Erklärungs­bedarf.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pull-quote" style="margin-top: 14px;">
+    <div class="pull-quote-deco">"</div>
+    <div class="pull-quote-text">Du musst nicht erklären, warum du etwas nicht essen kannst. Du musst nur wissen, was du willst.</div>
+  </div>
+
+  <div class="two-col" style="margin-top: 4px;">
+    <div>
+      <div class="tip-card-label" style="font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage-muted); margin-bottom: 8px;">Sichere Optionen</div>
+      <div style="font-size: 12px; line-height: 1.8; color: var(--text-body);">
+        ✓ Gegrilltes Hähnchen/Fisch<br>
+        ✓ Gedünstetes Gemüse (Karotte, Zucchini)<br>
+        ✓ Reis, Quinoa, Kartoffeln<br>
+        ✓ Klare Suppen ohne Hülsenfrüchte<br>
+        ✓ Salat mit Olivenöl &amp; Zitrone
+      </div>
+    </div>
+    <div>
+      <div class="tip-card-label" style="font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amber-dark); margin-bottom: 8px;">Kritische Optionen</div>
+      <div style="font-size: 12px; line-height: 1.8; color: var(--text-body);">
+        ✗ Hülsenfrüchte (Linsen, Bohnen)<br>
+        ✗ Zwiebeln &amp; Knoblauch in Saucen<br>
+        ✗ Frittiertes &amp; Schweres<br>
+        ✗ Kohlenhydratreiche Desserts<br>
+        ✗ Große Portionen unter Zeitdruck
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 11 – SNACKS & GETRÄNKE
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 02 · Ernährung im Büroalltag</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Zwischen den Mahlzeiten</div>
+  <div class="content-title">Snacks &amp; Getränke<br>am <em>Schreibtisch</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Was du nebenbei isst und trinkst, zählt genauso. Viele Reizdarm-Symptome im Büro entstehen nicht durch das Mittagessen, sondern durch Snacks und Getränke, die scheinbar harmlos wirken.
+  </p>
+
+  <div class="snack-grid">
+    <div class="snack-card">
+      <div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Reiskuchen mit Mandelmus</div></div>
+      <div class="snack-desc">Low-FODMAP, sättigend, kein Süßungsmittel. Ideal für 15:00-Uhr-Hunger.</div>
+    </div>
+    <div class="snack-card">
+      <div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Blaubeeren (kleine Portion)</div></div>
+      <div class="snack-desc">Bis 100 g sind Low-FODMAP. Antioxidantien schützen die Darmschleimhaut.</div>
+    </div>
+    <div class="snack-card">
+      <div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Hartes Ei + Salz</div></div>
+      <div class="snack-desc">Protein ohne Fermentation. Vorbereiten, kühl lagern. Hält bis 16:00.</div>
+    </div>
+    <div class="snack-card">
+      <div class="snack-header"><div class="snack-dot green"></div><div class="snack-name">Walnüsse (kleine Handvoll)</div></div>
+      <div class="snack-desc">Omega-3 + entzündungshemmend. Nicht mehr als 10 Stück – größere Mengen können fermentieren.</div>
+    </div>
+    <div class="snack-card">
+      <div class="snack-header"><div class="snack-dot amber"></div><div class="snack-name">Protein-Riegel</div></div>
+      <div class="snack-desc">Oft mit Zuckeraustauschstoffen (Sorbitol, Maltitol) – häufig ein Auslöser. Zutatenliste prüfen!</div>
+    </div>
+    <div class="snack-card">
+      <div class="snack-header"><div class="snack-dot amber"></div><div class="snack-name">Getrocknete Früchte</div></div>
+      <div class="snack-desc">Hoher Fruktosegehalt und Sorbitol. Kleine Mengen okay, aber oft wird zu viel genascht.</div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top: 14px;">Getränke im Büro</div>
+  <div class="two-col" style="margin-top: 8px;">
+    <div>
+      <div class="tip-card" style="margin: 0;">
+        <div class="tip-card-label">Empfohlen</div>
+        <div class="tip-card-text">
+          <strong>Stilles Wasser</strong> – 2–2,5 L täglich<br>
+          <strong>Pfefferminztee</strong> – entspannt Darmmuskulatur<br>
+          <strong>Ingwertee</strong> – entzündungshemmend, motilitätsfördernd<br>
+          <strong>Fencheltee</strong> – bei Blähungen ideal
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="warning-card" style="margin: 0;">
+        <div class="warning-card-label">Kritisch</div>
+        <div class="warning-card-text">
+          <strong>Sprudelwasser</strong> – CO₂ verstärkt Blähungen<br>
+          <strong>Energydrinks</strong> – Koffein + Süßstoffe, doppelt belastend<br>
+          <strong>Smoothies (Fertig)</strong> – oft FODMAP-reich<br>
+          <strong>Light-Getränke</strong> – Süßstoffe fermentieren im Darm
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top: 10px;">
+    <div class="insight-box-label">Timing ist entscheidend</div>
+    <div class="insight-box-text">Trinke hauptsächlich zwischen den Mahlzeiten, nicht dazu – zu viel Flüssigkeit beim Essen verdünnt die Verdauungsenzyme. Ideal: 30 Min. vor oder 60 Min. nach dem Essen größere Mengen trinken.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     FODMAP – VERSTEHEN & NAVIGIEREN
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 02 · Ernährung im Büroalltag</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Ernährungs-Grundwissen</div>
+  <div class="content-title">FODMAPs im<br><em>Büroalltag</em> navigieren</div>
+
+  <p class="body-text" style="margin-bottom: 12px;">
+    FODMAPs sind kurzkettige Kohlenhydrate und Zuckeralkohole, die im Dünndarm schlecht absorbiert werden und im Dickdarm fermentieren. Für Menschen mit Reizdarm sind sie ein Hauptauslöser – doch nicht alle FODMAPs triggern jeden gleich stark. Die Low-FODMAP-Diät ist wissenschaftlich am besten belegt und hilft 70% der Reizdarm-Betroffenen.
+  </p>
+
+  <div class="fodmap-grid">
+    <div class="fodmap-col">
+      <div class="fodmap-head ok">✓ Low-FODMAP – sicher im Büro</div>
+      <div class="fodmap-body">
+        <div class="fodmap-row"><strong>Getreide:</strong> Hafer, Reis, Quinoa, Reiswaffeln</div>
+        <div class="fodmap-row"><strong>Gemüse:</strong> Karotte, Zucchini, Gurke, Spinat, Tomate</div>
+        <div class="fodmap-row"><strong>Obst:</strong> Banane (reif), Blaubeeren (bis 100g), Trauben, Melone</div>
+        <div class="fodmap-row"><strong>Protein:</strong> Hähnchen, Fisch, Ei, Tofu</div>
+        <div class="fodmap-row"><strong>Milch:</strong> Laktosefreie Produkte, Hafermilch, Mandelmilch</div>
+        <div class="fodmap-row"><strong>Nüsse:</strong> Walnüsse (10 St.), Erdnüsse (32 St.), Macadamia</div>
+        <div class="fodmap-row"><strong>Öle:</strong> Olivenöl, Kokosöl – alle sicher</div>
+      </div>
+    </div>
+    <div class="fodmap-col">
+      <div class="fodmap-head avoid">✗ High-FODMAP – besser meiden</div>
+      <div class="fodmap-body">
+        <div class="fodmap-row"><strong>Getreide:</strong> Weizenbrot, normale Pasta, Couscous</div>
+        <div class="fodmap-row"><strong>Gemüse:</strong> Zwiebeln, Knoblauch, Blumenkohl, Pilze</div>
+        <div class="fodmap-row"><strong>Obst:</strong> Äpfel, Birnen, Mango, Wassermelone, Trockenfrüchte</div>
+        <div class="fodmap-row"><strong>Hülsenfrüchte:</strong> Linsen, Kichererbsen, Bohnen – alle hoch</div>
+        <div class="fodmap-row"><strong>Milch:</strong> Normale Milch, Joghurt, Weichkäse</div>
+        <div class="fodmap-row"><strong>Süßungsmittel:</strong> Sorbitol, Xylitol, Fructose (oft in Riegeln)</div>
+        <div class="fodmap-row"><strong>Getränke:</strong> Fruchtsäfte, Smoothies, Energydrinks</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warning-card" style="margin-top: 10px;">
+    <div class="warning-card-label">Wichtiger Hinweis zur Low-FODMAP-Diät</div>
+    <div class="warning-card-text">Low-FODMAP ist kein Lebensstil für immer – es ist ein diagnostisches Werkzeug. Nach 4–6 Wochen strenger Phase werden Lebensmittel schrittweise wiedereingeführt, um deine persönlichen Trigger zu identifizieren. Führe dies idealerweise mit einem Ernährungsberater durch, der FODMAP-zertifiziert ist.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     DIENSTREISEN & KONFERENZEN
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 02 · Ernährung im Büroalltag</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Besondere Situationen</div>
+  <div class="content-title">Dienstreisen &amp;<br><em>Konferenzen</em> meistern</div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Dienstreisen sind für viele Reizdarm-Betroffene die stressigsten Arbeitssituationen: fremde Küchen, unregelmäßige Zeiten, wenig Kontrolle über das Essen, Schlafmangel. Mit gezielter Vorbereitung machst du aus dem Stressfaktor Reise eine beherrschbare Situation.
+  </p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot"></div><div class="emergency-title">🚂 Zug &amp; Auto</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Eigene Lunchbox einpacken – Bahnhofs-Snacks sind meist FODMAP-reich</div>
+        <div class="emergency-step">Wasser (still, 1,5 L) für die Fahrt mitbringen</div>
+        <div class="emergency-step">Reiswaffeln + Mandelmus als Notfallsnack</div>
+        <div class="emergency-step">Pfefferminztee-Beutel einpacken</div>
+        <div class="emergency-step">Toiletten auf der Route vorab recherchieren (Flush-App)</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background: var(--amber);"></div><div class="emergency-title">✈️ Flug &amp; Hotel</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Im Flugzeug: Special Meal „Low Fat/Low Fibre" vorab bestellen</div>
+        <div class="emergency-step">Hotel: Minikühlschrank anfragen – eigene Snacks kühlen</div>
+        <div class="emergency-step">Kette mit bekanntem Frühstück bevorzugen (Haferflocken vorhanden?)</div>
+        <div class="emergency-step">Zeitzone anpassen: Esszeiten beibehalten sichert Darmrhythmus</div>
+        <div class="emergency-step">Notfall-Set im Handgepäck: Buscopan, Tee, Wärmepflaster</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background: var(--sage-muted);"></div><div class="emergency-title">🎤 Konferenz-Catering</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Vorab E-Mail: „Ich habe Unverträglichkeiten – gibt es glutenfreie Optionen?"</div>
+        <div class="emergency-step">Beim Buffet: zuerst erkunden, dann erst Teller füllen</div>
+        <div class="emergency-step">Sicher: Reiswaffeln, Käse, hartes Ei, gegrilltes Fleisch</div>
+        <div class="emergency-step">Eigene Snacks in der Tasche als Backup</div>
+        <div class="emergency-step">Weniger essen als normal – lieber sicher als viel</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head"><div class="emergency-dot" style="background: #5a7a9a;"></div><div class="emergency-title">🌙 Abendessen &amp; Netzwerken</div></div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Restaurant vorab googeln, Speisekarte prüfen</div>
+        <div class="emergency-step">Satz parat haben: „Ich vertrage bestimmte Zutaten nicht – ist gegrilltes Fleisch/Fisch möglich?"</div>
+        <div class="emergency-step">Kein Alkohol auf nüchternen Magen</div>
+        <div class="emergency-step">Früh essen wenn möglich – Abendessen nach 21 Uhr belastet den Darm</div>
+        <div class="emergency-step">Am nächsten Morgen: bewusst mit dem Frühstück starten</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Deine Reise-Packliste für den Darm</div>
+    <div class="tip-card-text">Buscopan® · Pfefferminzöl-Kapseln · Pfefferminztee-Beutel · Wärmepflaster · Reiswaffeln · Mandelmus (Päckchen) · stilles Wasser (groß) · Notiz mit Toilettenstandorten · Probiotika-Kapseln (Laktobacillus, kühlkettenfrei)</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     EINKAUFSLISTE BÜROWOCHE
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 02 · Ernährung im Büroalltag</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Sonntagsplanung</div>
+  <div class="content-title">Deine Einkaufsliste<br>für die <em>Bürowoche</em></div>
+
+  <p class="body-text" style="margin-bottom: 12px;">
+    Diese Liste deckt eine vollständige darmfreundliche Bürowoche ab – von Frühstück bis Snack, von Mittagessen bis Abendessen. Kauf am Sonntag, prep am Sonntagabend, genieß die Woche.
+  </p>
+
+  <div class="shopping-grid">
+    <div class="shopping-cat">
+      <div class="shopping-cat-head">Frische Lebensmittel</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Hähnchenbrustfilets (500 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Lachsfilets (300 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Eier (10 Stück)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Karotten (1 kg)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Zucchini (3 Stück)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Babyspinat (200 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Gurken (2 Stück)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Tomaten (500 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Ingwer, frisch (1 Stück)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Blaubeeren (2 × 125 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Bananen (5 Stück, reif)</div>
+    </div>
+    <div class="shopping-cat">
+      <div class="shopping-cat-head">Vorratskammer &amp; Trocken</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Haferflocken, zart (500 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Quinoa (400 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Basmatireis (500 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Reiswaffeln (1–2 Packungen)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Walnüsse (200 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Mandelmus, naturell (1 Glas)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Olivenöl (kalt gepresst)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Kokosmilch (1 Dose)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Kurkuma, Salz, Paprika</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Süßkartoffeln (500 g)</div>
+    </div>
+    <div class="shopping-cat">
+      <div class="shopping-cat-head">Getränke &amp; Tees</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Stilles Wasser (6 × 1,5 L)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Pfefferminztee (1 Packung)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Ingwertee oder frischer Ingwer</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Fencheltee (für Blähungen)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Hafermilch, ungesüßt (1 L)</div>
+    </div>
+    <div class="shopping-cat">
+      <div class="shopping-cat-head">Sonstiges &amp; Apotheke</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Naturjoghurt, laktosefrei (500 g)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Hartkäse (100 g, laktosearm)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Buscopan® (nachfüllen?)</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Pfefferminzölkapseln IBgard</div>
+      <div class="shopping-item"><div class="shopping-check"></div>Magnesium 300 mg (Abends)</div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 8px;">
+    <div class="tip-card-label">Sonntagabend-Prep (30 Minuten)</div>
+    <div class="tip-card-text">Quinoa oder Reis kochen (20 Min.) · Hähnchen würzen &amp; anbraten · Gemüse schneiden &amp; in Dosen verteilen · 2 Portionen Mittagessen vorportionieren · Overnight-Hafer für Montag vorbereiten. Das war's.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE – CHAPTER BREAK 03
+═══════════════════════════════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="chapter-break-num">03</div>
+
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="14" r="6" stroke="rgba(205,217,200,0.6)" stroke-width="2"/>
+    <path d="M32 20L32 38" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20 28L32 32L44 28" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M26 38L20 52" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M38 38L44 52" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <div class="chapter-label">Kapitel 03</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Bewegung &amp;<br>Pausen</div>
+  <div class="chapter-break-desc">
+    Stundenlanges Sitzen ist einer der am meisten unterschätzten Reizdarm-Trigger. Hier erfährst du, wie du Bewegung und Pausen strategisch in deinen Bürotag integrierst – ohne aufzufallen und ohne deinen Workflow zu unterbrechen.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 13 – BEWEGUNG & PAUSEN
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 03 · Bewegung &amp; Pausen</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Aktive Erholung</div>
+  <div class="content-title">Micro-Bewegung mit<br><em>großer Wirkung</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Bereits ein 5-minütiger Spaziergang alle 90 Minuten reduziert die Serumkortisol-Konzentration messbar und steigert die Darmmotilität. Du musst nicht ins Fitnessstudio – du musst nur regelmäßig aufstehen.
+  </p>
+
+  <div class="exercise-list">
+    <div class="exercise-card">
+      <div class="exercise-num">1</div>
+      <div>
+        <div class="exercise-title">Die 90-Minuten-Runde</div>
+        <div class="exercise-desc">Stelle einen Timer auf 90 Min. Wenn er klingelt, stehst du auf und gehst 5 Min. – egal wohin. Treppe, Flur, kurz raus. Das reicht, um die Darmaktivität anzuregen.</div>
+      </div>
+      <div class="exercise-time">5 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">2</div>
+      <div>
+        <div class="exercise-title">Bauchmassage am Schreibtisch</div>
+        <div class="exercise-desc">Im Uhrzeigersinn um den Nabel kreisen (aufsteigendes → quer → absteigendes Kolon). Sanfter Druck, 10 Kreise. Aktiviert die Peristaltik direkt – diskret am Schreibtisch möglich.</div>
+      </div>
+      <div class="exercise-time">2 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">3</div>
+      <div>
+        <div class="exercise-title">Treppe statt Aufzug</div>
+        <div class="exercise-desc">Jede Treppe zählt. Das Auf- und Abgehen aktiviert den Hüftbeuger, lockert die Rumpfmuskulatur und erhöht die Herzfrequenz kurz – alles positiv für den Darmtonus.</div>
+      </div>
+      <div class="exercise-time">3 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">4</div>
+      <div>
+        <div class="exercise-title">Mittagsspaziergang (der Gamechanger)</div>
+        <div class="exercise-desc">15 Minuten nach dem Mittagessen spazieren gehen ist wissenschaftlich als der wirksamste einzelne Eingriff bei postprandialem Blähbauch belegt. Kein Sport – nur gehen, locker.</div>
+      </div>
+      <div class="exercise-time">15 Min.</div>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top: 10px;">
+    <div class="insight-box-label">Warum Sitzen so schädlich ist</div>
+    <div class="insight-box-text">Im Sitzen wird der Hüftbeuger dauerhaft verkürzt, was den Vagusnerv in seiner Funktion einschränkt. Gleichzeitig sinkt der Parasympathikustonus, die Darmmotilität verlangsamt sich messbar. Standing Desk-Studien zeigen: Bereits 2 Stunden mehr Stehen pro Tag reduzieren IBS-Symptome signifikant.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SCHREIBTISCH-YOGA & DEHNÜBUNGEN
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 03 · Bewegung &amp; Pausen</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Sanfte Bewegung im Büro</div>
+  <div class="content-title">Schreibtisch-Yoga &amp;<br><em>Dehnübungen</em></div>
+
+  <p class="body-text" style="margin-bottom: 12px;">
+    Diese fünf Übungen kannst du vollständig im Bürostuhl oder neben dem Schreibtisch ausführen. Kein Sportdress, keine Matte, keine Erklärung nötig. Sie aktivieren die Verdauungsorgane, lösen Verspannungen im Rumpf und stimulieren den Vagusnerv.
+  </p>
+
+  <div class="stretch-list">
+    <div class="stretch-card">
+      <div class="stretch-num">🌿</div>
+      <div>
+        <div class="stretch-title">Sitzende Wirbelsäulenrotation</div>
+        <div class="stretch-how">Aufrecht sitzen, Hände auf den Knien. Drehe den Oberkörper langsam nach rechts, halte 5 Sek., zurück zur Mitte, dann links. 5 Wiederholungen pro Seite. Atme beim Drehen aus.</div>
+        <div class="stretch-benefit">→ Massiert die Verdauungsorgane, löst Rumpfverspannungen</div>
+      </div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-num">🍃</div>
+      <div>
+        <div class="stretch-title">Knieheber im Sitzen (Psoas-Aktivierung)</div>
+        <div class="stretch-how">Hebe abwechselnd das rechte und linke Knie so hoch wie möglich, 10 Sek. halten. 10 Wiederholungen pro Seite. Der Hüftbeuger aktiviert die Darmmotilität direkt.</div>
+        <div class="stretch-benefit">→ Aktiviert Hüftbeuger, stimuliert aufsteigendes Kolon</div>
+      </div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-num">🌱</div>
+      <div>
+        <div class="stretch-title">Tiefes Bauchatmen im Stehen</div>
+        <div class="stretch-how">Steh auf, eine Hand auf Bauch, eine auf Brust. Atme 4 Sek. tief in den Bauch (Hand hebt sich, Brusthand bleibt still). Halte 2 Sek., aus 6 Sek. 5 Runden.</div>
+        <div class="stretch-benefit">→ Massiert Leber und Darm durch Zwerchfellbewegung, Vagus-Aktivierung</div>
+      </div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-num">🌾</div>
+      <div>
+        <div class="stretch-title">Schulter-Rolle rückwärts</div>
+        <div class="stretch-how">Schultern nach vorne, oben, hinten und unten kreisen – 10 langsame Kreise rückwärts. Der Trapezius-Muskel entspannt sich, Druck auf den Vagusnerv reduziert sich.</div>
+        <div class="stretch-benefit">→ Entspannt Vagusnerv-Passage im Nacken/Schulterbereich</div>
+      </div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-num">🪴</div>
+      <div>
+        <div class="stretch-title">Cat-Cow am Schreibtischrand</div>
+        <div class="stretch-how">Hände auf den Oberschenkeln. Runde den Rücken nach hinten (Cat), dann strecke dich auf und schiebe die Brust vor (Cow). 10 langsame Wiederholungen mit dem Atem synchronisiert.</div>
+        <div class="stretch-benefit">→ Mobilisiert Lendenwirbelsäule, verbessert Darmdurchblutung</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 8px;">
+    <div class="tip-card-label">Wann am besten üben?</div>
+    <div class="tip-card-text">Nach dem Mittagessen (fördert Verdauung) · in der 90-Minuten-Pause · vor einem wichtigen Meeting als Stressventil · morgens beim ersten Kaffee als Wachmacher-Routine</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SCHLAF & DARM
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 03 · Bewegung &amp; Pausen</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Erholung &amp; Regeneration</div>
+  <div class="content-title">Der <em>Schlaf-Darm</em>-<br>Kreislauf</div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Schlaf ist kein passiver Zustand – er ist aktive Reparaturzeit für deinen Darm. Während du schläfst, erneuert sich die Darmschleimhaut, das Mikrobiom reguliert sich und der Vagusnerv erholt sich. Wer schlecht schläft, hat messbar mehr Reizdarm-Symptome am nächsten Tag.
+  </p>
+
+  <div class="stat-row" style="margin-bottom: 16px;">
+    <div class="stat-box">
+      <div class="stat-number">7–8h</div>
+      <div class="stat-label">Optimale Schlafdauer für Darmgesundheit</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">30%</div>
+      <div class="stat-label">mehr Schmerzsensitivität nach 1 Nacht Schlafmangel</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">48h</div>
+      <div class="stat-label">Dauert es, bis Mikrobiom sich nach schlechtem Schlaf erholt</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="tip-card" style="margin: 0;">
+        <div class="tip-card-label">Abendroutine für den Darm</div>
+        <div class="tip-card-text">
+          <strong>21:00:</strong> Kein Essen mehr – Darm braucht Ruhe<br>
+          <strong>21:30:</strong> Bildschirme dimmen, Pfefferminztee<br>
+          <strong>22:00:</strong> Körperwahrnehmungs-Scan (5 Min.)<br>
+          <strong>22:30:</strong> Schlafen – gleiche Uhrzeit täglich<br><br>
+          Regelmäßiger Schlaf-Wach-Rhythmus stabilisiert den Darm-Biorhythmus messbar.
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="warning-card" style="margin: 0;">
+        <div class="warning-card-label">Schlaf-Killer für den Reizdarm</div>
+        <div class="warning-card-text">
+          <strong>Spätes Abendessen</strong> nach 20 Uhr –  der Darm kämpft statt zu schlafen<br>
+          <strong>Alkohol</strong> zerstört Tiefschlaf und Mikrobiom<br>
+          <strong>Bildschirme</strong> bis kurz vor dem Schlafen erhöhen Kortisol<br>
+          <strong>Schlaftabletten</strong> langfristig – verändern Darmflora negativ
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top: 10px;">
+    <div class="insight-box-label">Der zirkadiane Rhythmus &amp; dein Darm</div>
+    <div class="insight-box-text">Dein Darm hat eine eigene innere Uhr. Er ist morgens am aktivsten (stärkster gastrokolischer Reflex) und abends am ruhigsten. Wer diesen Rhythmus respektiert – morgens ausreichend Zeit für den Gang zur Toilette einplant und abends leicht isst – gibt seinem Darm den Rahmen, den er braucht.</div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 10px;">
+    <div class="tip-card-label">Magnesium als Schlaf &amp; Darm-Doppelbonus</div>
+    <div class="tip-card-text">300 mg Magnesiumglycinat oder -citrat 1 Stunde vor dem Schlafen verbessert die Schlafqualität und fördert sanft die Darmmotilität (IBS-C). Kein Medikament – ein Nahrungsergänzungsmittel mit starker Evidenz. Apotheke oder gut sortierter Drogeriemarkt.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE – CHAPTER BREAK 04
+═══════════════════════════════════════════════════════ -->
+<div class="page chapter-break light">
+  <div class="chapter-break-num">04</div>
+
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 8C18 8 10 20 10 28C10 38 20 44 32 44C44 44 54 38 54 28C54 20 46 8 32 8Z" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round" fill="rgba(78,107,74,0.08)"/>
+    <path d="M24 28C24 24 28 20 32 20C36 20 40 24 40 28" stroke="var(--sage-dark)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="32" cy="32" r="3" fill="var(--sage-dark)" fill-opacity="0.5"/>
+    <path d="M32 44L32 56" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M26 50L32 56L38 50" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="chapter-label">Kapitel 04</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Stressmanagement<br>im Büro</div>
+  <div class="chapter-break-desc">
+    Du kannst deinen Bürostress nicht abschalten – aber du kannst deinen Umgang damit trainieren. In diesem Kapitel erfährst du, welche Vagus-Techniken du diskret am Schreibtisch anwenden kannst und wie du mental aus dem Stresskreislauf aussteigst.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 15 – STRESSMANAGEMENT & VAGUS
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 04 · Stressmanagement im Büro</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Vagus-Aktivierung &amp; Atemtechniken</div>
+  <div class="content-title">Dein Stressschutzschild<br><em>am Schreibtisch</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Der Vagusnerv ist dein direkter Draht zur Entspannung. Er lässt sich bewusst aktivieren – und das merkst du sofort im Darm. Diese Übungen funktionieren diskret, auch mitten im Büro.
+  </p>
+
+  <div class="exercise-list">
+    <div class="exercise-card">
+      <div class="exercise-num">1</div>
+      <div>
+        <div class="exercise-title">4-7-8 Atemtechnik (diskret)</div>
+        <div class="exercise-desc">Einatmen 4 Sek. → Halten 7 Sek. → Ausatmen 8 Sek. Dreimal wiederholen. Verlängertes Ausatmen aktiviert den Parasympathikus direkt – kein Hilfsmittel nötig, niemand sieht es.</div>
+      </div>
+      <div class="exercise-time">3 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">2</div>
+      <div>
+        <div class="exercise-title">Summen / Humming</div>
+        <div class="exercise-desc">Auf dem Weg zur Arbeit oder in Pausen laut „Hmmm" summen. Die Vibration im Kehlkopf stimuliert direkt den Vagusnerv. Effekt: messbare Herzratenvariabilität-Steigerung in unter 2 Minuten.</div>
+      </div>
+      <div class="exercise-time">2 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">3</div>
+      <div>
+        <div class="exercise-title">Kältereiz (Gesicht)</div>
+        <div class="exercise-desc">Kaltes Wasser ins Gesicht, oder ein Kältekissen auf Stirn/Schläfen für 30 Sek. Aktiviert den Tauchreflex, der den Vagusnerv sofort stimuliert. Ideal vor stressigen Meetings.</div>
+      </div>
+      <div class="exercise-time">1 Min.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-num">4</div>
+      <div>
+        <div class="exercise-title">Progressives Loslassen (im Stuhl)</div>
+        <div class="exercise-desc">Beginne bei den Zehen: anspannen, loslassen. Waden, Oberschenkel, Bauch, Schultern, Gesicht. Jede Gruppe 5 Sek. halten. Komplett im Bürostuhl durchführbar, aktiviert systematisch den Parasympathikus.</div>
+      </div>
+      <div class="exercise-time">4 Min.</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top: 10px;">
+    <div class="tip-card" style="margin: 0;">
+      <div class="tip-card-label">Kognitives Reframing</div>
+      <div class="tip-card-text">Frage bei Stress: „Ist das in 5 Jahren noch wichtig?" Nicht um das Problem zu verkleinern – sondern um den Kortisol-Trigger bewusst zu unterbrechen. Der Darm reagiert auf die Bewertung des Stressors, nicht nur auf den Stressor selbst.</div>
+    </div>
+    <div class="insight-box" style="margin: 0;">
+      <div class="insight-box-label">Wann üben?</div>
+      <div class="insight-box-text">Nicht erst wenn Symptome da sind – dann ist es zu spät. Trainiere 1–2 Techniken täglich präventiv, idealerweise morgens und nach dem Mittagessen. Vagustonus baut sich wie Muskelmasse auf.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     ACHTSAMKEIT & BODY SCAN
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 04 · Stressmanagement im Büro</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Mentale Werkzeuge</div>
+  <div class="content-title">Achtsamkeit &amp;<br><em>Körperwahrnehmung</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Achtsamkeit bei Reizdarm bedeutet nicht Meditation im Lotussitz – es bedeutet, früh zu merken, wenn dein Nervensystem in den Stress-Modus kippt. Klinisch validierte MBSR-Programme (Mindfulness-Based Stress Reduction) zeigen bei Reizdarm eine Symptomreduktion von bis zu 38% nach 8 Wochen.
+  </p>
+
+  <div class="insight-box" style="margin-bottom: 14px;">
+    <div class="insight-box-label">Der 5-Minuten-Body-Scan (überall durchführbar)</div>
+    <div class="insight-box-text">
+      <strong>Schritt 1 (1 Min.):</strong> Schließe die Augen oder fixiere einen Punkt. Atme dreimal tief in den Bauch. Lass den Atem normal werden.<br>
+      <strong>Schritt 2 (1 Min.):</strong> Beginne bei den Zehen. Spüre, wo du Spannung hältst. Nur wahrnehmen – nicht verändern.<br>
+      <strong>Schritt 3 (1 Min.):</strong> Wandere zum Bauch. Wie fühlt er sich an? Angespannt? Leer? Warm? Kein Urteil, nur Beobachtung.<br>
+      <strong>Schritt 4 (1 Min.):</strong> Zu den Schultern und dem Kiefer. Lasse sie bewusst los.<br>
+      <strong>Schritt 5 (1 Min.):</strong> Drei tiefe Atemzüge. Öffne die Augen. Fertig.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="tip-card" style="margin: 0;">
+        <div class="tip-card-label">Achtsames Essen im Büro</div>
+        <div class="tip-card-text">
+          Kein Bildschirm beim Essen – das ist die wichtigste Regel. Essen am Schreibtisch im Stressmodus erhöht die Stresshormon-Ausschüttung während der Verdauung messbar. 10 Minuten ohne Ablenkung essen ist besser als 30 Minuten mit.<br><br>
+          Chewing matters: Jeder Bissen 20-mal kauen – kein Mythos, sondern Physiologie. Mehr Kauen = mehr Amylase = bessere Verdauung bereits im Mund.
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="insight-box" style="margin: 0;">
+        <div class="insight-box-label">Kognitives Reframing</div>
+        <div class="insight-box-text">
+          Wenn Symptome kommen: Wechsle von „Warum passiert mir das schon wieder?" zu „Mein Körper sendet mir ein Signal. Was braucht er gerade?"<br><br>
+          Diese Verschiebung ist nicht naiv – sie aktiviert messbar den präfrontalen Kortex statt der Amygdala, reduziert die Stressreaktion und unterbricht den Schmerz-Angst-Kreislauf.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pull-quote" style="margin-top: 14px;">
+    <div class="pull-quote-deco">"</div>
+    <div class="pull-quote-text">Der Darm lügt nicht. Er zeigt, was du noch nicht in Worte fassen konntest.</div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 8px;">
+    <div class="tip-card-label">Apps die wirklich helfen (evidenzbasiert)</div>
+    <div class="tip-card-text"><strong>Calm</strong> oder <strong>Headspace</strong> – jeweils 5 Min. Body Scan täglich · <strong>Nerva</strong> – gut hypnotherapy App, klinisch für IBS validiert · <strong>MyCognition</strong> – kognitive Resilienz stärken</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE – CHAPTER BREAK 05
+═══════════════════════════════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="chapter-break-num">05</div>
+
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 8L36 20H50L40 28L44 40L32 32L20 40L24 28L14 20H28L32 8Z" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(205,217,200,0.08)"/>
+    <circle cx="32" cy="30" r="4" stroke="rgba(205,217,200,0.6)" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <div class="chapter-label">Kapitel 05</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Dein persönlicher<br>Notfallplan</div>
+  <div class="chapter-break-desc">
+    Manchmal kommt ein Schub, egal wie gut du vorbereitest. Was dann zählt, ist ein klarer Plan. In diesem Kapitel bekommst du konkrete Sofortmaßnahmen, ein Notfallset für den Schreibtisch und Strategien gegen Toilettenangst und Scham.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 17 – NOTFALLPLAN
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 05 · Dein Notfallplan</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Sofortmaßnahmen</div>
+  <div class="content-title">Wenn der Schub<br><em>kommt</em></div>
+
+  <p class="body-text" style="margin-bottom: 12px;">
+    Ein Schub bei der Arbeit fühlt sich katastrophal an. Aber mit einem vorab definierten Plan hörst du auf zu reagieren – und fängst an zu handeln.
+  </p>
+
+  <div class="emergency-grid">
+    <div class="emergency-card">
+      <div class="emergency-card-head">
+        <div class="emergency-dot"></div>
+        <div class="emergency-title">Schmerzen &amp; Krämpfe</div>
+      </div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Warm trinken (Pfefferminztee, warmes Wasser)</div>
+        <div class="emergency-step">Bauchmassage im Uhrzeigersinn, 2 Min.</div>
+        <div class="emergency-step">4-7-8 Atemtechnik, 3 Wiederholungen</div>
+        <div class="emergency-step">Kurze Bewegungspause, 5 Min. gehen</div>
+        <div class="emergency-step">Buscopan® oder Pfefferminzölkapseln (wenn griffbereit)</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head">
+        <div class="emergency-dot" style="background: var(--amber);"></div>
+        <div class="emergency-title">Blähungen &amp; Völlegefühl</div>
+      </div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Keine kohlensäurehaltigen Getränke mehr</div>
+        <div class="emergency-step">Fencheltee trinken, langsam</div>
+        <div class="emergency-step">Aufrechte Haltung (nicht zusammensacken)</div>
+        <div class="emergency-step">5 Min. kurzer Spaziergang aktiviert Peristaltik</div>
+        <div class="emergency-step">Simethicon-Kautabletten (apothekenpflichtig)</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head">
+        <div class="emergency-dot" style="background: #7a6a4a;"></div>
+        <div class="emergency-title">Toilettenangst</div>
+      </div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Kenne alle Toiletten im Gebäude vorab</div>
+        <div class="emergency-step">Plane Puffer vor wichtigen Terminen ein</div>
+        <div class="emergency-step">Summ-Technik im Vorfeld (Vagusaktivierung)</div>
+        <div class="emergency-step">Notausrede vorbereiten: „kurzer Anruf" reicht</div>
+        <div class="emergency-step">Akzeptanz üben: Die Angst verstärkt die Symptome</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-card-head">
+        <div class="emergency-dot" style="background: var(--sage-muted);"></div>
+        <div class="emergency-title">Schlechte Tage</div>
+      </div>
+      <div class="emergency-steps">
+        <div class="emergency-step">Homeoffice nutzen, wenn möglich</div>
+        <div class="emergency-step">Mahlzeiten reduzieren auf sichere Basics</div>
+        <div class="emergency-step">Workload bewusst reduzieren</div>
+        <div class="emergency-step">Abends früh ins Bett – Schlaf ist Therapie</div>
+        <div class="emergency-step">Muster dokumentieren: Was war heute anders?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top: 12px;">Schreibtisch-Notfallset</div>
+  <div class="drawer-grid">
+    <div class="drawer-item">
+      <div class="drawer-icon">🫖</div>
+      <div class="drawer-name">Pfefferminztee</div>
+      <div class="drawer-note">Entspannt Darmmuskulatur</div>
+    </div>
+    <div class="drawer-item">
+      <div class="drawer-icon">💊</div>
+      <div class="drawer-name">Buscopan®</div>
+      <div class="drawer-note">Bei Krämpfen, rezeptfrei</div>
+    </div>
+    <div class="drawer-item">
+      <div class="drawer-icon">🌿</div>
+      <div class="drawer-name">IBgard® Kapseln</div>
+      <div class="drawer-note">Pfefferminzöl, magensaftresistent</div>
+    </div>
+    <div class="drawer-item">
+      <div class="drawer-icon">🌡️</div>
+      <div class="drawer-name">Wärmepflaster</div>
+      <div class="drawer-note">ThermaCare o.ä., diskret unter Kleidung</div>
+    </div>
+    <div class="drawer-item">
+      <div class="drawer-icon">🫙</div>
+      <div class="drawer-name">Reiswaffeln</div>
+      <div class="drawer-note">Sichere Notfall-Mahlzeit</div>
+    </div>
+    <div class="drawer-item">
+      <div class="drawer-icon">📓</div>
+      <div class="drawer-name">Symptom-Notizbuch</div>
+      <div class="drawer-note">Muster erkennen, Trigger dokumentieren</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SUPPLEMENTIERUNG
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 05 · Dein Notfallplan</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Ergänzende Mittel</div>
+  <div class="content-title">Supplementierung<br>bei <em>Reizdarm</em></div>
+
+  <p class="body-text" style="margin-bottom: 12px;">
+    Nahrungsergänzungsmittel ersetzen keine Ernährungsumstellung – aber sie können sie sinnvoll ergänzen. Die folgenden Supplemente haben die beste wissenschaftliche Evidenz für das Reizdarmsyndrom. Besprich die Einnahme mit deinem Arzt, besonders wenn du andere Medikamente nimmst.
+  </p>
+
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Pfefferminzöl (magensaftresistent)</div>
+      <div class="supp-desc">Entspannt die glatte Darmmuskulatur und reduziert Krämpfe. IBgard® oder Colpermin® sind klinisch validiert. 1 Kapsel 30–60 Min. vor den Mahlzeiten.</div>
+    </div>
+    <div class="supp-badge high">Starke Evidenz</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Probiotika (Lactobacillus/Bifidobacterium)</div>
+      <div class="supp-desc">Multispecies-Probiotika mit ≥10⁹ KBE täglich über 4–8 Wochen verbessern bei vielen IBS-Betroffenen Blähungen und Stuhlregularität. Kühl lagern, morgens einnehmen.</div>
+    </div>
+    <div class="supp-badge high">Starke Evidenz</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Magnesiumcitrat / Magnesiumglycinat</div>
+      <div class="supp-desc">300 mg abends verbessern Schlafqualität und fördern bei IBS-C die Darmmotilität sanft. Glycinat ist magenfreundlicher als Oxid. Beginne mit 150 mg und steigere.</div>
+    </div>
+    <div class="supp-badge high">Starke Evidenz</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Vitamin D₃ (bei Mangel)</div>
+      <div class="supp-desc">70% der Reizdarm-Betroffenen haben einen Vitamin-D-Mangel. Supplementierung bei nachgewiesenem Mangel (Bluttest) verbessert Symptome signifikant. 2.000–4.000 IE täglich, mit K2.</div>
+    </div>
+    <div class="supp-badge amber">Gute Evidenz</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">L-Glutamin</div>
+      <div class="supp-desc">Aminosäure, die die Darmschleimhaut direkt nährt und die Tight-Junction-Proteine stärkt. 5–10 g täglich in Wasser aufgelöst. Besonders bei erhöhter Darmdurchlässigkeit.</div>
+    </div>
+    <div class="supp-badge med">Moderate Evidenz</div>
+  </div>
+  <div class="supp-card">
+    <div>
+      <div class="supp-name">Psylliumhülle (Flohsamen)</div>
+      <div class="supp-desc">Lösliche Ballaststoffe, die sowohl bei IBS-C als auch IBS-D wirken – regulieren die Stuhlkonsistenz in beide Richtungen. 1 TL in viel Wasser (wichtig!) morgens oder abends.</div>
+    </div>
+    <div class="supp-badge high">Starke Evidenz</div>
+  </div>
+
+  <div class="warning-card" style="margin-top: 8px;">
+    <div class="warning-card-label">Nicht gleichzeitig starten</div>
+    <div class="warning-card-text">Beginne nie mehrere Supplemente auf einmal. Starte mit einem, beobachte 2 Wochen, füge dann das nächste hinzu. So erkennst du, was wirklich hilft – und was nicht.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     DIE ERSTEN 30 TAGE
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 05 · Dein Notfallplan</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Langzeitstrategie</div>
+  <div class="content-title">Die ersten 30 Tage –<br>dein <em>Aufbauplan</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Veränderung braucht Zeit. Die ersten 30 Tage entscheiden, ob neue Gewohnheiten bleiben – oder wieder verschwinden. Dieser Plan baut Schicht für Schicht auf, ohne zu überfordern.
+  </p>
+
+  <div class="weeks-grid">
+    <div class="week-box">
+      <div class="week-head-block">
+        <div class="week-head-num">Woche 1</div>
+        <div class="week-head-theme">Beobachten</div>
+      </div>
+      <div class="week-body">
+        <div class="week-focus">Kein Stress, nur Daten</div>
+        <div class="week-actions">
+          · Trigger-Tagebuch starten<br>
+          · Reizdarm-Typ einschätzen<br>
+          · Esszeiten notieren<br>
+          · Schreibtisch-Notfallset anlegen<br>
+          · Morgenroutine mit Frühstück etablieren
+        </div>
+      </div>
+    </div>
+    <div class="week-box">
+      <div class="week-head-block">
+        <div class="week-head-num">Woche 2</div>
+        <div class="week-head-theme">Ernährung</div>
+      </div>
+      <div class="week-body">
+        <div class="week-focus">Eine Mahlzeit optimieren</div>
+        <div class="week-actions">
+          · Frühstück auf Low-FODMAP umstellen<br>
+          · Mittagessen vorbereiten<br>
+          · Erstes Supplement starten<br>
+          · 90-Min-Pausen-Timer einrichten<br>
+          · Kaffee-Timing anpassen
+        </div>
+      </div>
+    </div>
+    <div class="week-box">
+      <div class="week-head-block">
+        <div class="week-head-num">Woche 3</div>
+        <div class="week-head-theme">Bewegung</div>
+      </div>
+      <div class="week-body">
+        <div class="week-focus">Körper aktivieren</div>
+        <div class="week-actions">
+          · Mittagsspaziergang täglich (15 Min.)<br>
+          · Bauchmassage morgens (2 Min.)<br>
+          · Schreibtisch-Yoga einführen<br>
+          · Abendessen früher (bis 19:30)<br>
+          · Schlafzeit stabilisieren
+        </div>
+      </div>
+    </div>
+    <div class="week-box">
+      <div class="week-head-block">
+        <div class="week-head-num">Woche 4</div>
+        <div class="week-head-theme">Stress</div>
+      </div>
+      <div class="week-body">
+        <div class="week-focus">Nervensystem schulen</div>
+        <div class="week-actions">
+          · 4-7-8 Atemübung täglich<br>
+          · Body Scan morgens/abends<br>
+          · Kommunikation mit Chef/Team<br>
+          · 5-Tage-Protokoll anwenden<br>
+          · Woche reflektieren, anpassen
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 12px;">
+    <div class="tip-card-label">Was du messen solltest</div>
+    <div class="tip-card-text">Täglich: Symptom-Score (0–10), Stresslevel (0–10), Stuhlkonsistenz (Bristol 1–7). Wöchentlich: Anzahl Tage mit starken Symptomen. Nach 30 Tagen wirst du Muster sehen, die dir vorher verborgen waren.</div>
+  </div>
+
+  <div class="insight-box" style="margin-top: 10px;">
+    <div class="insight-box-label">Realistische Erwartungen</div>
+    <div class="insight-box-text">Woche 1–2: Kaum Veränderung spürbar – du sammelst Daten. Woche 3: Erste positive Tage. Woche 4: Ein echtes Muster wird sichtbar. Woche 6–8: Stabile Verbesserung bei konsequenter Umsetzung. Reizdarm-Management ist kein Sprint.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE – CHAPTER BREAK 06
+═══════════════════════════════════════════════════════ -->
+<div class="page chapter-break light">
+  <div class="chapter-break-num">06</div>
+
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="12" width="32" height="24" rx="4" stroke="var(--sage-dark)" stroke-width="2" fill="rgba(78,107,74,0.1)"/>
+    <path d="M8 24L24 34L40 24" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="24" y="28" width="32" height="24" rx="4" stroke="var(--sage-dark)" stroke-width="2" fill="rgba(78,107,74,0.08)"/>
+    <path d="M24 40L40 50L56 40" stroke="var(--sage-dark)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <div class="chapter-label">Kapitel 06</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Kommunikation<br>im Team</div>
+  <div class="chapter-break-desc">
+    Reizdarm ist eine unsichtbare Erkrankung. Wann du etwas sagst, wie du es formulierst und was du nicht sagen musst – das beeinflusst direkt deine Arbeitssituation. Hier bekommst du konkrete Formulierungen und einen klaren Rahmen.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 19 – KOMMUNIKATION
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 06 · Kommunikation im Team</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Mit Kollegen &amp; Chef sprechen</div>
+  <div class="content-title">Was du sagst –<br>und was <em>nicht</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Du bist nicht verpflichtet, deinen Arbeitgeber über deine Diagnose zu informieren. Gleichzeitig kann offene Kommunikation deinen Alltag erheblich erleichtern. Es geht nicht um Transparenz um jeden Preis – sondern um strategische Offenheit.
+  </p>
+
+  <div class="tip-card">
+    <div class="tip-card-label">Deine Rechte</div>
+    <div class="tip-card-text">In Deutschland gilt: Du musst deinem Arbeitgeber keine Diagnose mitteilen. Auch bei Krankmeldungen muss der Arzt keine Diagnose nennen. Ein Schwerbehindertenausweis (bei GdB ≥ 20) kann zu Zusatzurlaub und mehr Schutz führen – Beratung beim Versorgungsamt.</div>
+  </div>
+
+  <div class="section-label" style="margin-top: 14px;">Formulierungen für verschiedene Situationen</div>
+
+  <div class="script-block">
+    <div class="script-label">Gegenüber Kollegen (bei Fragen zu Essensauswahl)</div>
+    <div class="script-text">„Ich habe ein empfindliches Verdauungssystem und achte daher sehr genau auf das, was ich esse. Das funktioniert für mich gut, danke für dein Verständnis."</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">Gegenüber dem direkten Vorgesetzten (bei häufigeren Fehlzeiten)</div>
+    <div class="script-text">„Ich möchte offen mit dir sein: Ich habe eine chronische Erkrankung des Verdauungssystems, die manchmal unvorhergesehene Symptome verursacht. Mit guter Struktur und manchmal Homeoffice kann ich sehr zuverlässig arbeiten. Wäre das ein Gespräch, das wir führen können?"</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">Bei Geschäftsessen (diskret gegenüber Gastgeber)</div>
+    <div class="script-text">„Ich vermeide aus gesundheitlichen Gründen bestimmte Zutaten – keine Allergien, aber mein Körper reagiert empfindlich. Ist gegrilltes Fleisch oder Fisch möglich? Danke!"</div>
+  </div>
+
+  <div class="two-col" style="margin-top: 10px;">
+    <div class="insight-box" style="margin: 0;">
+      <div class="insight-box-label">Was hilft wirklich</div>
+      <div class="insight-box-text">Flexible Arbeitszeiten, Homeoffice-Optionen und ein nahe gelegener Toilettenzugang machen statistisch den größten Unterschied für Reizdarm-Betroffene im Büro. Das sind konkrete, umsetzbare Bitten.</div>
+    </div>
+    <div class="tip-card" style="margin: 0;">
+      <div class="tip-card-label">Das Wichtigste</div>
+      <div class="tip-card-text">Sprich nie über Symptome im Detail. Bleib bei Bedürfnissen: Flexibilität, Struktur, nahe Toilette. Das klingt professionell und ist leichter umzusetzen.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 20 – CHAPTER BREAK 07
+═══════════════════════════════════════════════════════ -->
+<div class="page chapter-break">
+  <div class="chapter-break-num">07</div>
+
+  <svg class="chapter-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="10" width="44" height="44" rx="6" stroke="rgba(205,217,200,0.6)" stroke-width="2" fill="rgba(205,217,200,0.06)"/>
+    <line x1="10" y1="22" x2="54" y2="22" stroke="rgba(205,217,200,0.6)" stroke-width="2"/>
+    <line x1="24" y1="10" x2="24" y2="22" stroke="rgba(205,217,200,0.6)" stroke-width="2"/>
+    <line x1="40" y1="10" x2="40" y2="22" stroke="rgba(205,217,200,0.6)" stroke-width="2"/>
+    <path d="M20 34L26 40L36 30" stroke="rgba(205,217,200,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="40" y="32" width="8" height="8" rx="2" fill="rgba(205,217,200,0.15)" stroke="rgba(205,217,200,0.4)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="chapter-label">Kapitel 07</div>
+  <div class="chapter-break-line"></div>
+  <div class="chapter-break-title">Das 5-Tage-<br>Büroprotokoll</div>
+  <div class="chapter-break-desc">
+    Theorie ist gut – ein fertiger Plan ist besser. Hier bekommst du eine konkrete Woche, Tag für Tag strukturiert, mit Mahlzeiten, Pausen, Übungen und Stressmomenten. Übernimm ihn direkt oder passe ihn an deine Situation an.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 21 – 5-TAGE-PROTOKOLL MONTAG–MITTWOCH
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 07 · Das 5-Tage-Büroprotokoll</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Wochenplan · Teil 1</div>
+  <div class="content-title">Montag bis <em>Mittwoch</em></div>
+
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-name">Montag</div>
+      <div class="day-theme">— Ankommen &amp; Struktur setzen</div>
+    </div>
+    <div class="day-body">
+      <div class="day-slot">
+        <div class="day-slot-time">07:00</div>
+        <div class="day-slot-action">Frühstück + Ingwertee</div>
+        <div class="day-slot-note">Haferbrei mit Blaubeeren, ruhig essen, keine Nachrichten</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">08:30</div>
+        <div class="day-slot-action">4-7-8 Atemübung</div>
+        <div class="day-slot-note">Vor dem ersten Meeting, 3 Runden am Schreibtisch</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">10:00</div>
+        <div class="day-slot-action">90-Min-Pause</div>
+        <div class="day-slot-note">5 Min. Treppe/Flur, Snack: Reiskuchen + Mandelmus</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">12:30</div>
+        <div class="day-slot-action">Lunchbox essen</div>
+        <div class="day-slot-note">Quinoa-Bowl vom Sonntag, ruhig, ohne Bildschirm</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">13:00</div>
+        <div class="day-slot-action">15 Min. Spaziergang</div>
+        <div class="day-slot-note">Mittagsspaziergang, kein Handy, locker gehen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">17:00</div>
+        <div class="day-slot-action">Abend-Ritual</div>
+        <div class="day-slot-note">Mahlzeit für morgen vorbereiten (15 Min. Prep)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-name">Dienstag</div>
+      <div class="day-theme">— Bewegung fokussieren</div>
+    </div>
+    <div class="day-body">
+      <div class="day-slot">
+        <div class="day-slot-time">07:00</div>
+        <div class="day-slot-action">Frühstück + Fencheltee</div>
+        <div class="day-slot-note">Rührei mit Zucchini, entspannt beginnen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">09:30</div>
+        <div class="day-slot-action">Bauchmassage</div>
+        <div class="day-slot-note">2 Min. am Schreibtisch, Uhrzeigersinn, 10 Kreise</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">11:00</div>
+        <div class="day-slot-action">Bewegungspause</div>
+        <div class="day-slot-note">Treppe statt Aufzug, 2–3 Mal im Laufe des Tages</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">12:30</div>
+        <div class="day-slot-action">Kantine sicher wählen</div>
+        <div class="day-slot-note">Gegrilltes + Gemüse, kein Frittiertes, langsam essen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">15:00</div>
+        <div class="day-slot-action">Snack + Pfefferminztee</div>
+        <div class="day-slot-note">Blaubeeren (80g) + stilles Wasser</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">18:30</div>
+        <div class="day-slot-action">Leichtes Abendessen</div>
+        <div class="day-slot-note">Frühstück für morgen vorplanen</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-name">Mittwoch</div>
+      <div class="day-theme">— Stressspitze meistern</div>
+    </div>
+    <div class="day-body">
+      <div class="day-slot">
+        <div class="day-slot-time">07:00</div>
+        <div class="day-slot-action">Overnight Smoothie</div>
+        <div class="day-slot-note">Vom Vorabend, ruhig trinken + Ingwertee dazu</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">08:00</div>
+        <div class="day-slot-action">Summ-Übung</div>
+        <div class="day-slot-note">Im Auto oder unterwegs, 2 Min. „Hmmm" summen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">10:30</div>
+        <div class="day-slot-action">Kältereiz vor Meeting</div>
+        <div class="day-slot-note">Kaltes Wasser ins Gesicht, Vagus aktivieren</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">12:30</div>
+        <div class="day-slot-action">Lunchbox, ruhig</div>
+        <div class="day-slot-note">Niemals bei Stress essen – 5 Min. Pause vorher</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">14:00</div>
+        <div class="day-slot-action">Progressives Loslassen</div>
+        <div class="day-slot-note">4 Min. im Stuhl, nach dem schwierigsten Meeting</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">17:00</div>
+        <div class="day-slot-action">Wochenmitte-Check</div>
+        <div class="day-slot-note">Symptome notieren, was lief gut/schlecht?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE 22 – 5-TAGE-PROTOKOLL DONNERSTAG–FREITAG
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Kapitel 07 · Das 5-Tage-Büroprotokoll</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Wochenplan · Teil 2</div>
+  <div class="content-title">Donnerstag bis <em>Freitag</em></div>
+
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-name">Donnerstag</div>
+      <div class="day-theme">— Stabilisieren &amp; Genießen</div>
+    </div>
+    <div class="day-body">
+      <div class="day-slot">
+        <div class="day-slot-time">07:00</div>
+        <div class="day-slot-action">Lieblings-Frühstück</div>
+        <div class="day-slot-note">Was dir gut tut – bewusst als Belohnung wählen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">09:00</div>
+        <div class="day-slot-action">90-Min-Timer setzen</div>
+        <div class="day-slot-note">Konsequentes Pausensystem beibehalten</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">12:30</div>
+        <div class="day-slot-action">Restaurant oder Lunchbox</div>
+        <div class="day-slot-note">Wenn Restaurant: Protokoll aus Kap. 2 anwenden</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">13:00</div>
+        <div class="day-slot-action">Mittagsspaziergang</div>
+        <div class="day-slot-note">Mit Kollegen oder allein – Hauptsache gehen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">16:00</div>
+        <div class="day-slot-action">Wärmepflaster</div>
+        <div class="day-slot-note">Wenn Bauch unruhig ist – präventiv anlegen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">19:00</div>
+        <div class="day-slot-action">Entspanntes Abendessen</div>
+        <div class="day-slot-note">Kein Bildschirm beim Essen, frühzeitig zu Bett</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-name">Freitag</div>
+      <div class="day-theme">— Abschließen &amp; Reflektieren</div>
+    </div>
+    <div class="day-body">
+      <div class="day-slot">
+        <div class="day-slot-time">07:00</div>
+        <div class="day-slot-action">Leichtes Frühstück</div>
+        <div class="day-slot-note">Bewusst einfach halten – Darm vor dem Wochenende</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">08:30</div>
+        <div class="day-slot-action">Wochenziel setzen</div>
+        <div class="day-slot-note">Was soll heute noch erledigt werden? Puffer einplanen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">12:30</div>
+        <div class="day-slot-action">Lunchbox – Lieblingsrezept</div>
+        <div class="day-slot-note">Freitags was Besonderes mitbringen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">15:00</div>
+        <div class="day-slot-action">Wochenabschluss</div>
+        <div class="day-slot-note">Notizen auswerten, was war diese Woche der beste Tag?</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">17:00</div>
+        <div class="day-slot-action">Büro aufräumen</div>
+        <div class="day-slot-note">Notfallset auffüllen, Schreibtisch ordnen</div>
+      </div>
+      <div class="day-slot">
+        <div class="day-slot-time">Abends</div>
+        <div class="day-slot-action">Meal Prep Sonntag planen</div>
+        <div class="day-slot-note">Einkaufsliste schreiben – Woche beginnt am Sonntag</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top: 10px;">
+    <div class="insight-box-label">Wochenrückblick – 3 Fragen</div>
+    <div class="insight-box-text">
+      1. An welchem Tag hatte ich die wenigsten Symptome – und warum? &nbsp;
+      2. Welcher Trigger war diese Woche am deutlichsten? &nbsp;
+      3. Was möchte ich nächste Woche anders machen?
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     HÄUFIGE FEHLER & MISSVERSTÄNDNISSE
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Vertiefung · Häufige Fehler</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Was schief läuft</div>
+  <div class="content-title">Die 6 häufigsten Fehler –<br>und wie du sie <em>vermeidest</em></div>
+
+  <p class="body-text" style="margin-bottom: 12px;">
+    Die meisten Menschen scheitern nicht an fehlenden Informationen – sondern an Mustern, die sie nicht sehen. Diese Fehler machen selbst gut informierte Reizdarm-Betroffene regelmäßig.
+  </p>
+
+  <div class="mistake-block">
+    <div class="mistake-row">
+      <div class="mistake-row-title">Fehler 1: Alles auf einmal ändern</div>
+      <div class="mistake-row-desc">Wer gleichzeitig die Ernährung umstellt, täglich meditiert und jede Pause mit Bewegung füllt, überwältigt sein Nervensystem. Der Darm braucht Stabilität, keine Revolution.</div>
+      <div class="mistake-row-fix">→ Eine Veränderung pro Woche, konsequent umsetzen</div>
+    </div>
+    <div class="mistake-row">
+      <div class="mistake-row-title">Fehler 2: Low-FODMAP als Dauerlösung beibehalten</div>
+      <div class="mistake-row-desc">Low-FODMAP ist ein diagnostisches Tool, kein Lebensstil. Wer jahrelang streng FODMAP-arm isst, verschlechtert langfristig die Mikrobiom-Diversität, weil wichtige Präbiotika fehlen.</div>
+      <div class="mistake-row-fix">→ Nach 4–6 Wochen Reintroduktionsphase starten, persönliche Trigger identifizieren</div>
+    </div>
+    <div class="mistake-row">
+      <div class="mistake-row-title">Fehler 3: Symptome durch Aushalten meistern wollen</div>
+      <div class="mistake-row-desc">Viele Betroffene versuchen, Symptome zu ignorieren oder „durchzuhalten". Das verstärkt die Stressreaktion und erhöht die viszerale Sensitivität langfristig.</div>
+      <div class="mistake-row-fix">→ Symptome als Signale annehmen und darauf reagieren, nicht dagegen ankämpfen</div>
+    </div>
+    <div class="mistake-row">
+      <div class="mistake-row-title">Fehler 4: Nur auf Ernährung fokussieren</div>
+      <div class="mistake-row-desc">Ernährung ist wichtig – aber Stress, Schlaf und Bewegung beeinflussen den Reizdarm mindestens genauso stark. Wer nur die Diät optimiert, löst maximal 50% des Problems.</div>
+      <div class="mistake-row-fix">→ Alle vier Säulen gleichzeitig angehen: Essen, Stressmanagement, Schlaf, Bewegung</div>
+    </div>
+    <div class="mistake-row">
+      <div class="mistake-row-title">Fehler 5: Kein Trigger-Tagebuch führen</div>
+      <div class="mistake-row-desc">Ohne Dokumentation bleibt alles Vermutung. Der Mensch erinnert sich schlecht an Muster über Tage hinweg – das Gehirn rationalisiert lieber, als Zusammenhänge zu sehen.</div>
+      <div class="mistake-row-fix">→ Mindestens 2 Wochen täglich dokumentieren (5 Min. am Abend reichen)</div>
+    </div>
+    <div class="mistake-row">
+      <div class="mistake-row-title">Fehler 6: Zu lange ohne professionelle Unterstützung</div>
+      <div class="mistake-row-desc">Selbstmanagement ist wertvoll – aber bei starken Symptomen, unerklärlichem Gewichtsverlust, Blut im Stuhl oder über Monate anhaltenden Problemen braucht es medizinische Abklärung.</div>
+      <div class="mistake-row-fix">→ Gastroenterologen aufsuchen wenn Selbstmanagement nach 8 Wochen nicht hilft</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     PROFESSIONELLE UNTERSTÜTZUNG
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Vertiefung · Professionelle Hilfe</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Wann Unterstützung holen</div>
+  <div class="content-title">Professionelle<br><em>Unterstützung</em> finden</div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Selbstmanagement hat Grenzen. Diese Signale zeigen, dass du professionelle Begleitung brauchst – und das ist kein Versagen, sondern kluge Entscheidung.
+  </p>
+
+  <div class="warning-card" style="margin-bottom: 14px;">
+    <div class="warning-card-label">Sofort zum Arzt bei folgenden Symptomen</div>
+    <div class="warning-card-text">Blut im Stuhl · starker unbeabsichtigter Gewichtsverlust · Symptome die nachts auftreten und dich aufwecken · Anhaltende Symptome über 3 Monate trotz aller Maßnahmen · Fieber kombiniert mit Bauchschmerzen · Familie mit Darmkrebs in der Vorgeschichte</div>
+  </div>
+
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="resource-type">Gastroenterologie</div>
+      <div class="resource-item"><strong>Was sie machen:</strong> Ausschluss organischer Erkrankungen (Zöliakie, CED, Tumoren), SIBO-Test, IBS-Diagnose formalisieren</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>Wie finden:</strong> Hausarzt nach Überweisung fragen · Jameda.de nach Spezialisierung auf funktionelle Darmerkrankungen filtern</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Ernährungsberatung (FODMAP-zertifiziert)</div>
+      <div class="resource-item"><strong>Was sie machen:</strong> Begleitung der Low-FODMAP-Diät, Reintroduktion, personalisierter Ernährungsplan</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>Wie finden:</strong> VFED (Verband für Ernährung und Diätetik) · nach „FODMAP-zertifiziert" suchen · Monash University App enthält Beraterliste</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Psychotherapie (CBT / Hypnotherapie)</div>
+      <div class="resource-item"><strong>Was sie machen:</strong> Kognitive Verhaltenstherapie reduziert IBS-Symptome in Studien um 40–60%. Darm-gerichtete Hypnotherapie (nach Whorwell) ist ebenfalls klinisch validiert.</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>Wie finden:</strong> Kassenärztliche Vereinigung · Apps: Nerva (gut-directed hypnotherapy, englisch)</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Online-Ressourcen (Deutschland)</div>
+      <div class="resource-item"><strong>RDS e.V.</strong> – Reizdarmselbsthilfe e.V., Beratung und Community</div>
+      <div class="resource-item"><strong>Monash University FODMAP App</strong> – wissenschaftliche Referenz-App</div>
+      <div class="resource-item"><strong>Stiftung Darmgesundheit</strong> – kostenlose Infomaterialien</div>
+      <div class="resource-item"><strong>vivoDarm Instagram</strong> – tägliche Impulse, Rezepte, Community</div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top: 10px;">
+    <div class="tip-card-label">Das Gespräch mit dem Arzt vorbereiten</div>
+    <div class="tip-card-text">Nimm dein Trigger-Tagebuch mit (mindestens 2 Wochen) · Liste aller bisherigen Maßnahmen · Frage explizit nach SIBO-Test und Zöliakie-Ausschluss · Frage nach Überweisung zu Gastroenterologie und/oder FODMAP-Ernährungsberater</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     DEIN TRIGGER-PROTOKOLL
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Vertiefung · Trigger-Protokoll</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Dein persönliches Werkzeug</div>
+  <div class="content-title">Das <em>Trigger-Protokoll</em> –<br>Vorlage &amp; Anleitung</div>
+
+  <p class="body-text" style="margin-bottom: 8px;">
+    Fülle diese Tabelle täglich aus – abends, 5 Minuten vor dem Schlafen. Nach 2 Wochen siehst du Muster, die du vorher nicht gesehen hast. Kopiere diese Seite oder fotografiere sie als Vorlage.
+  </p>
+
+  <div class="tracker-wrap">
+    <div class="tp-toolbar">
+      <button class="tp-btn" id="tp-dates">📅 Datum ausfüllen</button>
+      <button class="tp-btn tp-btn-ghost" id="tp-row">+ Zeile</button>
+      <button class="tp-btn tp-btn-danger" id="tp-clear">Löschen</button>
+      <span class="tp-save-hint" id="tp-hint">✓ Gespeichert</span>
+    </div>
+    <table class="tracker-table" id="tp-table">
+      <thead>
+        <tr>
+          <th>Datum</th>
+          <th>Frühstück</th>
+          <th>Mittagessen</th>
+          <th>Snacks</th>
+          <th>Stress<br>(0–10)</th>
+          <th>Symptome<br>(0–10)</th>
+          <th>Stuhl<br>(Bristol)</th>
+          <th>Besonderes</th>
+        </tr>
+      </thead>
+      <tbody id="tp-tbody">
+        <tr class="ex">
+          <td>Mo, 3.2.</td>
+          <td>Hafer + Blaubeeren</td>
+          <td>Quinoa-Bowl</td>
+          <td>Reiswaffel, Tee</td>
+          <td>7</td>
+          <td>5</td>
+          <td>6</td>
+          <td>Präsentation</td>
+        </tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+        <tr><td contenteditable="true" data-col="0" data-ph="TT.MM."></td><td contenteditable="true" data-col="1" data-ph="Frühstück…"></td><td contenteditable="true" data-col="2" data-ph="Mittagessen…"></td><td contenteditable="true" data-col="3" data-ph="Snack…"></td><td contenteditable="true" data-col="4" data-ph="0–10"></td><td contenteditable="true" data-col="5" data-ph="0–10"></td><td contenteditable="true" data-col="6" data-ph="1–7"></td><td contenteditable="true" data-col="7" data-ph="Notiz…"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col" style="margin-top: 10px;">
+    <div class="insight-box" style="margin: 0;">
+      <div class="insight-box-label">Bristol-Skala Kurzreferenz</div>
+      <div class="insight-box-text">
+        1–2: Hart/Klumpen (IBS-C)<br>
+        3–4: Ideal (normal)<br>
+        5–6: Weich/Brei<br>
+        7: Flüssig (IBS-D)
+      </div>
+    </div>
+    <div class="tip-card" style="margin: 0;">
+      <div class="tip-card-label">Wochenauswertung</div>
+      <div class="tip-card-text">An welchem Tag waren Symptome am stärksten? Was war der Stresslevel? Was wurde gegessen? Muster nach 5–7 Tagen sichtbar machen.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE – BONUS: MEAL PREP REZEPTE
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Bonus · Meal-Prep-Rezepte für unterwegs</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Bonus-Kapitel</div>
+  <div class="content-title">Drei Rezepte für<br>die <em>Bürowoche</em></div>
+
+  <div class="recipe-block">
+    <div class="recipe-header">
+      <div class="recipe-title">Quinoa-Hähnchen-Bowl</div>
+      <div class="recipe-meta">
+        <div class="recipe-meta-item"><span class="recipe-meta-val">15'</span><span class="recipe-meta-key">Prep</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">20'</span><span class="recipe-meta-key">Koch</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">2</span><span class="recipe-meta-key">Port.</span></div>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <div class="recipe-section-label">Zutaten</div>
+        <ul class="recipe-ingredients">
+          <li>150 g Quinoa</li>
+          <li>2 Hähnchenbrustfilets</li>
+          <li>1 Zucchini, gewürfelt</li>
+          <li>1 Karotte, geraspelt</li>
+          <li>2 EL Olivenöl + Zitronensaft</li>
+          <li>Salz, Kurkuma, Ingwer</li>
+          <li>Handvoll Rucola</li>
+        </ul>
+        <span class="recipe-tag">Low-FODMAP · glutenfrei</span>
+      </div>
+      <div>
+        <div class="recipe-section-label">Zubereitung</div>
+        <ol class="recipe-steps">
+          <li>Quinoa mit doppelter Wassermenge 15 Min. köcheln lassen</li>
+          <li>Hähnchen mit Gewürzen 8 Min. in Pfanne anbraten</li>
+          <li>Zucchini dazugeben, weitere 5 Min. garen</li>
+          <li>Alle Zutaten in Box schichten, Dressing separat</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="recipe-block">
+    <div class="recipe-header">
+      <div class="recipe-title">Lachspfanne mit Süßkartoffeln</div>
+      <div class="recipe-meta">
+        <div class="recipe-meta-item"><span class="recipe-meta-val">10'</span><span class="recipe-meta-key">Prep</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">25'</span><span class="recipe-meta-key">Koch</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">2</span><span class="recipe-meta-key">Port.</span></div>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <div class="recipe-section-label">Zutaten</div>
+        <ul class="recipe-ingredients">
+          <li>2 Lachsfilets (á 150 g)</li>
+          <li>300 g Süßkartoffeln, gewürfelt</li>
+          <li>150 g Spinat (TK)</li>
+          <li>2 EL Olivenöl + Zitrone</li>
+          <li>Salz, Paprika, frischer Dill</li>
+        </ul>
+        <span class="recipe-tag">Omega-3 · entzündungshemmend</span>
+      </div>
+      <div>
+        <div class="recipe-section-label">Zubereitung</div>
+        <ol class="recipe-steps">
+          <li>Süßkartoffeln 20 Min. bei 200°C im Ofen rösten</li>
+          <li>Lachs 4 Min. je Seite in Pfanne anbraten</li>
+          <li>Spinat in Restwärme auftauen</li>
+          <li>Alles in Box, Zitrone direkt drüber</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="recipe-block">
+    <div class="recipe-header">
+      <div class="recipe-title">Ingwer-Karotten-Suppe (Thermoskanne)</div>
+      <div class="recipe-meta">
+        <div class="recipe-meta-item"><span class="recipe-meta-val">10'</span><span class="recipe-meta-key">Prep</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">20'</span><span class="recipe-meta-key">Koch</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">3</span><span class="recipe-meta-key">Port.</span></div>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <div class="recipe-section-label">Zutaten</div>
+        <ul class="recipe-ingredients">
+          <li>500 g Karotten, grob geschnitten</li>
+          <li>600 ml Gemüsebrühe (ohne Zwiebel)</li>
+          <li>2 cm frischer Ingwer</li>
+          <li>1 TL Kurkuma</li>
+          <li>1 EL Kokosöl + Kokosmilch</li>
+        </ul>
+        <span class="recipe-tag">Darmbeschichtend · wärmend</span>
+      </div>
+      <div>
+        <div class="recipe-section-label">Zubereitung</div>
+        <ol class="recipe-steps">
+          <li>Karotten 15 Min. in Brühe weich kochen</li>
+          <li>Mit Ingwer, Kurkuma und Kokosöl pürieren</li>
+          <li>Mit Kokosmilch cremig rühren, abschmecken</li>
+          <li>In vorgewärmte Thermoskanne füllen</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     BONUS: WEITERE REZEPTE (4 + 5)
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Bonus · Weitere Rezepte</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Bonus-Rezepte</div>
+  <div class="content-title">Noch mehr Rezepte<br>für die <em>Bürowoche</em></div>
+
+  <div class="recipe-block">
+    <div class="recipe-header">
+      <div class="recipe-title">Overnight Oats mit Blaubeeren &amp; Mandelmus</div>
+      <div class="recipe-meta">
+        <div class="recipe-meta-item"><span class="recipe-meta-val">5'</span><span class="recipe-meta-key">Prep</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">0'</span><span class="recipe-meta-key">Koch</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">1</span><span class="recipe-meta-key">Port.</span></div>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <div class="recipe-section-label">Zutaten</div>
+        <ul class="recipe-ingredients">
+          <li>60 g Haferflocken, zart</li>
+          <li>180 ml Hafermilch, ungesüßt</li>
+          <li>1 EL Mandelmus</li>
+          <li>80 g Blaubeeren</li>
+          <li>1 TL Chiasamen (optional)</li>
+          <li>Prise Zimt</li>
+        </ul>
+        <span class="recipe-tag">Prep: Abends · Ready: Morgens</span>
+      </div>
+      <div>
+        <div class="recipe-section-label">Zubereitung</div>
+        <ol class="recipe-steps">
+          <li>Haferflocken mit Hafermilch in verschließbarem Glas verrühren</li>
+          <li>Mandelmus und Chiasamen unterrühren</li>
+          <li>Mit Zimt würzen, Deckel drauf</li>
+          <li>Über Nacht in den Kühlschrank</li>
+          <li>Morgens mit Blaubeeren toppen</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="recipe-block">
+    <div class="recipe-header">
+      <div class="recipe-title">Hirtenkäse-Quinoa-Salat zum Mitnehmen</div>
+      <div class="recipe-meta">
+        <div class="recipe-meta-item"><span class="recipe-meta-val">10'</span><span class="recipe-meta-key">Prep</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">15'</span><span class="recipe-meta-key">Koch</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">2</span><span class="recipe-meta-key">Port.</span></div>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <div class="recipe-section-label">Zutaten</div>
+        <ul class="recipe-ingredients">
+          <li>150 g Quinoa (gekocht)</li>
+          <li>100 g Hirtenkäse (laktosearm)</li>
+          <li>1 Gurke, gewürfelt</li>
+          <li>200 g Kirschtomaten, halbiert</li>
+          <li>Babyspinat (2 Handvoll)</li>
+          <li>3 EL Olivenöl + Zitronensaft</li>
+          <li>Frische Petersilie, Salz, Pfeffer</li>
+        </ul>
+        <span class="recipe-tag">Bleibt 2 Tage frisch im Kühlschrank</span>
+      </div>
+      <div>
+        <div class="recipe-section-label">Zubereitung</div>
+        <ol class="recipe-steps">
+          <li>Quinoa nach Packungsanweisung kochen, abkühlen lassen</li>
+          <li>Gurke, Tomaten klein würfeln</li>
+          <li>Alle Zutaten in großer Schüssel vermengen</li>
+          <li>Dressing separat in kleinem Behälter mitnehmen</li>
+          <li>Erst kurz vor dem Essen mischen</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="recipe-block">
+    <div class="recipe-header">
+      <div class="recipe-title">Reisnudeln mit Hähnchen &amp; Erdnusssauce</div>
+      <div class="recipe-meta">
+        <div class="recipe-meta-item"><span class="recipe-meta-val">10'</span><span class="recipe-meta-key">Prep</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">15'</span><span class="recipe-meta-key">Koch</span></div>
+        <div class="recipe-meta-item"><span class="recipe-meta-val">2</span><span class="recipe-meta-key">Port.</span></div>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <div class="recipe-section-label">Zutaten</div>
+        <ul class="recipe-ingredients">
+          <li>180 g Reisnudeln</li>
+          <li>200 g Hähnchenbrust, in Streifen</li>
+          <li>2 EL Erdnussmus, naturell</li>
+          <li>2 EL Tamari (glutenfreie Soja)</li>
+          <li>1 EL Zitronensaft + Ingwer</li>
+          <li>Karotte, geraspelt · Gurke</li>
+        </ul>
+        <span class="recipe-tag">Glutenfrei · Low-FODMAP (kein Knoblauch)</span>
+      </div>
+      <div>
+        <div class="recipe-section-label">Zubereitung</div>
+        <ol class="recipe-steps">
+          <li>Reisnudeln 5 Min. in kochendem Wasser garen</li>
+          <li>Hähnchen in Pfanne 8 Min. anbraten</li>
+          <li>Erdnussmus + Tamari + Zitrone + Ingwer verrühren</li>
+          <li>Alles mischen, Karotte und Gurke dazu</li>
+          <li>Sauce separat mitnehmen</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     WEITERFÜHRENDE RESSOURCEN
+═══════════════════════════════════════════════════════ -->
+<div class="page content-page">
+  <div class="page-header">
+    <div class="page-chapter">Bonus · Ressourcen</div>
+    <div class="page-brand">vivoDarm</div>
+  </div>
+
+  <div class="section-label">Weiterführendes Wissen</div>
+  <div class="content-title">Ressourcen &amp;<br><em>Empfehlungen</em></div>
+
+  <p class="body-text" style="margin-bottom: 14px;">
+    Du hast jetzt ein solides Fundament. Hier sind die besten Quellen, um tiefer einzusteigen – von evidenzbasierter App bis zum führenden Fachbuch.
+  </p>
+
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="resource-type">Bücher (Deutsch)</div>
+      <div class="resource-item"><strong>„Der Darm mit Charme"</strong> – Giulia Enders<br>Der perfekte Einstieg, humorvoll &amp; wissenschaftlich</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>„Darm gut, alles gut"</strong> – Dr. Viola Andresen<br>Spezifisch für Reizdarmsyndrom, praxisnah</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>„Das Stressprotokoll"</strong> – Dr. Ulrich Kraft<br>Stress-Darm-Zusammenhang im Detail erklärt</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Apps (empfohlen)</div>
+      <div class="resource-item"><strong>Monash University FODMAP</strong> – Die wissenschaftliche Referenz, englisch, kostenpflichtig</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>Nerva</strong> – Gut-directed hypnotherapy, klinisch validiert, englisch</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>MyFitnessPal / Cronometer</strong> – Für genaue Ernährungsdokumentation</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>Calm / Headspace</strong> – Body Scan und Meditationen</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Organisationen (Deutschland)</div>
+      <div class="resource-item"><strong>RDS e.V.</strong> – Reizdarmselbsthilfe e.V.<br>Beratung, Community, Arztliste: rds-ev.de</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>DCCV e.V.</strong> – Deutsche Crohn/Colitis-Vereinigung<br>Auch für Reizdarm-Betroffene relevant</div>
+      <div class="resource-item" style="margin-top: 6px;"><strong>VFED</strong> – Ernährungsberater-Suche mit FODMAP-Qualifikation: vfed.de</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Folge vivoDarm</div>
+      <div class="resource-item"><strong>Instagram @vivoDarm</strong> – Tägliche Impulse, Rezepte, Tipps und ehrliches Wissen rund um Darm, Stress und Büroalltag</div>
+      <div class="resource-item" style="margin-top: 6px;">Weitere Guides, Kurse und Community-Angebote folgen – bleibe dran und teile diesen Ratgeber, wenn er dir geholfen hat.</div>
+      <div style="margin-top: 12px; padding: 10px 14px; background: var(--sage-light); border-radius: 8px; font-size: 12px; color: var(--sage-text);">
+        <strong>Zwei Free Guides verfügbar:</strong><br>
+        → Die 10 Friedensstifter (Ernährung)<br>
+        → Vagus Quick Start (Nervensystem)
+      </div>
+    </div>
+  </div>
+
+  <div class="pull-quote" style="margin-top: 14px;">
+    <div class="pull-quote-deco">"</div>
+    <div class="pull-quote-text">Wissen ist der erste Schritt. Der zweite Schritt ist, es täglich zu leben. Der dritte – und entscheidende – Schritt ist, nicht aufzuhören.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SEITE – CLOSING
+═══════════════════════════════════════════════════════ -->
+<div class="page closing-page">
+  <svg class="closing-icon" viewBox="0 0 24 24" fill="none" stroke="var(--sage-mid)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22V12"/>
+    <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+    <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+  </svg>
+
+  <div class="closing-title">Dein Büroleben<br>gehört dir zurück.</div>
+
+  <p class="closing-text">
+    Reizdarm im Büro zu haben, bedeutet nicht, weniger leistungsfähig zu sein – es bedeutet, andere Strategien zu brauchen. Du weißt jetzt, welche das sind.
+  </p>
+
+  <p class="closing-text">
+    Fang mit einer einzigen Veränderung an. Morgen früh. Vielleicht der Mittagsspaziergang, vielleicht das Frühstück, vielleicht die Atemübung vor dem ersten Meeting. Eine Sache – konsequent, eine Woche lang. Der Rest kommt von selbst.
+  </p>
+
+  <div class="closing-handle">@vivoDarm</div>
+
+  <p class="closing-text" style="font-size: 13px; color: rgba(245,241,235,0.55);">
+    Auf Instagram begleite ich dich mit täglichen Impulsen, Rezepten und ehrlichem Wissen rund um Darm, Stress und Büroalltag – ohne Buzzwords, dafür mit echtem Mehrwert.
+  </p>
+
+  <div class="closing-divider"></div>
+
+  <div class="closing-disclaimer">
+    <div class="closing-disclaimer-label">Medizinischer Hinweis</div>
+    <div class="closing-disclaimer-text">
+      Dieser Ratgeber dient der allgemeinen Gesundheitsförderung und ersetzt keine ärztliche Beratung oder Behandlung. Bei anhaltenden oder starken Beschwerden wende dich bitte an einen Arzt oder Therapeuten mit Spezialisierung auf funktionelle Magen-Darm-Erkrankungen.
+    </div>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <div style="font-family: 'Inter', sans-serif; font-size: 16px; letter-spacing: 3px; color: var(--sage-mid); font-weight: 600; text-transform: uppercase;">vivoDarm</div>
+    <div style="font-size: 11px; color: rgba(245,241,235,0.35); margin-top: 5px; letter-spacing: 0.5px;">Darmgesundheit im Alltag · Erste Ausgabe 2025</div>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  const KEY = 'vd_trigger_protokoll_v1';
+  const tbody = document.getElementById('tp-tbody');
+  const hint  = document.getElementById('tp-hint');
+  if (!tbody) return;
+
+  const PH = ['TT.MM.','Frühstück…','Mittagessen…','Snack…','0–10','0–10','1–7','Notiz…'];
+
+  function makeRow(index) {
+    const tr = document.createElement('tr');
+    PH.forEach((ph, ci) => {
+      const td = document.createElement('td');
+      td.contentEditable = 'true';
+      td.dataset.col = ci;
+      td.dataset.ph = ph;
+      tr.appendChild(td);
+    });
+    attachListeners(tr);
+    return tr;
+  }
+
+  function colorCell(td) {
+    const col = parseInt(td.dataset.col);
+    const v   = parseInt(td.innerText.trim());
+    td.classList.remove('tp-low','tp-mid','tp-high','tp-ok','tp-warn');
+    if (col === 4 || col === 5) {
+      if (!isNaN(v)) {
+        if (v <= 3) td.classList.add('tp-low');
+        else if (v <= 6) td.classList.add('tp-mid');
+        else td.classList.add('tp-high');
+      }
+    } else if (col === 6) {
+      if (!isNaN(v)) {
+        td.classList.add(v >= 3 && v <= 4 ? 'tp-ok' : 'tp-warn');
+      }
+    }
+  }
+
+  function getRows() {
+    return Array.from(tbody.querySelectorAll('tr:not(.ex)'));
+  }
+
+  function save() {
+    const data = getRows().map(tr =>
+      Array.from(tr.querySelectorAll('td[contenteditable]')).map(td => td.innerText.trim())
+    );
+    localStorage.setItem(KEY, JSON.stringify(data));
+    hint.classList.add('show');
+    clearTimeout(hint._t);
+    hint._t = setTimeout(() => hint.classList.remove('show'), 1500);
+  }
+
+  function load() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+    if (!data) return;
+    const rows = getRows();
+    data.forEach((rowData, ri) => {
+      let row = rows[ri];
+      if (!row) { row = makeRow(ri); tbody.appendChild(row); }
+      rowData.forEach((val, ci) => {
+        const td = row.querySelectorAll('td[contenteditable]')[ci];
+        if (td && val) { td.innerText = val; colorCell(td); }
+      });
+    });
+  }
+
+  function attachListeners(tr) {
+    const cells = tr.querySelectorAll('td[contenteditable]');
+    cells.forEach((td, ci) => {
+      td.addEventListener('input', () => { colorCell(td); save(); });
+      td.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); }
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const all = Array.from(tbody.querySelectorAll('td[contenteditable]'));
+          const next = all[all.indexOf(td) + (e.shiftKey ? -1 : 1)];
+          if (next) next.focus();
+        }
+      });
+      td.addEventListener('paste', e => {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+        document.execCommand('insertText', false, text);
+      });
+    });
+  }
+
+  // Init existing rows
+  getRows().forEach(tr => attachListeners(tr));
+  load();
+
+  // Buttons
+  document.getElementById('tp-dates')?.addEventListener('click', () => {
+    const today = new Date();
+    getRows().forEach((tr, ri) => {
+      const td = tr.querySelector('td[data-col="0"]');
+      if (td && !td.innerText.trim()) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + ri);
+        td.innerText = `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.`;
+      }
+    });
+    save();
+  });
+
+  document.getElementById('tp-row')?.addEventListener('click', () => {
+    const row = makeRow(getRows().length);
+    tbody.appendChild(row);
+    row.querySelector('td[contenteditable]').focus();
+  });
+
+  document.getElementById('tp-clear')?.addEventListener('click', () => {
+    if (!confirm('Alle Einträge löschen?')) return;
+    getRows().forEach(tr => {
+      tr.querySelectorAll('td[contenteditable]').forEach(td => {
+        td.innerText = '';
+        td.classList.remove('tp-low','tp-mid','tp-high','tp-ok','tp-warn');
+      });
+    });
+    localStorage.removeItem(KEY);
+  });
+})();
+</script>
+</body>
+</html>

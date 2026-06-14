@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darm-Meditation – vivoDarm</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --forest:#1a3520;
+  --forest-mid:#2c4a2e;
+  --sage:#4a7c5f;
+  --sage-light:#7aab8a;
+  --cream:#faf8f5;
+  --amber:#c8842a;
+  --amber-light:#fdf3e3;
+  --gold:#e8c56a;
+}
+
+html,body{
+  height:100%;
+  background:radial-gradient(ellipse at 30% 20%, #1e3d22 0%, #0f1f12 55%, #080e09 100%);
+  font-family:'Inter',sans-serif;
+  color:var(--cream);
+  overflow:hidden;
+}
+
+/* ── PARTICLES ──────────────────────────────────────── */
+#particles{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+
+/* ── LAYOUT ─────────────────────────────────────────── */
+.app{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:space-between;
+  height:100vh;
+  padding:28px 24px 24px;
+  max-width:700px;
+  margin:0 auto;
+}
+
+/* ── HEADER ─────────────────────────────────────────── */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;
+}
+.brand{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+}
+.brand-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--sage-light);
+}
+.freq-badge{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:5px 12px;
+  font-size:10px;font-weight:500;letter-spacing:1px;
+  color:rgba(255,255,255,0.5);
+}
+.freq-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--sage-light);
+  animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* ── PHASE LABEL ────────────────────────────────────── */
+.phase-label{
+  font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+  transition:opacity 0.5s;
+}
+
+/* ── CENTER SECTION ─────────────────────────────────── */
+.center{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:36px;width:100%;
+}
+
+/* ── BREATHING CIRCLE ───────────────────────────────── */
+.breath-wrap{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  width:220px;height:220px;
+}
+
+.breath-outer{
+  position:absolute;
+  width:220px;height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(74,124,95,0.12) 0%, rgba(74,124,95,0.03) 60%, transparent 100%);
+  animation:breathe-outer 8s ease-in-out infinite;
+}
+.breath-ring{
+  position:absolute;
+  width:190px;height:190px;
+  border-radius:50%;
+  border:1px solid rgba(122,171,138,0.2);
+  animation:breathe-ring 8s ease-in-out infinite;
+}
+.breath-inner{
+  position:absolute;
+  width:140px;height:140px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(74,124,95,0.25) 0%, rgba(44,74,46,0.15) 60%, transparent 100%);
+  border:1px solid rgba(122,171,138,0.35);
+  animation:breathe-inner 8s ease-in-out infinite;
+  box-shadow:0 0 40px rgba(74,124,95,0.2), inset 0 0 30px rgba(74,124,95,0.1);
+}
+.breath-core{
+  width:72px;height:72px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(122,171,138,0.6) 0%, rgba(74,124,95,0.3) 70%);
+  border:1px solid rgba(122,171,138,0.5);
+  display:flex;align-items:center;justify-content:center;
+  animation:breathe-core 8s ease-in-out infinite;
+  box-shadow:0 0 20px rgba(74,124,95,0.4);
+  position:relative;z-index:1;
+}
+.breath-icon{
+  font-size:24px;
+  animation:breathe-icon 8s ease-in-out infinite;
+}
+.breath-hint{
+  position:absolute;
+  bottom:-32px;
+  font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+  transition:opacity 0.5s;
+  white-space:nowrap;
+}
+
+/* Breathing animation: 4s in, 2s hold, 6s out = 12s cycle */
+@keyframes breathe-outer{
+  0%{transform:scale(0.85);opacity:0.6;}
+  33%{transform:scale(1.12);opacity:1;}
+  50%{transform:scale(1.12);opacity:1;}
+  100%{transform:scale(0.85);opacity:0.6;}
+}
+@keyframes breathe-ring{
+  0%{transform:scale(0.88);opacity:0.4;}
+  33%{transform:scale(1.08);opacity:0.9;}
+  50%{transform:scale(1.08);opacity:0.9;}
+  100%{transform:scale(0.88);opacity:0.4;}
+}
+@keyframes breathe-inner{
+  0%{transform:scale(0.9);opacity:0.7;}
+  33%{transform:scale(1.1);opacity:1;}
+  50%{transform:scale(1.1);opacity:1;}
+  100%{transform:scale(0.9);opacity:0.7;}
+}
+@keyframes breathe-core{
+  0%{transform:scale(0.92);}
+  33%{transform:scale(1.08);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(0.92);}
+}
+@keyframes breathe-icon{
+  0%{opacity:0.6;}
+  33%{opacity:1;}
+  50%{opacity:1;}
+  100%{opacity:0.6;}
+}
+
+/* ── MEDITATION TEXT ────────────────────────────────── */
+.text-card{
+  width:100%;max-width:560px;
+  text-align:center;
+  min-height:100px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;
+}
+.meditation-text{
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-style:italic;
+  line-height:1.6;
+  color:rgba(255,255,255,0.88);
+  transition:opacity 0.8s ease;
+}
+.meditation-sub{
+  font-size:12px;
+  color:rgba(255,255,255,0.35);
+  letter-spacing:0.5px;
+  line-height:1.6;
+  transition:opacity 0.8s ease;
+}
+.text-fade{opacity:0;}
+
+/* ── TIMER & PROGRESS ───────────────────────────────── */
+.timer-wrap{width:100%;max-width:480px;}
+.timer-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;
+}
+.timer-elapsed{
+  font-size:12px;font-weight:500;
+  color:rgba(255,255,255,0.4);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0.5px;
+}
+.timer-total{
+  font-size:12px;
+  color:rgba(255,255,255,0.25);
+}
+.progress-track{
+  width:100%;height:2px;
+  background:rgba(255,255,255,0.08);
+  border-radius:2px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg, var(--sage) 0%, var(--sage-light) 100%);
+  border-radius:2px;
+  transition:width 1s linear;
+}
+
+/* ── CONTROLS ───────────────────────────────────────── */
+.controls{
+  width:100%;max-width:480px;
+  display:flex;flex-direction:column;
+  align-items:center;
+  gap:20px;
+}
+
+.ctrl-row{
+  display:flex;align-items:center;gap:20px;
+}
+
+.btn-main{
+  width:64px;height:64px;
+  border-radius:50%;
+  background:rgba(74,124,95,0.3);
+  border:1.5px solid rgba(122,171,138,0.5);
+  color:var(--cream);
+  font-size:22px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+  outline:none;
+  box-shadow:0 0 20px rgba(74,124,95,0.2);
+}
+.btn-main:hover{
+  background:rgba(74,124,95,0.5);
+  border-color:rgba(122,171,138,0.8);
+  box-shadow:0 0 30px rgba(74,124,95,0.4);
+  transform:scale(1.05);
+}
+.btn-main:active{transform:scale(0.97);}
+
+.btn-sm{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.5);
+  font-size:15px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+  outline:none;
+}
+.btn-sm:hover{background:rgba(255,255,255,0.1);color:var(--cream);}
+.btn-sm.active{color:var(--sage-light);border-color:var(--sage);}
+
+/* Volume slider */
+.vol-wrap{
+  display:flex;align-items:center;gap:10px;
+  font-size:14px;color:rgba(255,255,255,0.3);
+}
+.vol-slider{
+  -webkit-appearance:none;
+  width:100px;height:2px;
+  border-radius:2px;
+  background:rgba(255,255,255,0.15);
+  outline:none;cursor:pointer;
+}
+.vol-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:12px;height:12px;
+  border-radius:50%;
+  background:var(--sage-light);
+  cursor:pointer;
+}
+.vol-slider::-moz-range-thumb{
+  width:12px;height:12px;
+  border-radius:50%;
+  background:var(--sage-light);
+  border:none;cursor:pointer;
+}
+
+/* ── FREQ INFO ──────────────────────────────────────── */
+.freq-info{
+  display:flex;gap:20px;
+  font-size:10px;color:rgba(255,255,255,0.25);
+  letter-spacing:0.5px;
+}
+.freq-item{display:flex;align-items:center;gap:5px;}
+.freq-item-dot{
+  width:5px;height:5px;border-radius:50%;
+}
+
+/* ── START SCREEN ───────────────────────────────────── */
+#start-screen{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(ellipse at 30% 20%, #1e3d22 0%, #0f1f12 55%, #080e09 100%);
+  z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 24px;
+  text-align:center;
+  gap:0;
+  transition:opacity 0.8s ease;
+}
+#start-screen.hidden{opacity:0;pointer-events:none;}
+.start-eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+  margin-bottom:20px;
+}
+.start-title{
+  font-family:'Playfair Display',serif;
+  font-size:44px;font-weight:700;
+  line-height:1.15;
+  color:white;
+  margin-bottom:12px;
+}
+.start-title em{font-style:italic;color:rgba(255,255,255,0.6);}
+.start-sub{
+  font-size:14px;font-weight:300;
+  color:rgba(255,255,255,0.5);
+  line-height:1.7;
+  max-width:380px;
+  margin-bottom:40px;
+}
+.freq-cards{
+  display:flex;gap:12px;
+  margin-bottom:40px;
+  flex-wrap:wrap;justify-content:center;
+}
+.freq-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  padding:14px 18px;
+  text-align:left;
+  min-width:130px;
+}
+.freq-card-hz{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;
+  color:var(--sage-light);
+  margin-bottom:4px;
+}
+.freq-card-name{
+  font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);
+  margin-bottom:3px;
+}
+.freq-card-desc{
+  font-size:10px;color:rgba(255,255,255,0.3);line-height:1.4;
+}
+.btn-start{
+  background:rgba(74,124,95,0.3);
+  border:1.5px solid rgba(122,171,138,0.5);
+  color:white;
+  font-family:'Inter',sans-serif;
+  font-size:14px;font-weight:500;
+  letter-spacing:1px;
+  padding:14px 40px;
+  border-radius:40px;
+  cursor:pointer;
+  transition:all 0.2s;
+  margin-bottom:16px;
+  box-shadow:0 0 20px rgba(74,124,95,0.2);
+}
+.btn-start:hover{
+  background:rgba(74,124,95,0.5);
+  box-shadow:0 0 30px rgba(74,124,95,0.4);
+  transform:scale(1.02);
+}
+.start-note{
+  font-size:11px;color:rgba(255,255,255,0.25);
+  max-width:340px;line-height:1.6;
+}
+
+/* ── CANVAS WAVEFORM ────────────────────────────────── */
+#waveform{
+  position:fixed;
+  bottom:0;left:0;width:100%;
+  height:120px;
+  opacity:0.15;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── VOICE STATUS ───────────────────────────────────── */
+.voice-status{
+  font-size:10px;color:rgba(255,255,255,0.25);
+  letter-spacing:0.5px;
+  height:14px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<canvas id="waveform"></canvas>
+
+<!-- START SCREEN -->
+<div id="start-screen">
+  <div class="start-eyebrow">vivoDarm · Geführte Meditation</div>
+  <div class="start-title">Darm-<em>Meditation</em></div>
+  <div class="start-sub">10 Minuten Tiefenentspannung für die Darm-Hirn-Achse – mit Binaural Beats und geführter Stimme.</div>
+
+  <div class="freq-cards">
+    <div class="freq-card">
+      <div class="freq-card-hz">10 Hz</div>
+      <div class="freq-card-name">Alpha Binaural Beat</div>
+      <div class="freq-card-desc">Tiefenentspannung, dämpft Cortisolreaktion</div>
+    </div>
+    <div class="freq-card">
+      <div class="freq-card-hz">174 Hz</div>
+      <div class="freq-card-name">Fundament-Ton</div>
+      <div class="freq-card-desc">Erdend, lindert Spannungsgefühle im Bauch</div>
+    </div>
+    <div class="freq-card">
+      <div class="freq-card-hz">528 Hz</div>
+      <div class="freq-card-name">Heilungs-Frequenz</div>
+      <div class="freq-card-desc">Zellregeneration, Parasympathikus-Aktivierung</div>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startMeditation()">Meditation beginnen</button>
+  <div class="start-note">Benutze Kopfhörer für die beste Wirkung der Binaural Beats. Sorge für einen ruhigen Platz, an dem du 10 Minuten ungestört bist.</div>
+</div>
+
+<!-- MAIN PLAYER -->
+<div class="app">
+
+  <div class="header">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      vivoDarm
+    </div>
+    <div class="freq-badge">
+      <div class="freq-dot"></div>
+      Alpha 10 Hz · 174 Hz · 528 Hz
+    </div>
+  </div>
+
+  <div class="center">
+
+    <div class="phase-label" id="phase-label">Ankommen &amp; Einatmen</div>
+
+    <div class="breath-wrap">
+      <div class="breath-outer"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-inner"></div>
+      <div class="breath-core">
+        <div class="breath-icon">🌿</div>
+      </div>
+      <div class="breath-hint" id="breath-hint">Einatmen …</div>
+    </div>
+
+    <div class="text-card">
+      <div class="meditation-text" id="med-text">Komm zur Ruhe. Dieser Moment gehört dir.</div>
+      <div class="meditation-sub" id="med-sub">Schließ die Augen, wenn du möchtest.</div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <div class="timer-wrap">
+      <div class="timer-row">
+        <div class="timer-elapsed" id="timer-elapsed">0:00</div>
+        <div class="timer-total">10:00</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="btn-sm" id="btn-restart" onclick="restartMeditation()" title="Neu starten">↩</button>
+      <button class="btn-main" id="btn-play" onclick="togglePlay()">▶</button>
+      <button class="btn-sm" id="btn-voice" onclick="toggleVoice()" title="Stimme ein/aus" class="active">🔊</button>
+    </div>
+
+    <div class="vol-wrap">
+      🔈
+      <input type="range" class="vol-slider" id="vol-slider" min="0" max="100" value="70" oninput="setVolume(this.value)">
+      🔉
+    </div>
+
+    <div class="voice-status" id="voice-status"></div>
+
+    <div class="freq-info">
+      <div class="freq-item">
+        <div class="freq-item-dot" style="background:#4a7c5f;"></div>
+        Binaural 10 Hz
+      </div>
+      <div class="freq-item">
+        <div class="freq-item-dot" style="background:#6a5a3a;"></div>
+        Drone 174 Hz
+      </div>
+      <div class="freq-item">
+        <div class="freq-item-dot" style="background:#5a6a7a;"></div>
+        Heilton 528 Hz
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ══ MEDITATION SCRIPT ═══════════════════════════════════════════
+var TOTAL = 600; // 10 minutes in seconds
+
+var PHASES = [
+  { name: 'Ankommen', start: 0, end: 90, color: '#2c4a2e' },
+  { name: 'Tiefes Atmen', start: 90, end: 210, color: '#2a3a4a' },
+  { name: 'Körperscan', start: 210, end: 330, color: '#1e2e3a' },
+  { name: 'Visualisierung', start: 330, end: 510, color: '#2e1a2e' },
+  { name: 'Affirmationen', start: 510, end: 570, color: '#1a2e1a' },
+  { name: 'Ausklingen', start: 570, end: 600, color: '#1a3520' }
+];
+
+// Each segment: { t: start_seconds, text: main_text, sub: sub_text, phase: 'Phase Name', breath: 'hint' }
+var SEGMENTS = [
+  // Phase 1: Ankommen (0-90s)
+  { t:0,   text:'Willkommen zu deiner Darm-Meditation.', sub:'Finde eine bequeme Position – sitzend oder liegend.', phase:'Ankommen', breath:'Einatmen …' },
+  { t:12,  text:'Lass die Augen sanft schließen.', sub:'Lass los, was du gerade noch gedacht hast.', phase:'Ankommen', breath:'Ausatmen …' },
+  { t:24,  text:'Dieser Moment gehört dir und deinem Körper.', sub:'Du musst jetzt nichts tun, nichts leisten.', phase:'Ankommen', breath:'Einatmen …' },
+  { t:38,  text:'Spüre den Kontakt mit dem Stuhl oder der Unterlage.', sub:'Spüre dein Gewicht. Du bist getragen.', phase:'Ankommen', breath:'Ausatmen …' },
+  { t:54,  text:'Atme jetzt tief durch die Nase ein …', sub:'Und langsam, lang durch den Mund aus.', phase:'Ankommen', breath:'Einatmen …' },
+  { t:70,  text:'Noch einmal. Einatmen … und ausatmen.', sub:'Spüre, wie sich dein Bauchraum weitet und sinkt.', phase:'Ankommen', breath:'Ausatmen …' },
+
+  // Phase 2: Atemübung (90-210s)
+  { t:90,  text:'Wir atmen jetzt gemeinsam im 4-2-6-Rhythmus.', sub:'Vier Sekunden ein · Zwei halten · Sechs lang aus.', phase:'Tiefes Atmen', breath:'Bereit …' },
+  { t:108, text:'Einatmen … zwei … drei … vier …', sub:'Sanft durch die Nase.', phase:'Tiefes Atmen', breath:'Einatmen …' },
+  { t:122, text:'Halten … zwei …', sub:'Ruhig halten.', phase:'Tiefes Atmen', breath:'Halten …' },
+  { t:130, text:'Ausatmen … zwei … drei … vier … fünf … sechs …', sub:'Alles loslassen.', phase:'Tiefes Atmen', breath:'Ausatmen …' },
+  { t:145, text:'Dieser Atemrhythmus beruhigt deinen Vagusnerv direkt.', sub:'Die lange Ausatmung aktiviert das parasympathische Nervensystem.', phase:'Tiefes Atmen', breath:'Einatmen …' },
+  { t:162, text:'Einatmen … zwei … drei … vier …', sub:'', phase:'Tiefes Atmen', breath:'Einatmen …' },
+  { t:176, text:'Halten … zwei …', sub:'', phase:'Tiefes Atmen', breath:'Halten …' },
+  { t:184, text:'Ausatmen … zwei … drei … vier … fünf … sechs …', sub:'Dein Darm entspannt sich mit jedem Ausatmen.', phase:'Tiefes Atmen', breath:'Ausatmen …' },
+
+  // Phase 3: Körperscan (210-330s)
+  { t:210, text:'Lenk deine Aufmerksamkeit sanft zu deinem Bauch.', sub:'Kein Urteil. Keine Erwartung. Nur Wahrnehmung.', phase:'Körperscan', breath:'Einatmen …' },
+  { t:230, text:'Spüre deinen Bauch beim Einatmen weiten …', sub:'Beim Ausatmen sanft sinken.', phase:'Körperscan', breath:'Ausatmen …' },
+  { t:248, text:'Dein Darm arbeitet. In Stille. Unermüdlich.', sub:'Sende ihm Dankbarkeit.', phase:'Körperscan', breath:'Einatmen …' },
+  { t:265, text:'Wenn du Spannung oder Enge spürst – nimm sie wahr,', sub:'ohne sie zu bewerten. Sie darf da sein.', phase:'Körperscan', breath:'Ausatmen …' },
+  { t:285, text:'Mit jedem Atemzug wird der Raum im Bauchraum weicher.', sub:'Die feinen Muskeln dürfen sich lösen.', phase:'Körperscan', breath:'Einatmen …' },
+  { t:308, text:'Dein Darm-Nervensystem empfängt gerade ein Signal:', sub:'Du bist sicher. Du bist in Ruhe.', phase:'Körperscan', breath:'Ausatmen …' },
+
+  // Phase 4: Visualisierung (330-510s)
+  { t:330, text:'Stell dir eine warme, goldene Lichtquelle vor …', sub:'Sie sitzt sanft in deiner Körpermitte.', phase:'Visualisierung', breath:'Einatmen …' },
+  { t:352, text:'Mit jedem Einatmen wird dieses Licht heller.', sub:'Mit jedem Ausatmen breitet es sich weicher aus.', phase:'Visualisierung', breath:'Ausatmen …' },
+  { t:374, text:'Durch deinen gesamten Bauchraum.', sub:'Sanft. Warm. Heilend.', phase:'Visualisierung', breath:'Einatmen …' },
+  { t:392, text:'Dieses Licht ist Entspannung. Es ist Sicherheit.', sub:'Es sagt deinem Darm: Ich bin für dich da.', phase:'Visualisierung', breath:'Ausatmen …' },
+  { t:414, text:'Stell dir vor, deine Darmschleimhaut entspannt sich.', sub:'Die Empfindlichkeit lässt nach. Die Enge löst sich.', phase:'Visualisierung', breath:'Einatmen …' },
+  { t:436, text:'Die Binaural Beats aktivieren gerade deine Alpha-Wellen.', sub:'Dein Gehirn und dein Darm kommen in Resonanz.', phase:'Visualisierung', breath:'Ausatmen …' },
+  { t:458, text:'Dein Darm-Hirn-Achse atmet durch dich hindurch.', sub:'In diesem Moment heilen Signale, die lange zu laut waren.', phase:'Visualisierung', breath:'Einatmen …' },
+  { t:483, text:'Bleib hier noch einen Moment.', sub:'Im Licht. In der Stille. Im Körper.', phase:'Visualisierung', breath:'Ausatmen …' },
+
+  // Phase 5: Affirmationen (510-570s)
+  { t:510, text:'Mein Körper ist weise.', sub:'Er weiß, wie er heilen kann.', phase:'Affirmationen', breath:'Einatmen …' },
+  { t:527, text:'Mein Darm darf entspannt sein.', sub:'Ich gebe ihm Erlaubnis.', phase:'Affirmationen', breath:'Ausatmen …' },
+  { t:543, text:'Ich bin in Sicherheit. Mein Nervensystem beruhigt sich.', sub:'Stress darf durch mich fließen, ohne zu bleiben.', phase:'Affirmationen', breath:'Einatmen …' },
+  { t:558, text:'Mit jedem Tag wird die Verbindung zu meinem Körper tiefer.', sub:'', phase:'Affirmationen', breath:'Ausatmen …' },
+
+  // Phase 6: Ausklingen (570-600s)
+  { t:570, text:'Atme noch einmal tief ein …', sub:'Und lass mit dem Ausatmen alle Anspannung gehen.', phase:'Ausklingen', breath:'Einatmen …' },
+  { t:585, text:'Wenn du bereit bist, lass die Augen langsam aufgehen.', sub:'Strecke dich sanft. Nimm die Stille mit in deinen Tag.', phase:'Ausklingen', breath:'Ausatmen …' },
+  { t:597, text:'Danke, dass du dir diese Zeit genommen hast.', sub:'Dein Darm dankt es dir.', phase:'Ausklingen', breath:'Strecken …' }
+];
+
+// ══ STATE ═════════════════════════════════════════════════════
+var ctx = null;
+var masterGain = null;
+var binL = null, binR = null;
+var droneOsc = null, droneGain = null;
+var healOsc = null, healGain = null;
+var merger = null;
+var isPlaying = false;
+var voiceOn = true;
+var elapsed = 0;
+var intervalId = null;
+var segIdx = 0;
+var currentVolume = 0.7;
+var speechQueue = [];
+
+// ══ AUDIO SETUP ═══════════════════════════════════════════════
+function createAudio() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = ctx.createGain();
+  masterGain.gain.setValueAtTime(currentVolume, ctx.currentTime);
+  masterGain.connect(ctx.destination);
+
+  // Binaural beat: left 200 Hz, right 210 Hz → 10 Hz alpha beat
+  // Use stereo merger
+  merger = ctx.createChannelMerger(2);
+  merger.connect(masterGain);
+
+  var splitter = ctx.createChannelSplitter(2);
+
+  binL = ctx.createOscillator();
+  binL.type = 'sine';
+  binL.frequency.setValueAtTime(200, ctx.currentTime);
+  var gainL = ctx.createGain();
+  gainL.gain.setValueAtTime(0.18, ctx.currentTime);
+  binL.connect(gainL);
+  gainL.connect(merger, 0, 0); // left channel
+
+  binR = ctx.createOscillator();
+  binR.type = 'sine';
+  binR.frequency.setValueAtTime(210, ctx.currentTime); // 210-200=10 Hz alpha beat
+  var gainR = ctx.createGain();
+  gainR.gain.setValueAtTime(0.18, ctx.currentTime);
+  binR.connect(gainR);
+  gainR.connect(merger, 0, 1); // right channel
+
+  // Drone: 174 Hz (earthing/foundation) with slight harmonic
+  droneOsc = ctx.createOscillator();
+  droneOsc.type = 'sine';
+  droneOsc.frequency.setValueAtTime(174, ctx.currentTime);
+  var drone2 = ctx.createOscillator();
+  drone2.type = 'sine';
+  drone2.frequency.setValueAtTime(348, ctx.currentTime); // octave
+  droneGain = ctx.createGain();
+  droneGain.gain.setValueAtTime(0.08, ctx.currentTime);
+  var drone2Gain = ctx.createGain();
+  drone2Gain.gain.setValueAtTime(0.03, ctx.currentTime);
+  droneOsc.connect(droneGain);
+  drone2.connect(drone2Gain);
+  droneGain.connect(masterGain);
+  drone2Gain.connect(masterGain);
+  drone2.start();
+
+  // Healing tone: 528 Hz (very subtle)
+  healOsc = ctx.createOscillator();
+  healOsc.type = 'sine';
+  healOsc.frequency.setValueAtTime(528, ctx.currentTime);
+  healGain = ctx.createGain();
+  healGain.gain.setValueAtTime(0.05, ctx.currentTime);
+  healOsc.connect(healGain);
+  healGain.connect(masterGain);
+
+  // Soft fade in
+  masterGain.gain.setValueAtTime(0, ctx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(currentVolume, ctx.currentTime + 3);
+
+  binL.start();
+  binR.start();
+  droneOsc.start();
+  healOsc.start();
+}
+
+// ══ VOICE ═════════════════════════════════════════════════════
+var voices = [];
+var deVoice = null;
+
+function initVoices() {
+  if (!window.speechSynthesis) return;
+  function load() {
+    voices = window.speechSynthesis.getVoices();
+    // Prefer native German voices
+    deVoice = voices.find(function(v) {
+      return v.lang.startsWith('de') && v.localService;
+    }) || voices.find(function(v) {
+      return v.lang.startsWith('de');
+    });
+    document.getElementById('voice-status').textContent =
+      deVoice ? ('🎙 ' + deVoice.name) : (voices.length ? '🎙 System-Stimme' : '⚠ Keine Stimme gefunden');
+  }
+  window.speechSynthesis.onvoiceschanged = load;
+  load();
+}
+
+function speak(text) {
+  if (!voiceOn || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  if (deVoice) u.voice = deVoice;
+  u.rate = 0.82;
+  u.pitch = 0.92;
+  u.volume = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+// ══ DISPLAY ═══════════════════════════════════════════════════
+function showSegment(seg) {
+  var mt = document.getElementById('med-text');
+  var ms = document.getElementById('med-sub');
+  var bh = document.getElementById('breath-hint');
+  var pl = document.getElementById('phase-label');
+
+  mt.classList.add('text-fade');
+  ms.classList.add('text-fade');
+
+  setTimeout(function() {
+    mt.textContent = seg.text;
+    ms.textContent = seg.sub || '';
+    bh.textContent = seg.breath || 'Einatmen …';
+    if (seg.phase) pl.textContent = seg.phase;
+    mt.classList.remove('text-fade');
+    ms.classList.remove('text-fade');
+    speak(seg.text + (seg.sub ? '. ' + seg.sub : ''));
+  }, 700);
+}
+
+function updateTimer(s) {
+  var m = Math.floor(s / 60);
+  var sec = s % 60;
+  document.getElementById('timer-elapsed').textContent =
+    m + ':' + (sec < 10 ? '0' : '') + sec;
+  document.getElementById('progress-fill').style.width =
+    (s / TOTAL * 100) + '%';
+}
+
+// ══ MAIN LOOP ═════════════════════════════════════════════════
+function tick() {
+  if (!isPlaying) return;
+  elapsed++;
+  updateTimer(elapsed);
+
+  // Check segment advancement
+  while (segIdx < SEGMENTS.length - 1 && SEGMENTS[segIdx + 1].t <= elapsed) {
+    segIdx++;
+  }
+  // Show segment when we hit its start time exactly
+  if (SEGMENTS[segIdx].t === elapsed) {
+    showSegment(SEGMENTS[segIdx]);
+  }
+
+  if (elapsed >= TOTAL) {
+    endMeditation();
+  }
+}
+
+// ══ CONTROLS ══════════════════════════════════════════════════
+function startMeditation() {
+  var ss = document.getElementById('start-screen');
+  ss.classList.add('hidden');
+  setTimeout(function() { ss.style.display = 'none'; }, 800);
+
+  createAudio();
+  isPlaying = true;
+  elapsed = 0;
+  segIdx = 0;
+  document.getElementById('btn-play').textContent = '⏸';
+  intervalId = setInterval(tick, 1000);
+  showSegment(SEGMENTS[0]);
+  startParticles();
+  startWaveform();
+}
+
+function togglePlay() {
+  if (!ctx) return;
+  isPlaying = !isPlaying;
+  document.getElementById('btn-play').textContent = isPlaying ? '⏸' : '▶';
+  if (isPlaying) {
+    ctx.resume();
+    intervalId = setInterval(tick, 1000);
+    if (window.speechSynthesis) window.speechSynthesis.resume();
+  } else {
+    ctx.suspend();
+    clearInterval(intervalId);
+    if (window.speechSynthesis) window.speechSynthesis.pause();
+  }
+}
+
+function restartMeditation() {
+  if (ctx) {
+    ctx.close();
+    ctx = null;
+  }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearInterval(intervalId);
+  elapsed = 0;
+  segIdx = 0;
+  isPlaying = false;
+  document.getElementById('btn-play').textContent = '▶';
+  document.getElementById('start-screen').style.display = '';
+  document.getElementById('start-screen').classList.remove('hidden');
+  updateTimer(0);
+  document.getElementById('progress-fill').style.width = '0%';
+}
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  var btn = document.getElementById('btn-voice');
+  btn.textContent = voiceOn ? '🔊' : '🔇';
+  btn.classList.toggle('active', voiceOn);
+  if (!voiceOn && window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function setVolume(val) {
+  currentVolume = val / 100;
+  if (masterGain) {
+    masterGain.gain.setTargetAtTime(currentVolume, ctx.currentTime, 0.1);
+  }
+}
+
+function endMeditation() {
+  clearInterval(intervalId);
+  isPlaying = false;
+  document.getElementById('btn-play').textContent = '▶';
+  // Fade out
+  if (masterGain) {
+    masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 4);
+  }
+}
+
+// ══ PARTICLES ═════════════════════════════════════════════════
+function startParticles() {
+  var canvas = document.getElementById('particles');
+  var c = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  var pts = [];
+  for (var i = 0; i < 40; i++) {
+    pts.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 0.5,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: -Math.random() * 0.3 - 0.1,
+      a: Math.random() * 0.4 + 0.1
+    });
+  }
+
+  function drawParticles() {
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    pts.forEach(function(p) {
+      c.beginPath();
+      c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      c.fillStyle = 'rgba(122,171,138,' + p.a + ')';
+      c.fill();
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+}
+
+// ══ WAVEFORM VISUALIZER ═══════════════════════════════════════
+function startWaveform() {
+  var canvas = document.getElementById('waveform');
+  var c = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = 120;
+  var t = 0;
+
+  function drawWave() {
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    c.beginPath();
+    for (var x = 0; x < canvas.width; x++) {
+      var y = 60
+        + Math.sin((x * 0.015) + t * 0.8) * 18
+        + Math.sin((x * 0.008) + t * 0.3) * 12
+        + Math.sin((x * 0.025) + t * 1.1) * 8;
+      if (x === 0) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    c.strokeStyle = 'rgba(74,124,95,0.6)';
+    c.lineWidth = 1.5;
+    c.stroke();
+
+    // Second wave
+    c.beginPath();
+    for (var x2 = 0; x2 < canvas.width; x2++) {
+      var y2 = 60
+        + Math.sin((x2 * 0.012) + t * 0.5 + 2) * 14
+        + Math.sin((x2 * 0.02) + t * 0.7) * 9;
+      if (x2 === 0) c.moveTo(x2, y2);
+      else c.lineTo(x2, y2);
+    }
+    c.strokeStyle = 'rgba(122,171,138,0.3)';
+    c.lineWidth = 1;
+    c.stroke();
+
+    t += 0.015;
+    requestAnimationFrame(drawWave);
+  }
+  drawWave();
+}
+
+// ══ BREATHING ANIMATION LABELS ════════════════════════════════
+(function() {
+  var CYCLE = 12000; // 12s: 4in+2hold+6out
+  var labels = ['Einatmen …', 'Einatmen …', 'Einatmen …', 'Einatmen …',
+                'Halten …', 'Halten …',
+                'Ausatmen …', 'Ausatmen …', 'Ausatmen …',
+                'Ausatmen …', 'Ausatmen …', 'Ausatmen …'];
+  var idx = 0;
+  setInterval(function() {
+    idx = (idx + 1) % labels.length;
+    var bh = document.getElementById('breath-hint');
+    if (bh) bh.textContent = labels[idx];
+  }, 1000);
+})();
+
+// ══ INIT ══════════════════════════════════════════════════════
+initVoices();
+
+window.addEventListener('resize', function() {
+  var pc = document.getElementById('particles');
+  if (pc) { pc.width = window.innerWidth; pc.height = window.innerHeight; }
+  var wc = document.getElementById('waveform');
+  if (wc) { wc.width = window.innerWidth; }
+});
+</script>
+</body>
+</html>

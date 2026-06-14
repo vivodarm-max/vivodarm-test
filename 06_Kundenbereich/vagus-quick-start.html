@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vagus Quick Start – vivoDarm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest:       #2c4a2e;
+      --forest-deep:  #1a3520;
+      --sage-dark:    #4a7c5f;
+      --sage-mid:     #7aab8a;
+      --sage-light:   #d4e6d8;
+      --cream:        #faf8f5;
+      --cream-border: #e8e3db;
+      --amber:        #c8842a;
+      --amber-light:  #fdf3e3;
+      --white:        #ffffff;
+      --text-dark:    #1e2e20;
+      --text-mid:     #3a5040;
+      --text-soft:    #6b8a72;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #dde8d9;
+      color: var(--text-dark);
+    }
+
+    /* ── PAGE WRAPPER ───────────────────────────────────── */
+    .page {
+      width: 794px;
+      min-height: 1123px;
+      margin: 0 auto 32px;
+      background: var(--cream);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── LOGO SVG MARK ──────────────────────────────────── */
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .logo-mark-circle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-mark-circle svg { width: 18px; height: 18px; }
+    .logo-mark-name {
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+    }
+
+    /* ── COVER ──────────────────────────────────────────── */
+    .cover {
+      background: linear-gradient(148deg, var(--forest-deep) 0%, var(--forest) 52%, #3a5c2e 100%);
+      justify-content: space-between;
+      padding: 72px 64px 60px;
+    }
+
+    /* large decorative vagus wave watermark */
+    .cover-wm {
+      position: absolute;
+      right: -40px; top: 50%;
+      transform: translateY(-50%);
+      width: 340px; height: 420px;
+      opacity: 0.07;
+    }
+
+    .cover-top {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 6px 16px;
+      margin-bottom: 44px;
+      width: fit-content;
+    }
+    .cover-eyebrow span {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 76px; font-weight: 700;
+      line-height: 0.95;
+      color: #ffffff;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+    }
+
+    .cover-rule {
+      width: 52px; height: 2px;
+      background: var(--amber);
+      margin-bottom: 28px;
+    }
+
+    .cover-sub {
+      font-size: 15px; font-weight: 400;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.65;
+      max-width: 360px;
+    }
+    .cover-sub strong {
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+    }
+
+    .cover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative; z-index: 1;
+    }
+    .cover-footer .logo-mark { color: rgba(255,255,255,0.7); }
+    .cover-footer-tag {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── HEADER BAR (content pages) ─────────────────────── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 48px 0;
+      margin-bottom: 36px;
+    }
+    .page-header-rule { flex: 1; height: 1px; background: var(--cream-border); }
+    .page-header .logo-mark { color: var(--text-soft); }
+    .page-header .logo-mark-circle { width: 24px; height: 24px; }
+    .page-header .logo-mark-circle svg { width: 12px; height: 12px; }
+    .page-header .logo-mark-name { font-size: 10px; }
+
+    /* ── CONTENT LAYOUT ─────────────────────────────────── */
+    .content { padding: 0 48px 48px; flex: 1; display: flex; flex-direction: column; }
+
+    .section-label {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px; font-weight: 700;
+      color: var(--forest);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .body-text {
+      font-size: 13.5px; font-weight: 400;
+      line-height: 1.85;
+      color: var(--text-mid);
+    }
+    .body-text + .body-text { margin-top: 14px; }
+
+    /* ── INFO BOX ───────────────────────────────────────── */
+    .info-box {
+      background: var(--amber-light);
+      border-left: 3px solid var(--amber);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 24px;
+    }
+    .info-box-label {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .info-box-text {
+      font-size: 13px; line-height: 1.7;
+      color: var(--text-mid);
+    }
+
+    /* ── TOC ────────────────────────────────────────────── */
+    .toc-list { list-style: none; margin-top: 8px; }
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--cream-border);
+    }
+    .toc-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: white;
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 2px;
+    }
+    .toc-text {
+      font-size: 14.5px; font-weight: 400;
+      color: var(--text-dark);
+      flex: 1;
+    }
+    .toc-dot {
+      flex: 1;
+      border-bottom: 1.5px dotted var(--cream-border);
+      margin: 0 8px 4px;
+    }
+    .toc-pg {
+      font-size: 12px; color: var(--text-soft);
+    }
+
+    /* ── STATS ROW ──────────────────────────────────────── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 700;
+      color: var(--forest);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 11px; line-height: 1.45;
+      color: var(--text-soft);
+    }
+
+    /* ── EXERCISE CARDS ─────────────────────────────────── */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .exercise-card {
+      background: white;
+      border: 1px solid var(--cream-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .exercise-card-top {
+      background: var(--sage-light);
+      padding: 14px 18px 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .exercise-num {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: white;
+      font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .exercise-icon { font-size: 22px; line-height: 1; }
+    .exercise-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-weight: 600;
+      color: var(--forest);
+      flex: 1;
+    }
+    .exercise-body { padding: 14px 18px 16px; }
+    .exercise-desc {
+      font-size: 12.5px; line-height: 1.7;
+      color: var(--text-mid);
+      margin-bottom: 10px;
+    }
+    .exercise-how {
+      background: var(--amber-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px; line-height: 1.65;
+      color: var(--text-mid);
+    }
+    .exercise-how strong {
+      display: block;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 3px;
+    }
+
+    /* ── ROUTINE STEPS ──────────────────────────────────── */
+    .routine-grid {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 8px;
+    }
+    .routine-grid::before {
+      content: '';
+      position: absolute;
+      left: 19px; top: 38px; bottom: 38px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--sage-light), var(--sage-light));
+    }
+    .routine-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 14px 0;
+    }
+    .routine-dot {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: white;
+      font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .routine-content { flex: 1; padding-top: 6px; }
+    .routine-time {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 3px;
+    }
+    .routine-title {
+      font-size: 14.5px; font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+    .routine-desc {
+      font-size: 12.5px; line-height: 1.65;
+      color: var(--text-mid);
+    }
+
+    /* ── CYCLE DIAGRAM ──────────────────────────────────── */
+    .cycle-box {
+      background: white;
+      border: 1px solid var(--cream-border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+    .cycle-label {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+    .cycle-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .cycle-step {
+      flex: 1;
+      text-align: center;
+    }
+    .cycle-step-icon {
+      font-size: 20px; line-height: 1;
+      margin-bottom: 6px;
+    }
+    .cycle-step-name {
+      font-size: 11.5px; font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 3px;
+    }
+    .cycle-step-sub {
+      font-size: 10px;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+    .cycle-arrow {
+      color: var(--amber);
+      font-size: 18px;
+      flex-shrink: 0;
+      padding: 0 4px;
+      margin-bottom: 20px;
+    }
+
+    /* ── MISTAKE LIST ───────────────────────────────────── */
+    .mistake-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .mistake-card {
+      background: white;
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--sage-mid);
+    }
+    .mistake-title {
+      font-size: 13.5px; font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+    .mistake-desc {
+      font-size: 12.5px; line-height: 1.65;
+      color: var(--text-mid);
+    }
+    .mistake-tip {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11.5px; font-weight: 500;
+      color: var(--sage-dark);
+    }
+    .mistake-tip::before { content: '→ '; }
+
+    /* ── PULL QUOTE ─────────────────────────────────────── */
+    .pull-quote {
+      border-left: 3px solid var(--forest);
+      margin: 20px 0;
+      padding: 14px 20px;
+    }
+    .pull-quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-style: italic;
+      color: var(--forest);
+      line-height: 1.45;
+    }
+
+    /* ── CLOSING PAGE ───────────────────────────────────── */
+    .closing {
+      background: linear-gradient(148deg, var(--forest-deep) 0%, var(--forest) 55%, #3a5c2e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 64px;
+      text-align: center;
+      position: relative;
+    }
+    .closing-wm {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 360px; height: 360px;
+      opacity: 0.04;
+    }
+    .closing-logo {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 28px;
+      position: relative; z-index: 1;
+    }
+    .closing-logo svg { width: 28px; height: 28px; }
+    .closing-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px; font-weight: 700;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      position: relative; z-index: 1;
+    }
+    .closing-text {
+      font-size: 14.5px; line-height: 1.8;
+      color: rgba(255,255,255,0.72);
+      max-width: 460px;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+    }
+    .closing-handle {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-style: italic;
+      color: white;
+      padding: 12px 36px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 40px;
+      margin-bottom: 40px;
+      position: relative; z-index: 1;
+    }
+    .closing-divider {
+      width: 40px; height: 1px;
+      background: rgba(255,255,255,0.2);
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+    .closing-disclaimer {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 18px 28px;
+      max-width: 520px;
+      position: relative; z-index: 1;
+    }
+    .closing-disclaimer-label {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 8px;
+    }
+    .closing-disclaimer-text {
+      font-size: 11.5px; line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ── PRINT ──────────────────────────────────────────── */
+    @media print {
+      html, body { display: block !important; background: none; }
+      .page {
+        margin: 0;
+        height: 100vh;
+        page-break-after: always;
+        box-shadow: none;
+      }
+      .page:last-child { page-break-after: auto; }
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     1 · COVER
+═══════════════════════════════════════════════════════ -->
+<div class="page cover">
+
+  <!-- decorative vagus nerve SVG watermark -->
+  <svg class="cover-wm" viewBox="0 0 200 300" fill="none" stroke="white" stroke-width="4" stroke-linecap="round">
+    <!-- central trunk -->
+    <path d="M100 10 C100 40, 100 60, 100 150 C100 220, 100 260, 100 290"/>
+    <!-- left branches – brainstem area -->
+    <path d="M100 40 C85 50, 65 55, 50 65"/>
+    <path d="M100 55 C80 68, 58 72, 40 85"/>
+    <!-- right branches – brainstem area -->
+    <path d="M100 40 C115 50, 135 55, 150 65"/>
+    <path d="M100 55 C120 68, 142 72, 160 85"/>
+    <!-- heart loop left -->
+    <path d="M100 100 C85 108, 70 118, 62 132 C54 145, 58 158, 70 162 C82 166, 92 158, 100 150"/>
+    <!-- heart loop right -->
+    <path d="M100 100 C115 108, 130 118, 138 132 C146 145, 142 158, 130 162 C118 166, 108 158, 100 150"/>
+    <!-- lower gut branch left -->
+    <path d="M100 180 C84 190, 70 200, 64 215"/>
+    <path d="M100 200 C82 210, 68 222, 60 238"/>
+    <!-- lower gut branch right -->
+    <path d="M100 180 C116 190, 130 200, 136 215"/>
+    <path d="M100 200 C118 210, 132 222, 140 238"/>
+  </svg>
+
+  <div class="cover-top">
+    <div class="cover-eyebrow">
+      <span>Free Guide · vivoDarm</span>
+    </div>
+    <div class="cover-title">Vagus<br>Quick<br>Start</div>
+    <div class="cover-rule"></div>
+    <div class="cover-sub">
+      <strong>5 Techniken, die deinen Vagusnerv aktivieren</strong> –<br>
+      in weniger als 10 Minuten täglich. Dein Einstieg in die Darm-Nerv-Balance.
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+    <span class="cover-footer-tag">vivoDarm.de</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     2 · INHALTSVERZEICHNIS
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-rule"></div>
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">Übersicht</div>
+    <div class="page-title">Inhalts&shy;verzeichnis</div>
+
+    <ul class="toc-list">
+      <li class="toc-item">
+        <div class="toc-num">1</div>
+        <span class="toc-text">Was ist der Vagusnerv?</span>
+        <span class="toc-dot"></span>
+        <span class="toc-pg">3</span>
+      </li>
+      <li class="toc-item">
+        <div class="toc-num">2</div>
+        <span class="toc-text">Die Verbindung: Vagus &amp; Reizdarm</span>
+        <span class="toc-dot"></span>
+        <span class="toc-pg">4</span>
+      </li>
+      <li class="toc-item">
+        <div class="toc-num">3</div>
+        <span class="toc-text">Die 5 Vagus-Aktivatoren (Teil 1)</span>
+        <span class="toc-dot"></span>
+        <span class="toc-pg">5</span>
+      </li>
+      <li class="toc-item">
+        <div class="toc-num">4</div>
+        <span class="toc-text">Die 5 Vagus-Aktivatoren (Teil 2)</span>
+        <span class="toc-dot"></span>
+        <span class="toc-pg">6</span>
+      </li>
+      <li class="toc-item">
+        <div class="toc-num">5</div>
+        <span class="toc-text">Die 7-Minuten Morgenroutine</span>
+        <span class="toc-dot"></span>
+        <span class="toc-pg">7</span>
+      </li>
+      <li class="toc-item">
+        <div class="toc-num">6</div>
+        <span class="toc-text">Häufige Fehler &amp; Missverständnisse</span>
+        <span class="toc-dot"></span>
+        <span class="toc-pg">8</span>
+      </li>
+    </ul>
+
+    <div class="info-box" style="margin-top: 52px;">
+      <div class="info-box-label">Für wen ist dieser Guide?</div>
+      <div class="info-box-text">
+        Für alle, die ihren Darm nicht nur über Ernährung unterstützen wollen – sondern verstehen möchten,
+        warum Stress, Atmung und das Nervensystem <strong>mindestens genauso viel ausmachen</strong> wie das,
+        was auf dem Teller liegt. Kein Vorwissen nötig.
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; padding: 20px 0; border-top: 1px solid var(--cream-border); display: flex; gap: 32px;">
+      <div>
+        <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-bottom:5px;">Zeitaufwand</div>
+        <div style="font-size:14px;font-weight:600;color:var(--forest);">7 Min./Tag</div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-bottom:5px;">Übungen</div>
+        <div style="font-size:14px;font-weight:600;color:var(--forest);">5 Techniken</div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-bottom:5px;">Ausrüstung</div>
+        <div style="font-size:14px;font-weight:600;color:var(--forest);">Keine nötig</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     3 · WAS IST DER VAGUSNERV?
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-rule"></div>
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">01 — Grundlagen</div>
+    <div class="page-title">Was ist der<br>Vagusnerv?</div>
+
+    <p class="body-text">
+      Der Vagusnerv ist der längste Nerv des autonomen Nervensystems. Er verläuft vom Hirnstamm
+      durch den Hals, vorbei an Herz und Lungen, bis tief in den Bauchraum – und verbindet dabei
+      Gehirn und Darm auf direktem Weg. Sein Name kommt vom Lateinischen: <em>vagus</em> bedeutet
+      „umherschweifend".
+    </p>
+    <p class="body-text">
+      Was viele nicht wissen: Rund <strong>80 % der Nervenfasern laufen vom Darm zum Gehirn</strong> –
+      nicht umgekehrt. Dein Darm sendet also ständig Informationen nach oben. Der Vagusnerv ist die
+      Datenleitung dieser bidirektionalen Kommunikation.
+    </p>
+    <p class="body-text">
+      Er gehört zum parasympathischen Nervensystem – dem Teil, der für Erholung, Verdauung und
+      Regeneration zuständig ist. Ein gut trainierter Vagusnerv bedeutet: ruhigere Verdauung,
+      mildere Stressreaktionen und schnellere Erholung nach Belastung.
+    </p>
+
+    <div class="pull-quote">
+      <div class="pull-quote-text">
+        „Der Vagusnerv ist keine Einbahnstraße –<br>er ist der Übersetzer zwischen Darm und Gehirn."
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">80 %</div>
+        <div class="stat-label">der Fasern leiten<br>Darm → Gehirn</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100 Mio.</div>
+        <div class="stat-label">Nervenzellen<br>im Darm</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Nerv verbindet<br>alle 4 Organe</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Vagustonus<br>trainierbar</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     4 · VAGUS & REIZDARM
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-rule"></div>
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">02 — Die Verbindung</div>
+    <div class="page-title">Vagus &amp;<br>Reizdarm</div>
+
+    <p class="body-text">
+      Bei Menschen mit Reizdarmsyndrom ist die Kommunikation zwischen Darm und Gehirn nachweislich
+      gestört. Der Darm sendet zu viele oder zu intensive Signale – und das Gehirn reagiert
+      überempfindlich. Diesen Mechanismus nennt man <strong>viszerale Hypersensitivität</strong>.
+      Der Vagusnerv steht genau in der Mitte dieses Kreislaufs.
+    </p>
+    <p class="body-text">
+      Studien zeigen: Ein niedriger Vagustonus – also ein schwach aktiver Vagusnerv – korreliert
+      bei Reizdarm-Betroffenen mit stärkeren Symptomen. Der Körper bleibt länger im Stressmodus,
+      Entzündungsmarker steigen, und die Darmbarriere wird durchlässiger.
+    </p>
+    <p class="body-text">
+      Die gute Nachricht: Der Vagustonus lässt sich gezielt trainieren. Schon wenige Minuten täglich
+      reichen, um die Aktivität des Nervs spürbar zu steigern – und damit die Darm-Gehirn-
+      Kommunikation nachhaltig zu verbessern.
+    </p>
+
+    <div class="cycle-box">
+      <div class="cycle-label">Der Teufelskreis bei Reizdarm</div>
+      <div class="cycle-steps">
+        <div class="cycle-step">
+          <div class="cycle-step-icon">😰</div>
+          <div class="cycle-step-name">Stress</div>
+          <div class="cycle-step-sub">innere &amp; äußere Auslöser</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cycle-step-icon">📉</div>
+          <div class="cycle-step-name">Vagustonus↓</div>
+          <div class="cycle-step-sub">Parasympathikus gehemmt</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cycle-step-icon">🔥</div>
+          <div class="cycle-step-name">Hypersensitivität</div>
+          <div class="cycle-step-sub">Darmnerven überreaktiv</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cycle-step-icon">😣</div>
+          <div class="cycle-step-name">Symptome</div>
+          <div class="cycle-step-sub">mehr Stress → Kreis beginnt neu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-label">Wo ansetzt man?</div>
+      <div class="info-box-text">
+        Vagus-Training unterbricht diesen Kreislauf an seiner Wurzel – beim Nervensystem selbst.
+        Kombiniert mit darmfreundlicher Ernährung (z. B. dem Guide <em>Die 10 Friedensstifter</em>)
+        wirkt es deutlich schneller als ein Ansatz allein.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     5 · DIE 5 VAGUS-AKTIVATOREN (1–3)
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-rule"></div>
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">03 — Werkzeuge · Teil 1 von 2</div>
+    <div class="page-title">Die 5 Vagus-<br>Aktivatoren</div>
+
+    <div class="exercise-list">
+
+      <div class="exercise-card">
+        <div class="exercise-card-top">
+          <div class="exercise-num">1</div>
+          <div class="exercise-icon">🌬️</div>
+          <div class="exercise-name">Verlängerte Ausatmung</div>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-desc">
+            Das Ausatmen aktiviert den Vagusnerv direkt: Je länger die Ausatmung im Vergleich zur
+            Einatmung, desto stärker das parasympathische Signal – und desto ruhiger wird der Darm.
+            Die Herzrate sinkt messbar beim langen Ausatmen (respiratorische Sinusarrhythmie).
+          </div>
+          <div class="exercise-how">
+            <strong>So geht's</strong>
+            4 Sek. einatmen · 2 Sek. halten · 6–8 Sek. ausatmen. 3–5 Minuten, morgens oder vor dem Essen.
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-card-top">
+          <div class="exercise-num">2</div>
+          <div class="exercise-icon">🎵</div>
+          <div class="exercise-name">Summen &amp; Humming</div>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-desc">
+            Der Vagusnerv verläuft durch den Kehlkopf. Summen erzeugt Vibrationen, die ihn direkt
+            stimulieren – über den Nervus laryngeus. Einfach, kostenlos, überall möglich – und
+            überraschend wirksam bei akuten Stressgefühlen im Bauch.
+          </div>
+          <div class="exercise-how">
+            <strong>So geht's</strong>
+            Tief einatmen, beim Ausatmen ein resonantes „Hmmmm" summen. Mund geschlossen, Vibrationen
+            im Brustkorb spüren. 5–7× wiederholen.
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-card-top">
+          <div class="exercise-num">3</div>
+          <div class="exercise-icon">💧</div>
+          <div class="exercise-name">Kaltes Wasser ins Gesicht</div>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-desc">
+            Kaltes Wasser um Augen und Stirn aktiviert den Tauchreflex (Diving Reflex). Dieser
+            reflexartige Vagusimpuls senkt Herzfrequenz und Cortisolspiegel innerhalb von Sekunden –
+            schneller als jede Atemübung.
+          </div>
+          <div class="exercise-how">
+            <strong>So geht's</strong>
+            Morgens oder bei akutem Stress: kaltes Wasser ins Gesicht spritzen oder kühles Tuch auf
+            Stirn und Augen legen. 30–60 Sekunden reichen.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     6 · DIE 5 VAGUS-AKTIVATOREN (4–5)
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-rule"></div>
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">03 — Werkzeuge · Teil 2 von 2</div>
+    <div class="page-title">Die 5 Vagus-<br>Aktivatoren</div>
+
+    <div class="exercise-list">
+
+      <div class="exercise-card">
+        <div class="exercise-card-top">
+          <div class="exercise-num">4</div>
+          <div class="exercise-icon">🫗</div>
+          <div class="exercise-name">Gurgeln</div>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-desc">
+            Gurgeln aktiviert die Muskeln am hinteren Rachenraum, durch die vagale Nervenfasern verlaufen.
+            Kräftiges, regelmäßiges Gurgeln trainiert den Vagustonus nachhaltig – es ist wie Krafttraining
+            für den Nerv. Besonders effektiv wenn die Augen dabei leicht tränen.
+          </div>
+          <div class="exercise-how">
+            <strong>So geht's</strong>
+            Schluck Wasser nehmen, so lange und kräftig wie möglich gurgeln – bis die Augen feucht werden.
+            2–3× täglich, am besten direkt nach dem Zähneputzen.
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-card-top">
+          <div class="exercise-num">5</div>
+          <div class="exercise-icon">🧘</div>
+          <div class="exercise-name">Body Scan &amp; stille Präsenz</div>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-desc">
+            Bewusste Körperwahrnehmung ohne Bewertung aktiviert das parasympathische System und reguliert
+            die Überempfindlichkeit im Darm. Nicht Entspannung als Ziel – sondern Beobachten als Haltung.
+            Besonders wirksam bei anhaltender Anspannung im Bauchraum.
+          </div>
+          <div class="exercise-how">
+            <strong>So geht's</strong>
+            Hinlegen, Augen schließen. Von den Füßen bis zum Kopf jede Region nacheinander wahrnehmen –
+            ohne Urteil, nur beobachten. 5–10 Minuten, abends oder nach dem Mittag.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-box" style="margin-top: 20px;">
+      <div class="info-box-label">Womit anfangen?</div>
+      <div class="info-box-text">
+        Fang mit <strong>einer einzigen</strong> Übung an – der, die dir am natürlichsten vorkommt.
+        Wenn sie zur Gewohnheit geworden ist (ca. 2 Wochen), füge die nächste hinzu.
+        Eine Übung täglich schlägt alle fünf einmal pro Woche.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     7 · 7-MINUTEN MORGENROUTINE
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-rule"></div>
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">04 — Deine Routine</div>
+    <div class="page-title">Die 7-Minuten<br>Morgenroutine</div>
+
+    <p class="body-text" style="margin-bottom: 28px;">
+      Diese Routine aktiviert deinen Vagusnerv <strong>bevor du frühstückst</strong> – in dem Moment,
+      in dem dein Darm am empfänglichsten ist. Sieben Minuten, die den Ton für den ganzen Tag setzen.
+    </p>
+
+    <div class="routine-grid">
+      <div class="routine-step">
+        <div class="routine-dot">1</div>
+        <div class="routine-content">
+          <div class="routine-time">Minute 1</div>
+          <div class="routine-title">Kaltes Wasser ins Gesicht</div>
+          <div class="routine-desc">Direkt nach dem Aufstehen. Aktiviert sofort den Tauchreflex – dein Nervensystem wacht auf, bevor der Alltagsstress beginnt.</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="routine-dot">2</div>
+        <div class="routine-content">
+          <div class="routine-time">Minute 2–3</div>
+          <div class="routine-title">Gurgeln nach dem Zähneputzen</div>
+          <div class="routine-desc">Kräftig und laut, 2× je 30 Sekunden. Einfach in dein Morgenritual integrieren – kein Mehraufwand, maximale Wirkung.</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="routine-dot">3</div>
+        <div class="routine-content">
+          <div class="routine-time">Minute 3–5</div>
+          <div class="routine-title">Atemübung (4-2-6)</div>
+          <div class="routine-desc">Im Sitzen oder Liegen. 4 Sek. einatmen, 2 Sek. halten, 6 Sek. ausatmen. 5 Durchgänge. Spüre, wie sich der Bauchraum weitet und entspannt.</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="routine-dot">4</div>
+        <div class="routine-content">
+          <div class="routine-time">Minute 5–7</div>
+          <div class="routine-title">Summen &amp; kurzer Body Scan</div>
+          <div class="routine-desc">5× beim Ausatmen summen, dann 60 Sekunden stillen Body Scan vom Bauch aufwärts. Den Tag aus einem ruhigen Körpergefühl heraus beginnen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top: 24px;">
+      <div class="info-box-label">Wann wirkt es?</div>
+      <div class="info-box-text">
+        Einzelne Übungen wirken sofort – besonders Atemübung und kaltes Wasser.
+        Die tiefe Wirkung auf den Vagustonus und damit auf den Darm zeigt sich nach
+        <strong>2–4 Wochen</strong> täglicher Praxis. Konsistenz schlägt Intensität.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     8 · HÄUFIGE FEHLER
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-rule"></div>
+    <div class="logo-mark">
+      <div class="logo-mark-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+          <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+        </svg>
+      </div>
+      <span class="logo-mark-name">vivoDarm</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">05 — Was zu beachten ist</div>
+    <div class="page-title">Häufige Fehler &amp;<br>Missverständnisse</div>
+
+    <div class="mistake-list">
+
+      <div class="mistake-card">
+        <div class="mistake-title">„Einmal probiert, nichts gespürt"</div>
+        <div class="mistake-desc">
+          Der Vagustonus ist wie Muskelmasse: er baut sich über Wochen auf, nicht über Nacht.
+          Einzelne Sessions lindern Stress akut – die tiefe Wirkung auf den Darm entfaltet sich
+          mit regelmäßiger Praxis über 2–4 Wochen.
+        </div>
+        <div class="mistake-tip">Tägliche 7 Minuten sind wirksamer als gelegentliche 30 Minuten.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-title">Vagus statt Ernährung – oder umgekehrt</div>
+        <div class="mistake-desc">
+          Vagus und Ernährung sind kein Entweder-oder. Sie wirken am besten zusammen. Dieser Guide
+          ergänzt <em>Die 10 Friedensstifter</em> – beide Ansätze zusammen verändern das Bild
+          deutlich schneller als jeder einzeln.
+        </div>
+        <div class="mistake-tip">Kombiniere beide Free Guides für den vollen Effekt.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-title">Zu viel auf einmal wollen</div>
+        <div class="mistake-desc">
+          Fang mit einer einzigen Übung an – zum Beispiel nur der Atemübung jeden Morgen.
+          Wenn sie zur Gewohnheit geworden ist, kommt die nächste. Der häufigste Fehler
+          ist, alle fünf gleichzeitig zu starten und dann aufzugeben.
+        </div>
+        <div class="mistake-tip">Eine Übung × 14 Tage, dann die nächste.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-title">Mit Anstrengung üben statt mit Leichtigkeit</div>
+        <div class="mistake-desc">
+          Vagus-Aktivierung funktioniert über Entspannung – nicht über Disziplin.
+          Wer beim Atmen verkrampft oder beim Gurgeln Stress empfindet, kehrt den Effekt um.
+          Sanft, locker, ohne Leistungsanspruch.
+        </div>
+        <div class="mistake-tip">Wenn es sich anstrengt, mach weniger – nicht mehr.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     9 · CLOSING
+═══════════════════════════════════════════════════════ -->
+<div class="page closing">
+
+  <!-- decorative watermark -->
+  <svg class="closing-wm" viewBox="0 0 200 200" fill="white">
+    <circle cx="100" cy="100" r="90" fill="none" stroke="white" stroke-width="3"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="white" stroke-width="2"/>
+    <path d="M100 20 C100 50, 100 70, 100 100 C100 130, 100 150, 100 180" stroke="white" stroke-width="3" fill="none"/>
+    <path d="M100 60 C80 70, 62 78, 50 92" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M100 60 C120 70, 138 78, 150 92" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M100 110 C82 120, 68 132, 62 148" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M100 110 C118 120, 132 132, 138 148" stroke="white" stroke-width="2" fill="none"/>
+  </svg>
+
+  <div class="closing-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22V12"/>
+      <path d="M12 12C12 7 7 4 4 6c0 5 4 8 8 6z"/>
+      <path d="M12 12C12 7 17 4 20 6c0 5-4 8-8 6z"/>
+    </svg>
+  </div>
+
+  <div class="closing-title">Dein Darm hat<br>ein zweites Gehirn.<br>Hör ihm zu.</div>
+
+  <p class="closing-text">
+    Die meisten behandeln Reizdarm nur auf dem Teller. Dabei beginnt die Ruhe, die dein Darm
+    braucht, oft eine Etage höher – im Nervensystem. Jetzt weißt du, wie du dort ansetzt.
+  </p>
+
+  <p class="closing-text">
+    Auf Instagram begleite ich dich mit täglichen Impulsen, Rezepten und ehrlichem
+    Wissen rund um Darm, Nerv und Balance – ohne Buzzwords, dafür mit echtem Mehrwert.
+  </p>
+
+  <div class="closing-handle">@vivoDarm</div>
+
+  <div class="closing-divider"></div>
+
+  <div class="closing-disclaimer">
+    <div class="closing-disclaimer-label">Medizinischer Hinweis</div>
+    <div class="closing-disclaimer-text">
+      Dieser Guide dient der allgemeinen Gesundheitsförderung und ersetzt keine ärztliche Behandlung.
+      Bei anhaltenden oder starken Beschwerden wende dich bitte an einen Arzt oder Therapeuten.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

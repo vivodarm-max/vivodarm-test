@@ -1,0 +1,981 @@
+/* BLOCK 1: Quiz */
+.quizBlock {
+  background: white;
+  padding: 80px 40px;
+  text-align: center;
+  margin: 0 auto 40px auto;
+  max-width: 1100px;
+}
+
+.breadcrumb {
+  color: #2E5540;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.subtext {
+  color: #666;
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 20px auto;
+  line-height: 1.8;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: #e8e8e8;
+  border-radius: 10px;
+  margin: 40px 0 15px 0;
+  overflow: hidden;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, #2E5540, #3d7050);
+  transition: width 0.5s ease;
+  border-radius: 10px;
+}
+
+.progressText {
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+  margin-bottom: 50px;
+}
+
+.quizQuestion {
+  margin-top: 50px;
+}
+
+.quizQuestion h2 {
+  font-size: 1.8rem;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+}
+
+.quizOptions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 50px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quizOption {
+  background: white;
+  color: #1a1a1a;
+  border: 2px solid #2E5540;
+  border-radius: 12px;
+  padding: 22px 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(46, 85, 64, 0.1);
+}
+
+.quizOption:hover {
+  border-color: #1f3d2d;
+  background: #f0f5f3;
+  transform: translateX(8px);
+  box-shadow: 0 6px 16px rgba(46, 85, 64, 0.15);
+}
+
+.optionIcon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.optionText strong {
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.optionText p {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* BLOCK 2: About */
+.aboutBlock {
+  background: white;
+  padding: 100px 40px;
+  margin: 40px auto;
+  border-radius: 16px;
+  max-width: 1100px;
+}
+
+.aboutLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #2E5540;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.aboutContent {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.aboutImage {
+  width: 100%;
+}
+
+.aboutImg {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(46, 85, 64, 0.15);
+  display: block;
+}
+
+.aboutText h2 {
+  color: #1a1a1a;
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.aboutText p {
+  font-size: 1rem;
+  max-width: 100%;
+  margin: 0 0 20px 0;
+  color: #666;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.aboutContent h2 {
+  color: #1a1a1a;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+  text-align: left;
+}
+
+/* BLOCK 3: Explanation */
+.explanationBlock {
+  background: white;
+  padding: 80px 40px;
+  margin: 40px auto;
+  border-radius: 16px;
+  max-width: 1100px;
+}
+
+.explanationGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.explanationImage {
+  order: -1;
+  width: 100%;
+}
+
+.explanationImg {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(46, 85, 64, 0.15);
+  display: block;
+}
+
+.explanationText h2 {
+  text-align: left;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+.explanationContent {
+  line-height: 1.9;
+}
+
+.explanationContent p {
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  color: #666;
+  line-height: 1.8;
+  text-align: left;
+}
+
+/* BLOCK 4: Expectations */
+.expectationBlock {
+  background: #ECE8DF;
+  padding: 100px 40px;
+  margin: 40px auto;
+  border-radius: 16px;
+  max-width: 1100px;
+}
+
+.expectationBlock h2 {
+  color: #2E5540;
+}
+
+.expectationGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin: 60px auto;
+  max-width: 1150px;
+}
+
+.expectationCard {
+  background: #F7F3ED;
+  padding: 40px 35px;
+  border-radius: 16px;
+  border-left: none;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.expectationCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.expectationIcon {
+  font-size: 3.2rem;
+  margin-bottom: 25px;
+  display: block;
+}
+
+.expectationCard h3 {
+  color: #2E5540;
+  margin-bottom: 20px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.expectationCard p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* BLOCK 5: Reviews */
+.reviewsBlock {
+  background: white;
+  padding: 80px 40px;
+  text-align: center;
+  margin: 40px auto;
+  border-radius: 16px;
+  max-width: 1100px;
+}
+
+.reviewsHeader {
+  margin-bottom: 60px;
+}
+
+.stars {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.reviewsHeader p {
+  font-size: 1rem;
+  color: #2E5540;
+  font-weight: 600;
+}
+
+.reviewsBlock h2 {
+  color: #1a1a1a;
+}
+
+.reviewsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.reviewCard {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.reviewCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.reviewCard p {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+  line-height: 1.7;
+}
+
+.reviewCard strong {
+  display: block;
+  margin-top: 15px;
+  color: #2E5540;
+  font-size: 0.95rem;
+}
+
+/* BLOCK 6: Form */
+.formBlock {
+  background: white;
+  padding: 80px 40px;
+  max-width: 600px;
+  margin: 40px auto;
+  border-radius: 16px;
+}
+
+.formSubtext {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form input {
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: white;
+  transition: all 0.3s ease;
+  color: #1a1a1a;
+}
+
+.form input::placeholder {
+  color: #999;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #2E5540;
+  box-shadow: 0 0 0 4px rgba(46, 85, 64, 0.1);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #666;
+  margin: 8px 0;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #2E5540;
+}
+
+.checkbox a {
+  color: #2E5540;
+  text-decoration: underline;
+}
+
+.submitButton {
+  background: #2E5540;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submitButton:hover {
+  background: #1f3d2d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 85, 64, 0.2);
+}
+
+/* BLOCK 7: Types */
+.typesBlock {
+  background: white;
+  padding: 80px 40px;
+  margin: 40px auto;
+  border-radius: 16px;
+  max-width: 1100px;
+}
+
+.typesBlock > p {
+  text-align: center;
+  color: #2E5540;
+  font-size: 0.95rem;
+  margin-bottom: 50px;
+}
+
+.typesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.typeCard {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+
+.typeCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(46, 85, 64, 0.1);
+}
+
+.typeCard::before {
+  content: '';
+  display: block;
+  height: 120px;
+  background: linear-gradient(135deg, #2E5540 0%, #3d7050 100%);
+  margin: -35px -35px 25px -35px;
+  border-radius: 12px 12px 0 0;
+}
+
+.typeCard h3 {
+  color: #2E5540;
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+
+.typeCard div {
+  margin-bottom: 22px;
+}
+
+.typeCard strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.typeCard p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* BLOCK 8: Mission */
+.missionBlock {
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('/images/about-team.png');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 100px 40px;
+  text-align: center;
+  border-radius: 16px;
+  margin: 40px auto;
+  max-width: 1100px;
+}
+
+.missionBlock h2 {
+  color: white;
+  margin-bottom: 35px;
+  font-size: 2.4rem;
+}
+
+.missionBlock p {
+  max-width: 800px;
+  margin: 20px auto;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* BLOCK 9: Final CTA */
+.finalBlock {
+  background: linear-gradient(135deg, #2E5540 0%, #3d7050 100%);
+  padding: 80px 40px;
+  text-align: center;
+  margin: 40px auto;
+  border-radius: 16px;
+  max-width: 1100px;
+}
+
+.finalBlock h2 {
+  color: white;
+}
+
+.finalBlock p {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* CTA Button */
+.ctaButton {
+  background: #2E5540;
+  color: white;
+  border: none;
+  padding: 18px 50px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin-top: 20px;
+  letter-spacing: 0.5px;
+}
+
+.ctaButton:hover {
+  background: #1f3d2d;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(46, 85, 64, 0.3);
+}
+
+.expectationBlock .ctaButton {
+  margin-top: 40px;
+  padding: 18px 60px;
+  font-size: 1.05rem;
+}
+
+.finalBlock .ctaButton {
+  background: white;
+  color: #2E5540;
+  font-weight: 700;
+  padding: 20px 60px;
+  font-size: 1.05rem;
+}
+
+.finalBlock .ctaButton:hover {
+  background: #F7F3ED;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* QUIZ RESULT */
+.quizResult {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  margin: 0 0 40px 0;
+}
+
+.resultLabel {
+  color: #2E5540;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quizResult h1 {
+  color: #1a1a1a;
+  margin-bottom: 25px;
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.resultSubtext {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.8;
+}
+
+.resultDetails {
+  background: #ECE8DF;
+  padding: 70px 40px;
+  text-align: center;
+  margin: 40px auto;
+  border-radius: 16px;
+  max-width: 1100px;
+}
+
+.resultIcon {
+  font-size: 4.5rem;
+  margin-bottom: 25px;
+}
+
+.resultDetails h2 {
+  color: #2E5540;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+.detailsText {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.8;
+}
+
+.characteristicsList {
+  max-width: 750px;
+  margin: 0 auto;
+  text-align: left;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+.characteristic {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  padding: 18px;
+  background: white;
+  border-radius: 10px;
+  border-left: 4px solid #2E5540;
+}
+
+.checkmark {
+  color: #2E5540;
+  font-weight: bold;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+.characteristic p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.actionSelection {
+  padding: 70px 40px;
+  background: white;
+  max-width: 750px;
+  margin: 40px auto;
+  border-radius: 16px;
+}
+
+.actionSelection h2 {
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.actionSubtext {
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+  margin-bottom: 45px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.actionOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.actionOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 2px solid #e8e8e8;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f9f9f9;
+}
+
+.actionOption:hover {
+  border-color: #2E5540;
+  background: white;
+  box-shadow: 0 4px 12px rgba(46, 85, 64, 0.1);
+}
+
+.actionOption input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #2E5540;
+}
+
+.actionLabel {
+  font-weight: 500;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.whyNotSection {
+  background: white;
+  padding: 70px 50px;
+  border-radius: 20px;
+  margin: 40px auto;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.whyNotSection h2 {
+  color: #2E5540;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.whyText {
+  max-width: 900px;
+  margin: 0 0 50px 0;
+  text-align: left;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.whyItem {
+  text-align: left;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.whyItem:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.whyIcon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.whyItem p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.nextStepsSection {
+  padding: 70px 40px;
+  background: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nextStepsLeft {
+  text-align: center;
+}
+
+.nextStepsLeft h2 {
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.nextStepsLeft p {
+  color: #666;
+  margin-bottom: 35px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.miniReviews {
+  text-align: center;
+}
+
+.miniReviews p {
+  color: #2E5540;
+  font-weight: 600;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.nextStepsRight h3 {
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.nextStepsRight p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.solutionsList {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.solutionsList li {
+  color: #666;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.productButton {
+  background: #2E5540;
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.productButton:hover {
+  background: #1f3d2d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(46, 85, 64, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .aboutGrid,
+  .explanationGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .explanationImage {
+    order: 0;
+  }
+
+  .aboutText h2,
+  .explanationText h2 {
+    text-align: center;
+  }
+
+  .aboutText p,
+  .explanationContent p {
+    text-align: center;
+  }
+
+  .nextStepsSection {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .characteristicsList {
+    grid-template-columns: 1fr;
+  }
+
+  .whyNotSection {
+    margin: 30px 20px;
+    padding: 40px 20px;
+  }
+
+  .aboutBlock,
+  .expectationBlock,
+  .reviewsBlock,
+  .finalBlock,
+  .typesBlock,
+  .missionBlock {
+    margin: 30px 20px;
+  }
+
+  .whyNotSection h2 {
+    text-align: center;
+  }
+
+  .whyText {
+    text-align: center;
+  }
+
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .whyItem {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .missionBlock {
+    margin: 40px 20px;
+    padding: 70px 25px;
+    border-radius: 16px;
+    max-width: none;
+  }
+
+  .missionBlock h2 {
+    font-size: 1.8rem;
+  }
+
+  .expectationBlock {
+    padding: 60px 25px;
+  }
+
+  .ctaButton {
+    padding: 16px 35px;
+    font-size: 0.95rem;
+  }
+
+  .expectationBlock .ctaButton {
+    padding: 16px 40px;
+    font-size: 1rem;
+  }
+
+  .finalBlock .ctaButton {
+    padding: 16px 40px;
+    font-size: 1rem;
+  }
+}

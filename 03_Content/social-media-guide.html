@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vivoDarm · Social Media Content Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#2c4a2e;--forest-deep:#1a3520;--sage-dark:#4a7c5f;--sage-mid:#7aab8a;
+  --sage-light:#eaf3ee;--cream:#faf8f5;--cream-dark:#f2ede6;--cream-border:#e8e0d6;
+  --amber:#c8842a;--amber-light:#fdf0e0;--text-dark:#1a2e1f;--text-body:#2d4a35;--text-muted:#6b8a72;
+  --ig:#e1306c;--tt:#010101;--fb:#1877f2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#e8e4df;font-family:'Inter',sans-serif;color:var(--text-dark);min-height:100vh;}
+
+/* ── HEADER ── */
+.guide-header{background:linear-gradient(135deg,var(--forest-deep) 0%,var(--forest) 60%,#3a5c2e 100%);padding:40px 48px 36px;display:flex;align-items:flex-end;justify-content:space-between;}
+.header-left{}
+.header-eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:10px;}
+.header-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:white;line-height:1.1;margin-bottom:6px;}
+.header-title em{font-style:italic;color:rgba(255,255,255,0.6);}
+.header-sub{font-size:13px;color:rgba(255,255,255,0.5);font-weight:300;}
+.header-stats{display:flex;gap:24px;}
+.hstat{text-align:center;}
+.hstat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:white;}
+.hstat-label{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+
+/* ── TABS ── */
+.tab-nav{background:var(--cream);border-bottom:1px solid var(--cream-border);padding:0 40px;display:flex;gap:0;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.tab-btn{background:none;border:none;border-bottom:3px solid transparent;padding:16px 20px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;color:var(--text-muted);transition:all 0.2s;display:flex;align-items:center;gap:7px;}
+.tab-btn:hover{color:var(--forest);}
+.tab-btn.active{color:var(--forest);border-bottom-color:var(--forest);}
+.tab-icon{font-size:14px;}
+
+/* ── MAIN CONTENT ── */
+.guide-content{max-width:900px;margin:0 auto;padding:32px 40px 64px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ── SECTION HEADER ── */
+.section-header{margin:32px 0 20px;}
+.section-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--forest);margin-bottom:6px;}
+.section-desc{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.section-divider{height:2px;background:linear-gradient(90deg,var(--sage-dark),transparent);margin:28px 0;}
+
+/* ── CONTENT CARD ── */
+.content-card{background:white;border:1px solid var(--cream-border);border-radius:14px;margin-bottom:20px;overflow:hidden;}
+.card-header{background:var(--forest);padding:14px 20px;display:flex;align-items:center;gap:12px;}
+.format-badge{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:20px;flex-shrink:0;}
+.badge-reel{background:var(--ig);color:white;}
+.badge-carousel{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:white;}
+.badge-caption{background:rgba(255,255,255,0.2);color:white;}
+.badge-video{background:var(--tt);color:white;border:1px solid rgba(255,255,255,0.3);}
+.badge-post{background:var(--fb);color:white;}
+.card-title-text{font-size:14px;font-weight:600;color:white;flex:1;}
+.card-meta-tags{display:flex;gap:6px;align-items:center;}
+.meta-tag{font-size:10px;color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.1);border-radius:10px;padding:3px 8px;}
+.copy-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;font-size:11px;font-weight:500;padding:6px 14px;border-radius:8px;cursor:pointer;transition:all 0.2s;flex-shrink:0;font-family:'Inter',sans-serif;}
+.copy-btn:hover{background:rgba(255,255,255,0.25);}
+.copy-btn.copied{background:var(--sage-dark);}
+
+.card-body{padding:20px 24px;}
+
+/* Hook highlight */
+.hook-box{background:var(--amber-light);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:16px;}
+.hook-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:5px;}
+.hook-text{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--text-dark);line-height:1.5;}
+
+/* Script / post body */
+.script-body{font-size:13px;line-height:1.8;color:var(--text-body);white-space:pre-wrap;}
+.time-mark{font-size:10px;font-weight:700;color:var(--sage-dark);background:var(--sage-light);border-radius:4px;padding:2px 6px;margin-right:6px;}
+
+/* ── CAROUSEL SLIDES ── */
+.slide-nav-bar{background:var(--sage-light);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--cream-border);}
+.slide-nav-btn{background:white;border:1px solid var(--cream-border);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;color:var(--forest);transition:all 0.15s;}
+.slide-nav-btn:hover{background:var(--forest);color:white;}
+.slide-nav-btn:disabled{opacity:0.35;cursor:default;}
+.slide-counter-label{font-size:12px;font-weight:600;color:var(--text-muted);}
+.slide-dots{display:flex;gap:5px;}
+.slide-dot{width:7px;height:7px;border-radius:50%;background:var(--cream-border);cursor:pointer;transition:background 0.15s;}
+.slide-dot.active{background:var(--forest);}
+
+.slides-container{position:relative;min-height:160px;}
+.slide{display:none;padding:20px 24px;}
+.slide.active{display:block;}
+.slide-num{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:8px;}
+.slide-headline{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--forest);margin-bottom:10px;line-height:1.2;}
+.slide-text{font-size:13px;line-height:1.75;color:var(--text-body);white-space:pre-wrap;}
+
+/* ── HASHTAG CARDS ── */
+.hashtag-set{background:white;border:1px solid var(--cream-border);border-radius:12px;padding:20px 24px;margin-bottom:16px;}
+.hashtag-set-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.hashtag-set-title{font-size:14px;font-weight:700;color:var(--forest);}
+.hashtag-set-desc{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.hashtag-pills{display:flex;flex-wrap:wrap;gap:7px;}
+.hashtag-pill{font-size:12px;font-weight:500;color:var(--sage-dark);background:var(--sage-light);border:1px solid rgba(74,124,95,0.2);border-radius:20px;padding:4px 12px;}
+.hashtag-rec{background:var(--cream-dark);border-radius:10px;padding:14px 18px;margin-top:16px;font-size:12px;line-height:1.65;color:var(--text-muted);}
+.hashtag-rec strong{color:var(--forest);}
+
+/* ── CALENDAR ── */
+.cal-week{margin-bottom:28px;}
+.cal-week-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--forest);margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--sage-light);}
+.cal-table{width:100%;border-collapse:separate;border-spacing:0 6px;}
+.cal-table th{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);padding:6px 12px;text-align:left;}
+.cal-table td{padding:10px 12px;font-size:12px;background:white;border-top:1px solid var(--cream-border);border-bottom:1px solid var(--cream-border);}
+.cal-table td:first-child{border-left:1px solid var(--cream-border);border-radius:8px 0 0 8px;font-weight:600;color:var(--forest);width:60px;}
+.cal-table td:last-child{border-right:1px solid var(--cream-border);border-radius:0 8px 8px 0;}
+.plat-tag{display:inline-block;font-size:10px;font-weight:600;border-radius:10px;padding:2px 8px;margin-right:4px;}
+.plat-ig{background:#fce4ec;color:#c2185b;}
+.plat-tt{background:#f0f0f0;color:#333;}
+.plat-fb{background:#e3f2fd;color:#1565c0;}
+.cal-format{color:var(--sage-dark);font-weight:600;}
+.cal-topic{color:var(--text-body);margin-top:2px;}
+.cal-cta{color:var(--amber);font-size:11px;margin-top:1px;}
+.cal-pause td{background:var(--cream-dark) !important;color:var(--text-muted) !important;font-style:italic;}
+
+/* ── GUIDE INTRO BOX ── */
+.intro-box{background:var(--forest);border-radius:14px;padding:24px 28px;margin-bottom:28px;display:flex;gap:20px;align-items:flex-start;}
+.intro-box-icon{font-size:28px;flex-shrink:0;}
+.intro-box-text{font-size:13px;line-height:1.7;color:rgba(255,255,255,0.75);}
+.intro-box-text strong{color:white;}
+
+/* ── COPY SUCCESS TOAST ── */
+#toast{position:fixed;bottom:28px;right:28px;background:var(--forest);color:white;border-radius:10px;padding:12px 20px;font-size:13px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,0.2);transform:translateY(60px);opacity:0;transition:all 0.3s;z-index:999;}
+#toast.show{transform:translateY(0);opacity:1;}
+
+/* ── TIPS BOX ── */
+.tip-inline{background:var(--amber-light);border:1px solid rgba(200,132,42,0.25);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:12px;color:#5a3a10;line-height:1.6;}
+.tip-inline::before{content:'💡 ';font-style:normal;}
+</style>
+</head>
+<body>
+
+<div id="toast">✓ Kopiert!</div>
+
+<!-- HEADER -->
+<div class="guide-header">
+  <div class="header-left">
+    <div class="header-eyebrow">vivoDarm · Interne Ressource</div>
+    <div class="header-title">Social Media<br><em>Content Guide</em></div>
+    <div class="header-sub">Fertige Texte für Instagram, TikTok &amp; Facebook</div>
+  </div>
+  <div class="header-stats">
+    <div class="hstat"><div class="hstat-num">22</div><div class="hstat-label">Posts fertig</div></div>
+    <div class="hstat"><div class="hstat-num">3</div><div class="hstat-label">Plattformen</div></div>
+    <div class="hstat"><div class="hstat-num">4 Wo.</div><div class="hstat-label">Kalender</div></div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('instagram',this)"><span class="tab-icon">📸</span> Instagram</button>
+  <button class="tab-btn" onclick="switchTab('tiktok',this)"><span class="tab-icon">🎵</span> TikTok</button>
+  <button class="tab-btn" onclick="switchTab('facebook',this)"><span class="tab-icon">💙</span> Facebook</button>
+  <button class="tab-btn" onclick="switchTab('hashtags',this)"><span class="tab-icon">#</span> Hashtags</button>
+  <button class="tab-btn" onclick="switchTab('kalender',this)"><span class="tab-icon">📅</span> Kalender</button>
+</nav>
+
+<div class="guide-content">
+
+<!-- ══════════ INSTAGRAM ══════════ -->
+<section class="tab-panel active" id="tab-instagram">
+
+  <div class="section-header">
+    <div class="section-title">Instagram</div>
+    <div class="section-desc">6 Reels · 4 Karussells · 3 Captions — fertig zum Kopieren</div>
+  </div>
+
+  <div class="intro-box">
+    <div class="intro-box-icon">📌</div>
+    <div class="intro-box-text">
+      <strong>So nutzt du diesen Guide:</strong> Jeder Content-Block enthält den vollständigen Text. Klick auf „Kopieren" und füge ihn in deine Notizen oder direkt in die App ein.
+      Bei Reels: den Script-Text als Teleprompter nutzen oder frei nacherzählen — das klingt authentischer.
+    </div>
+  </div>
+
+  <!-- ─ REELS ─ -->
+  <div class="section-header"><div class="section-title" style="font-size:20px;">Reels &amp; Videos</div></div>
+
+  <!-- REEL 1 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-reel">Reel</span>
+      <span class="card-title-text">Die Darm-Hirn-Achse erklärt</span>
+      <span class="meta-tag">45–50 Sek.</span>
+      <span class="meta-tag">Talking Head</span>
+      <button class="copy-btn" onclick="copyCard(this,'script1')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box">
+        <div class="hook-label">Hook — erste 3 Sekunden</div>
+        <div class="hook-text">„Dein Darm und dein Gehirn telefonieren gerade miteinander — und einer von beiden ist extrem unhöflich."</div>
+      </div>
+      <pre class="script-body" id="script1"><span class="time-mark">[0–3s]</span> HOOK (gesprochen + Untertitel):
+„Dein Darm und dein Gehirn telefonieren gerade miteinander —
+und einer von beiden ist extrem unhöflich."
+
+<span class="time-mark">[3–12s]</span> PROBLEM etablieren:
+„Wenn du Reizdarm hast, dann ist diese Verbindung —
+die sogenannte Darm-Hirn-Achse — dauerhaft überlastet.
+Stress macht deinen Darm rebellisch.
+Und dein Darm macht deinen Kopf rebellisch.
+Ein echter Teufelskreis."
+
+<span class="time-mark">[12–25s]</span> WISSENSCHAFT vereinfacht:
+„Zwischen deinem Gehirn und deinem Darm verlaufen
+über 100 Millionen Nervenzellen.
+Das ist mehr als im gesamten Rückenmark.
+Der wichtigste Nerv dieser Verbindung? Der Vagusnerv."
+
+<span class="time-mark">[25–38s]</span> LÖSUNG andeuten:
+„Und genau dieser Vagusnerv lässt sich trainieren.
+Du kannst ihn aktivieren. Ruhigstellen. Regulieren.
+Ohne Medikamente, ohne komplizierte Diät.
+Mit Techniken, die du sofort anwenden kannst."
+
+<span class="time-mark">[38–48s]</span> CTA:
+„Ich habe 5 dieser Techniken in meinem kostenlosen
+Vagus Quick Start Guide zusammengefasst.
+Den Link findest du in meiner Bio.
+Speicher dieses Video — dein Darm wird es dir danken."</pre>
+    </div>
+  </div>
+
+  <!-- REEL 2 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-reel">Reel</span>
+      <span class="card-title-text">Die 5 schlimmsten Fehler bei Reizdarm</span>
+      <span class="meta-tag">50–55 Sek.</span>
+      <span class="meta-tag">Text-Overlays</span>
+      <button class="copy-btn" onclick="copyCard(this,'script2')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box">
+        <div class="hook-label">Hook</div>
+        <div class="hook-text">„Diese 5 Fehler machen fast alle Reizdarm-Patienten. Ich hab sie selbst alle gemacht."</div>
+      </div>
+      <pre class="script-body" id="script2"><span class="time-mark">[0–3s]</span> HOOK:
+„Diese 5 Fehler machen fast alle Reizdarm-Patienten.
+Ich hab sie selbst alle gemacht."
+
+<span class="time-mark">[3–18s]</span> Fehler 1:
+„Fehler eins — und der tut weh, weil er so logisch klingt:
+Alles auf einmal umstellen.
+Neue Diät, mehr Sport, weniger Stress — alles gleichzeitig.
+Das Ergebnis? Dein Nervensystem dreht komplett durch."
+
+<span class="time-mark">[18–26s]</span> Fehler 2:
+„Fehler zwei: Gluten verdächtigen.
+Nicht Gluten macht bei Reizdarm Probleme.
+Es sind die FODMAPs — fermentierbare Kohlenhydrate in Weizen.
+Wer nur ‚glutenfrei' kauft, zahlt viel und gewinnt wenig."
+
+<span class="time-mark">[26–34s]</span> Fehler 3:
+„Fehler drei: Den Morgen ignorieren.
+Die ersten 90 Minuten nach dem Aufwachen
+setzen den Ton für deinen gesamten Darm-Tag."
+
+<span class="time-mark">[34–42s]</span> Fehler 4 &amp; 5:
+„Fehler vier: Probiotika als Allheilmittel sehen.
+Fehler fünf: Alleine kämpfen —
+anstatt von denen zu lernen, die es schon herausgefunden haben."
+
+<span class="time-mark">[42–52s]</span> CTA:
+„Wenn du wissen willst, wie ein Morgen aussieht, der deinen Darm wirklich beruhigt,
+habe ich genau dafür einen kostenlosen Guide.
+Link in der Bio. Und folg mir — ich teile hier jeden Tag praktische Tipps."</pre>
+    </div>
+  </div>
+
+  <!-- REEL 3 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-reel">Reel</span>
+      <span class="card-title-text">FODMAP erklärt in 45 Sekunden</span>
+      <span class="meta-tag">45 Sek.</span>
+      <span class="meta-tag">Talking Head</span>
+      <button class="copy-btn" onclick="copyCard(this,'script3')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box">
+        <div class="hook-label">Hook</div>
+        <div class="hook-text">„FODMAP klingt wie ein NASA-Geheimcode. Ich übersetze ihn jetzt für dich in 45 Sekunden."</div>
+      </div>
+      <pre class="script-body" id="script3"><span class="time-mark">[0–3s]</span> HOOK:
+„FODMAP klingt wie ein NASA-Geheimcode.
+Ich übersetze ihn jetzt für dich in 45 Sekunden."
+
+<span class="time-mark">[3–20s]</span> Erklärung:
+„FODMAP = fermentierbare Zuckerarten, die dein Darm
+nicht richtig verdaut. Sie gären im Darm, ziehen Wasser,
+produzieren Gas. Blähungen. Krämpfe. Das volle Programm."
+
+<span class="time-mark">[20–33s]</span> Häufigste Quellen:
+„Häufige FODMAP-Quellen, die viele nicht kennen:
+Zwiebeln und Knoblauch — größte versteckte Täter.
+Äpfel, Birnen, Kirschen.
+Milch, Joghurt.
+Und — das überrascht alle —
+viele Proteinriegel und Sportlersnacks."
+
+<span class="time-mark">[33–43s]</span> Lösung + CTA:
+„Die gute Nachricht? Nicht alle FODMAPs treffen alle gleich.
+Du findest deine persönlichen Auslöser mit einem gezielten Protokoll.
+Mein kostenloser Guide ‚Die 10 Friedensstifter' zeigt dir, womit du anfängst.
+Link in der Bio."</pre>
+    </div>
+  </div>
+
+  <!-- REEL 4 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-reel">Reel</span>
+      <span class="card-title-text">Morgenroutine für Reizdarm</span>
+      <span class="meta-tag">50 Sek.</span>
+      <span class="meta-tag">Morning-Stil</span>
+      <button class="copy-btn" onclick="copyCard(this,'script4')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box">
+        <div class="hook-label">Hook</div>
+        <div class="hook-text">„6:47 Uhr. Wecker klingelt. Bauch klingelt mit. Hier ist, was ich jetzt anders mache."</div>
+      </div>
+      <pre class="script-body" id="script4"><span class="time-mark">[0–3s]</span> HOOK:
+„6:47 Uhr. Wecker klingelt. Bauch klingelt mit.
+Hier ist, was ich jetzt anders mache."
+
+<span class="time-mark">[3–15s]</span> Das Problem mit typischen Morgenstarts:
+„Früher: Handy checken im Bett. Aufspringen. Kaffee. Sofort los.
+Und mein Darm? Im Krisen-Modus.
+Weil das Nervensystem so startet,
+braucht der Körper den ganzen Tag, um sich zu beruhigen."
+
+<span class="time-mark">[15–28s]</span> Neue Routine:
+„Jetzt: Drei tiefe Atemzüge bevor die Füße den Boden berühren.
+Lauwarmes Wasser — aktiviert die Verdauung ohne Stress.
+Kein Handy für die ersten 20 Minuten.
+Sanfte Bewegung statt Hochintensives.
+Das klingt klein. Ist es nicht."
+
+<span class="time-mark">[28–40s]</span> Warum das funktioniert:
+„Der Vagusnerv — deine Darm-Hirn-Verbindung —
+ist morgens am empfindlichsten.
+Was du in den ersten 30 Minuten tust,
+setzt buchstäblich deinen Darm-Rhythmus für den ganzen Tag."
+
+<span class="time-mark">[40–50s]</span> CTA:
+„Mein kompletter Morgenroutine-Ratgeber für Reizdarm
+ist jetzt verfügbar — Link in der Bio.
+Speicher das Video für morgen früh."</pre>
+    </div>
+  </div>
+
+  <!-- REEL 5 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-reel">Reel</span>
+      <span class="card-title-text">Reizdarm im Büro — was niemand sieht</span>
+      <span class="meta-tag">45 Sek.</span>
+      <span class="meta-tag">Ehrlich &amp; nah</span>
+      <button class="copy-btn" onclick="copyCard(this,'script5')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box">
+        <div class="hook-label">Hook</div>
+        <div class="hook-text">„Du sitzt im Meeting. Dein Bauch macht Geräusche. Alle können es hören. Nur du weißt, wie sich das anfühlt."</div>
+      </div>
+      <pre class="script-body" id="script5"><span class="time-mark">[0–4s]</span> HOOK:
+„Du sitzt im Meeting. Dein Bauch macht Geräusche.
+Alle können es hören. Nur du weißt wirklich, wie sich das anfühlt."
+
+<span class="time-mark">[4–16s]</span> Gemeinsame Realität benennen:
+„Reizdarm im Beruf bedeutet:
+Vor jedem Mittagessen rechnen, was du dir ‚leisten' kannst.
+Meetings nach dem Toilettenplan planen.
+Geschäftsessen als echte Bedrohung erleben.
+Das ist kein Übertreiben. Das ist der Alltag."
+
+<span class="time-mark">[16–28s]</span> Wendepunkt:
+„Was ich gelernt habe: Stress im Büro ist nicht nur psychisch.
+Er landet sofort im Darm. Der Vagusnerv überträgt Stresssignale in beide Richtungen.
+Und du kannst diesen Weg unterbrechen. Auch mitten im Arbeitstag."
+
+<span class="time-mark">[28–40s]</span> Konkrete Technik:
+„Eine Übung, die wirklich hilft und niemand sieht:
+4 Sekunden einatmen — 7 halten — 8 ausatmen.
+Das aktiviert deinen Vagusnerv. Sofort. Im Sitzen. Lautlos."
+
+<span class="time-mark">[40–45s]</span> CTA:
+„Mein Guide ‚Reizdarm &amp; Beruf' hat mehr solcher unsichtbaren Techniken.
+Link in der Bio."</pre>
+    </div>
+  </div>
+
+  <!-- REEL 6 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-reel">Reel</span>
+      <span class="card-title-text">Reisen mit Reizdarm — es ist möglich</span>
+      <span class="meta-tag">50 Sek.</span>
+      <span class="meta-tag">Aspirational</span>
+      <button class="copy-btn" onclick="copyCard(this,'script6')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box">
+        <div class="hook-label">Hook</div>
+        <div class="hook-text">„Ich habe drei Jahre lang keine Reisen mehr geplant. Wegen meines Darms. Das ist jetzt anders."</div>
+      </div>
+      <pre class="script-body" id="script6"><span class="time-mark">[0–3s]</span> HOOK:
+„Ich habe drei Jahre lang keine Reisen mehr geplant.
+Wegen meines Darms. Das ist jetzt anders."
+
+<span class="time-mark">[3–14s]</span> Die Angst benennen:
+„Reizdarm und Reisen — das klingt wie eine Katastrophe.
+Fremdes Essen. Unbekannte Toiletten. Keine Routine. Zeitzonen.
+Dein Darm liebt Routine. Reisen ist das Gegenteil davon."
+
+<span class="time-mark">[14–28s]</span> Die Lösung:
+„Was ich gelernt habe: Reisen mit Reizdarm funktioniert nicht trotz Vorbereitung.
+Es funktioniert wegen ihr.
+Ich weiß jetzt, welche Lebensmittel ich immer einpacke.
+Wie ich meinen Körper im Flieger beruhige.
+Was ich am ersten Reisetag esse.
+Und wie ich meine Morgenroutine überall aufbaue."
+
+<span class="time-mark">[28–40s]</span> Hoffnung machen:
+„Ich war letztes Jahr in Portugal, Dänemark und den Alpen.
+Nicht perfekt — aber machbar.
+Und zum ersten Mal seit Jahren war der Urlaub kein Risiko mehr.
+Er war eine Freude."
+
+<span class="time-mark">[40–50s]</span> CTA:
+„Mein kompletter Reise-Ratgeber für Reizdarm ist in der Bio verlinkt.
+Weil du es verdienst, wieder zu reisen."</pre>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ─ KARUSSELLS ─ -->
+  <div class="section-header"><div class="section-title" style="font-size:20px;">Karussells</div></div>
+
+  <!-- CAROUSEL 1 -->
+  <div class="content-card" id="carousel1-card">
+    <div class="card-header">
+      <span class="format-badge badge-carousel">Karussell</span>
+      <span class="card-title-text">5 Zeichen, dass dein Vagusnerv erschöpft ist</span>
+      <span class="meta-tag">10 Slides</span>
+      <button class="copy-btn" onclick="copyAllSlides('c1')">Alle kopieren</button>
+    </div>
+    <div class="slides-container" data-carousel="c1">
+      <div class="slide active" data-idx="0"><div class="slide-num">COVER</div><div class="slide-headline">5 Zeichen, dass dein Vagusnerv erschöpft ist</div><div class="slide-text">(und was du heute noch dagegen tun kannst)</div></div>
+      <div class="slide" data-idx="1"><div class="slide-num">SLIDE 2 — INTRO</div><div class="slide-text">Hast du Reizdarm, Blähungen oder Krämpfe, die immer schlimmer werden wenn du gestresst bist?
+
+Das ist kein Zufall. Und es liegt an einem Nerv, von dem du vielleicht noch nie gehört hast.
+
+→ Wisch für die 5 Zeichen</div></div>
+      <div class="slide" data-idx="2"><div class="slide-num">SLIDE 3 — Zeichen 1</div><div class="slide-headline">Du verdaust langsam — oder zu schnell</div><div class="slide-text">Ein erschöpfter Vagusnerv verliert die Kontrolle über die Darmbewegung. Mal Verstopfung, mal Durchfall — manchmal beides innerhalb eines Tages. Das ist ein klassisches Zeichen.</div></div>
+      <div class="slide" data-idx="3"><div class="slide-num">SLIDE 4 — Zeichen 2</div><div class="slide-headline">Du fühlst dich nach dem Essen aufgebläht, egal was du isst</div><div class="slide-text">Wenn der Vagusnerv schwach ist, produziert der Magen weniger Salzsäure. Das bedeutet: schlechtere Verdauung, mehr Gärung im Darm, mehr Blähungen.</div></div>
+      <div class="slide" data-idx="4"><div class="slide-num">SLIDE 5 — Zeichen 3</div><div class="slide-headline">Du schläfst schlecht, obwohl du erschöpft bist</div><div class="slide-text">Der Vagusnerv reguliert auch den Parasympathikus — dein ‚Ruhe-Nervensystem'. Wenn er erschöpft ist, kann dein Körper nicht richtig abschalten. Schlechter Schlaf. Schlechter Darm. Teufelskreis.</div></div>
+      <div class="slide" data-idx="5"><div class="slide-num">SLIDE 6 — Zeichen 4</div><div class="slide-headline">Stress landet sofort in deinem Bauch</div><div class="slide-text">Du sitzt im Meeting. Jemand sagt etwas Unangenehmes. Dein Bauch reagiert innerhalb von Sekunden.
+
+Das ist die Darm-Hirn-Achse in Echtzeit — ein schlecht regulierter Vagusnerv überträgt Stress direkt in den Darm.</div></div>
+      <div class="slide" data-idx="6"><div class="slide-num">SLIDE 7 — Zeichen 5</div><div class="slide-headline">Du hast oft Herzklopfen ohne erkennbaren Grund</div><div class="slide-text">Der Vagusnerv reguliert auch deinen Herzrhythmus. Wenn er überarbeitet ist, kann das Herz ‚überschießen'. Das ist kein Herzproblem — es ist ein Nervensystem-Problem.</div></div>
+      <div class="slide" data-idx="7"><div class="slide-num">SLIDE 8 — Was hilft</div><div class="slide-headline">Was du heute noch tun kannst</div><div class="slide-text">3 sofort wirkende Vagus-Techniken:
+
+① Brummen oder Summen (2 Minuten)
+   → stimuliert den Vagusnerv direkt im Hals
+
+② Kaltes Wasser ins Gesicht
+   → aktiviert den Tauchreflex
+
+③ 4-7-8 Atemübung
+   → beruhigt das Nervensystem innerhalb von Minuten</div></div>
+      <div class="slide" data-idx="8"><div class="slide-num">SLIDE 9</div><div class="slide-headline">Willst du mehr?</div><div class="slide-text">Mein kostenloser VAGUS QUICK START GUIDE zeigt dir:
+→ 5 Techniken die sofort wirken
+→ Die Morgenübung für einen ruhigen Darmtag
+→ Was du nachts tun kannst für besseren Schlaf
+
+Kostenlos in der Bio</div></div>
+      <div class="slide" data-idx="9"><div class="slide-num">SLIDE 10 — CTA</div><div class="slide-text">Speicher diesen Post, wenn dein Darm und dein Stress miteinander verbunden sind.
+
+Und folg mir @vivoDarm für mehr Reizdarm-Wissenschaft auf Deutsch. Ohne Blabla.</div></div>
+    </div>
+    <div class="slide-nav-bar">
+      <button class="slide-nav-btn" onclick="changeSlide('c1',-1)" id="c1-prev" disabled>← Zurück</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span class="slide-counter-label" id="c1-counter">Slide 1 / 10</span>
+        <div class="slide-dots" id="c1-dots"></div>
+      </div>
+      <button class="slide-nav-btn" onclick="changeSlide('c1',1)" id="c1-next">Weiter →</button>
+    </div>
+  </div>
+
+  <!-- CAROUSEL 2 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-carousel">Karussell</span>
+      <span class="card-title-text">FODMAP Ampel-Liste</span>
+      <span class="meta-tag">8 Slides</span>
+      <button class="copy-btn" onclick="copyAllSlides('c2')">Alle kopieren</button>
+    </div>
+    <div class="slides-container" data-carousel="c2">
+      <div class="slide active" data-idx="0"><div class="slide-num">COVER</div><div class="slide-headline">FODMAP Ampel-Liste</div><div class="slide-text">Was du essen kannst · was du testen musst · was du meidest</div></div>
+      <div class="slide" data-idx="1"><div class="slide-num">SLIDE 2 — Warum FODMAP?</div><div class="slide-text">Nicht alle Kohlenhydrate sind gleich. FODMAPs sind Zuckerarten, die im Darm fermentieren und Symptome auslösen.
+
+Die gute Nachricht: Du musst nicht ALLES meiden. Nur deine persönlichen Auslöser finden.
+
+→ Wisch für die Ampel-Liste</div></div>
+      <div class="slide" data-idx="2"><div class="slide-num">SLIDE 3 — 🟢 GRÜN</div><div class="slide-headline">Unbesorgt genießen</div><div class="slide-text">✓ Reis (weiß oder braun)
+✓ Karotten, Paprika, Gurken, Zucchini
+✓ Tomaten (kleine Mengen)
+✓ Spinat und Grünkohl
+✓ Erdbeeren, Heidelbeeren, Kiwi
+✓ Bananen (reif aber nicht überreif)
+✓ Lachs, Thunfisch, Hühnchen, Eier
+✓ Haferflocken (in Maßen)
+✓ Hartkäse (Parmesan, Cheddar)
+✓ Laktosefreie Milch</div></div>
+      <div class="slide" data-idx="3"><div class="slide-num">SLIDE 4 — 🟡 GELB</div><div class="slide-headline">Menge und Reaktion testen</div><div class="slide-text">⚠ Hafer (mehr als 60g auf einmal)
+⚠ Weißbrot (max. 2 Scheiben)
+⚠ Mandeln (max. 10 Stück)
+⚠ Avocado (max. ½)
+⚠ Blaubeeren (max. 40g)
+⚠ Brokkoli (gekocht, kleine Portion)
+⚠ Laktosearmer Joghurt
+⚠ Erdnussbutter (max. 2 EL)</div></div>
+      <div class="slide" data-idx="4"><div class="slide-num">SLIDE 5 — 🔴 ROT</div><div class="slide-headline">Häufige Auslöser</div><div class="slide-text">✗ Zwiebeln &amp; Knoblauch (auch als Pulver!)
+✗ Äpfel, Birnen, Pfirsiche, Kirschen
+✗ Wassermelone
+✗ Normale Milch &amp; Joghurt
+✗ Weizen in großen Mengen
+✗ Hülsenfrüchte (Linsen, Bohnen, Kichererbsen)
+✗ Pilze, Artischocken, Spargel
+✗ Honig und Agavensirup
+✗ Sorbit (in zuckerfreien Produkten!)</div></div>
+      <div class="slide" data-idx="5"><div class="slide-num">SLIDE 6 — Geheimtäter</div><div class="slide-headline">Die 3 versteckten Täter</div><div class="slide-text">① Knoblauch in Fertigprodukten
+   → Lies immer die Zutatenliste
+
+② Sorbit in ‚zuckerfreien' Produkten
+   → Kaugummi, Bonbons, Sportgetränke
+
+③ Zwiebelpulver in Gewürzmischungen
+   → Viele Fertigsaucen, Brühwürfel, Chips</div></div>
+      <div class="slide" data-idx="6"><div class="slide-num">SLIDE 7 — Tipp</div><div class="slide-headline">Der wichtigste Tipp</div><div class="slide-text">FODMAP ist individuell. Was bei mir Symptome auslöst, muss bei dir keine machen.
+
+Starte mit dem Weglassen der ‚Roten Liste' für 2–4 Wochen. Dann führe Lebensmittel einzeln wieder ein und beobachte deinen Darm.
+
+Führe ein Symptomtagebuch. Das ist der einzige Weg, deine persönliche Ampel zu finden.</div></div>
+      <div class="slide" data-idx="7"><div class="slide-num">SLIDE 8 — CTA</div><div class="slide-text">Speicher diese Liste — du wirst sie brauchen.
+
+Und hol dir meinen kostenlosen Guide ‚Die 10 Friedensstifter' für die 10 darmfreundlichsten Lebensmittel mit Zubereitungstipps.
+
+Link in meiner Bio @vivoDarm</div></div>
+    </div>
+    <div class="slide-nav-bar">
+      <button class="slide-nav-btn" onclick="changeSlide('c2',-1)" id="c2-prev" disabled>← Zurück</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span class="slide-counter-label" id="c2-counter">Slide 1 / 8</span>
+        <div class="slide-dots" id="c2-dots"></div>
+      </div>
+      <button class="slide-nav-btn" onclick="changeSlide('c2',1)" id="c2-next">Weiter →</button>
+    </div>
+  </div>
+
+  <!-- CAROUSEL 3 -->
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-carousel">Karussell</span>
+      <span class="card-title-text">So funktioniert die Darm-Hirn-Achse</span>
+      <span class="meta-tag">7 Slides</span>
+      <button class="copy-btn" onclick="copyAllSlides('c3')">Alle kopieren</button>
+    </div>
+    <div class="slides-container" data-carousel="c3">
+      <div class="slide active" data-idx="0"><div class="slide-num">COVER</div><div class="slide-headline">Darm-Hirn-Achse</div><div class="slide-text">Warum dein Bauch deine Stimmung kennt (und umgekehrt)</div></div>
+      <div class="slide" data-idx="1"><div class="slide-num">SLIDE 2</div><div class="slide-text">Stell dir vor, du hast zwei Gehirne.
+
+Eines im Kopf. Eines im Bauch.
+
+Und sie sprechen ständig miteinander. Nicht metaphorisch. Buchstäblich. Über Millionen von Nervenfasern.</div></div>
+      <div class="slide" data-idx="2"><div class="slide-num">SLIDE 3 — Der Vagusnerv</div><div class="slide-headline">Dein längster Nerv</div><div class="slide-text">Er verbindet:
+→ Gehirn
+→ Herz
+→ Lunge
+→ Magen
+→ Darm
+
+95% der Kommunikation läuft vom Darm zum Gehirn — nicht andersherum. Dein Darm beeinflusst deine Stimmung, deine Angst, deine Ruhe.</div></div>
+      <div class="slide" data-idx="3"><div class="slide-num">SLIDE 4 — Serotonin</div><div class="slide-headline">95% des Serotonins werden im Darm produziert</div><div class="slide-text">Serotonin = dein Glückshormon.
+
+Kein guter Darm = kein stabiles Glücksgefühl. Das ist Biochemie, keine Einbildung.
+
+Wenn du bei Reizdarm auch unter Stimmungsschwankungen oder Angst leidest — das ist der Grund.</div></div>
+      <div class="slide" data-idx="4"><div class="slide-num">SLIDE 5 — Stress &amp; Darm</div><div class="slide-headline">Warum Stress den Darm direkt trifft</div><div class="slide-text">Wenn du Stress erlebst, schüttet dein Körper Cortisol aus. Cortisol verändert:
+→ die Darmbewegung
+→ die Darmflora
+→ die Schleimhautbarriere
+
+Ein stressiger Tag kann buchstäblich die Zusammensetzung deiner Darmflora verändern — innerhalb von Stunden.</div></div>
+      <div class="slide" data-idx="5"><div class="slide-num">SLIDE 6 — Was du tun kannst</div><div class="slide-headline">Deine 3 mächtigsten Hebel</div><div class="slide-text">① Vagusnerv aktivieren
+   Atemübungen, Kältereize, Summen
+
+② Stressreaktion reduzieren
+   Meditation, Naturaufenthalte, Schlaf priorisieren
+
+③ Darmflora pflegen
+   Fermentierte Lebensmittel, Präbiotika, weniger Zucker</div></div>
+      <div class="slide" data-idx="6"><div class="slide-num">SLIDE 7 — CTA</div><div class="slide-text">Merke dir: Du bist nicht ‚zu empfindlich'. Dein Nervensystem reagiert genau so, wie es soll.
+
+Du kannst lernen, es zu regulieren.
+
+Folg mir @vivoDarm für mehr Reizdarm-Wissenschaft auf Deutsch. Und hol dir den Vagus Quick Start Guide — kostenlos in der Bio.</div></div>
+    </div>
+    <div class="slide-nav-bar">
+      <button class="slide-nav-btn" onclick="changeSlide('c3',-1)" id="c3-prev" disabled>← Zurück</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span class="slide-counter-label" id="c3-counter">Slide 1 / 7</span>
+        <div class="slide-dots" id="c3-dots"></div>
+      </div>
+      <button class="slide-nav-btn" onclick="changeSlide('c3',1)" id="c3-next">Weiter →</button>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ─ CAPTIONS ─ -->
+  <div class="section-header"><div class="section-title" style="font-size:20px;">Captions</div></div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-caption">Caption</span>
+      <span class="card-title-text">Zu einem Morgenroutine-Reel</span>
+      <button class="copy-btn" onclick="copyCard(this,'cap1')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <pre class="script-body" id="cap1">Mein Darm morgens war mein größter Feind. Das hat sich verändert. 🌿
+
+Nicht durch eine neue Diät. Nicht durch ein teures Supplement.
+Sondern durch drei ganz konkrete Veränderungen in den ersten
+30 Minuten meines Tages.
+
+Was ich früher gemacht habe:
+→ Handy checken noch im Bett
+→ Kaffee als erstes, noch nüchtern
+→ Sofort in den Tag starten
+
+Was ich heute mache:
+→ 3 tiefe Atemzüge bevor die Füße den Boden berühren
+→ Lauwarmes Wasser — aktiviert die Verdauung ohne Stress
+→ Kein Handy für die ersten 20 Minuten
+
+Klingt simpel. Ist es nicht. Aber es hat meinen Darm-Morgen komplett verändert.
+
+Mein kompletter Morgenroutine-Ratgeber für Reizdarm ist in der Bio verlinkt.
+Kostenlos. Weil jeder einen besseren Morgen verdient.
+
+Speicher diesen Post für morgen früh. ⬆️
+
+---
+#reizdarm #reizdarmsyndrom #ibs #ibsawareness #darmgesundheit
+#morgenroutine #vagusnerv #darmhirnachse #fodmap #bauchschmerzen
+#vivoDarm #gesundheit #wohlbefinden #darmpflege #stressabbau</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-caption">Caption</span>
+      <span class="card-title-text">Zu einem FODMAP-Karussell</span>
+      <button class="copy-btn" onclick="copyCard(this,'cap2')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <pre class="script-body" id="cap2">Die Wahrheit über FODMAP, die mir niemand am Anfang erklärt hat. 💚
+
+Als mir mein Arzt „FODMAP-Diät" empfohlen hat, habe ich erstmal gegoogelt
+und war dann... komplett überfordert.
+
+Was ist FODMAP?
+Warum manche Äpfel, aber nicht alle Beeren?
+Warum Zwiebeln, aber Knoblauchöl geht?
+
+Es hat Monate gedauert bis es Klick gemacht hat.
+
+Deshalb habe ich diese Ampel-Liste erstellt. Nicht perfekt.
+Nicht für jeden gleich. Aber ein Startpunkt.
+
+Das Wichtigste: FODMAP ist INDIVIDUELL.
+Du findest deine persönliche Ampel nur durch Testen.
+
+→ Wisch durch die Slides für die vollständige Liste
+
+Mein kostenloser Guide „Die 10 Friedensstifter" ist in der Bio.
+
+Speicher diesen Post — du wirst ihn beim nächsten Einkauf brauchen. 🛒
+
+---
+#fodmap #fodmapdeutsch #reizdarm #reizdarmsyndrom #ibs
+#darmgesundheit #ernährung #unverträglichkeit #blähbauch
+#darmpflege #vivoDarm #gesunderDarm #ibsdeutsch #reizdarmernaehrung</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-caption">Caption</span>
+      <span class="card-title-text">Ehrlich &amp; emotional — Reizdarm im Alltag</span>
+      <button class="copy-btn" onclick="copyCard(this,'cap3')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <pre class="script-body" id="cap3">Das Meeting-Bauch-Moment — wer kennt es? 🫶
+
+Du sitzt im Besprechungsraum. Wichtiges Meeting.
+Und dann. Gurgelt es. Nicht einmal leise.
+
+Reizdarm im Beruf ist eine der einsamsten Erfahrungen.
+Weil niemand es sieht. Weil du nichts erklären kannst.
+Weil du einfach... funktionieren musst.
+
+Ich habe lange gedacht, ich bin zu empfindlich. Zu schwach. Zu nervös.
+Bis ich verstanden habe, dass das Neurobiologie ist. Nicht Charakter.
+
+Der Vagusnerv überträgt Stresssignale in beide Richtungen.
+Meeting-Stress. Präsentationsangst. Konflikte.
+Alles landet im Bauch.
+
+Das Gute: Es gibt Techniken, die auch im Büro funktionieren.
+Lautlos. Unsichtbar. Sofort.
+
+Mein Guide „Reizdarm &amp; Beruf" zeigt dir welche. Link in der Bio.
+
+Du bist nicht allein damit. Nie.
+Kommentiere 🌿 wenn du das kennst.
+
+---
+#reizdarm #ibsawareness #reizdarmsyndrom #darmgesundheit
+#beruf #arbeit #stress #vagusnerv #bauchschmerzen #chronischkrank
+#unsichtbarekrankheit #vivoDarm #ibsdeutsch #darmpflege</pre>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════ TIKTOK ══════════ -->
+<section class="tab-panel" id="tab-tiktok">
+
+  <div class="section-header">
+    <div class="section-title">TikTok</div>
+    <div class="section-desc">6 vollständige Video-Scripts — einfach ablesen oder frei nacherzählen</div>
+  </div>
+
+  <div class="intro-box">
+    <div class="intro-box-icon">🎵</div>
+    <div class="intro-box-text">
+      <strong>TikTok-Tipp:</strong> Nutze die ersten 1–2 Sekunden für den On-Screen-Text (Hook) und sprich ihn gleichzeitig. Untertitel automatisch aktivieren. Trending Audio unter dem Video auswählen. Optimal: 30–45 Sekunden.
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-video">TikTok</span>
+      <span class="card-title-text">Dein Darm spricht gerade mit deinem Gehirn</span>
+      <span class="meta-tag">30–35 Sek.</span>
+      <button class="copy-btn" onclick="copyCard(this,'tt1')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box"><div class="hook-label">On-Screen-Text</div><div class="hook-text">„Dein Darm spricht GERADE mit deinem Gehirn"</div></div>
+      <pre class="script-body" id="tt1">„Während du das hier schaust,
+läuft zwischen deinem Darm und deinem Gehirn
+eine Unterhaltung über 100 Millionen Nervenzellen.
+
+Das ist keine Metapher. Das ist Anatomie.
+
+Und wenn du Reizdarm hast,
+dann ist diese Unterhaltung gerade sehr, sehr laut.
+
+Der Nerv, der alles steuert, heißt Vagusnerv.
+Und du kannst ihn trainieren. Heute noch.
+
+Mein kostenloser Guide zeigt dir wie.
+Link in der Bio."
+
+[TEXT-OVERLAY am Ende]: Kommentiere ‚VAGUS' für den Link</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-video">TikTok</span>
+      <span class="card-title-text">Zwiebeln bei Reizdarm — die Wahrheit</span>
+      <span class="meta-tag">40–45 Sek.</span>
+      <span class="meta-tag">POV</span>
+      <button class="copy-btn" onclick="copyCard(this,'tt2')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box"><div class="hook-label">On-Screen-Text</div><div class="hook-text">„POV: Du liest ‚Reizdarm-freundliches Rezept' und siehst dann Zwiebeln"</div></div>
+      <pre class="script-body" id="tt2">„Ja. Ich weiß.
+Jedes zweite Rezept, das als ‚darmfreundlich' beworben wird,
+enthält Zwiebeln.
+
+Zwiebeln sind einer der größten FODMAP-Täter überhaupt.
+Aber hier ist das Problem:
+Die meisten Leute wissen nicht,
+dass Zwiebelpulver in fast JEDEM Fertigprodukt steckt.
+Brühwürfel. Gewürzmischungen. Fertigsaucen. Chips.
+
+Was du stattdessen nehmen kannst:
+Das grüne Teil der Frühlingszwiebel.
+Den Geschmack bekommst du auch mit Knoblauchöl —
+aber nur wenn du es selbst herstellst.
+
+FODMAP ist kompliziert.
+Aber wenn du die Grundregeln kennst, wird es leichter.
+
+Was ist dein schlimmster FODMAP-Auslöser?
+Schreib's in die Kommentare."</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-video">TikTok</span>
+      <span class="card-title-text">3 Dinge, die Ärzte bei Reizdarm nicht sagen</span>
+      <span class="meta-tag">45–50 Sek.</span>
+      <button class="copy-btn" onclick="copyCard(this,'tt3')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box"><div class="hook-label">On-Screen-Text</div><div class="hook-text">„Was Ärzte bei Reizdarm oft nicht sagen..."</div></div>
+      <pre class="script-body" id="tt3">„Ding Nummer eins:
+Reizdarm ist eine Erkrankung des Nervensystems.
+Nicht nur des Verdauungssystems.
+Das ändert alles.
+
+Ding Nummer zwei:
+Die Low-FODMAP-Diät ist kein Dauerzustand.
+Es ist eine Test-Phase. Danach findest du DEINE persönliche Version.
+
+Ding Nummer drei — und das ist wichtig:
+Stress ist keine Begleiterscheinung.
+Stress ist oft der Hauptauslöser.
+Nicht das, was du gegessen hast.
+Sondern wie viel Cortisol gerade in deinem Blut schwimmt.
+
+Wenn du das weißt, ändert sich, wo du ansetzt.
+Nicht nur die Ernährung. Auch das Nervensystem.
+
+Welches davon hat dich gerade am meisten überrascht?
+Eins, Zwei oder Drei?"</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-video">TikTok</span>
+      <span class="card-title-text">Vagusnerv aktivieren in 60 Sekunden</span>
+      <span class="meta-tag">55–60 Sek.</span>
+      <span class="meta-tag">Tutorial / Mitmach</span>
+      <button class="copy-btn" onclick="copyCard(this,'tt4')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box"><div class="hook-label">On-Screen-Text</div><div class="hook-text">„Vagusnerv aktivieren — mach das JETZT mit mir"</div></div>
+      <pre class="script-body" id="tt4">„Mach das gerade mit mir. Kostet dich 60 Sekunden.
+
+Schritt eins: Setz dich aufrecht hin.
+Schultern locker. Hände auf die Knie.
+
+Schritt zwei: Einatmen.
+Vier Sekunden. Durch die Nase.
+
+[PAUSE — atme vor]
+
+Jetzt halten. Sieben Sekunden.
+
+[PAUSE]
+
+Ausatmen. Acht Sekunden.
+Durch den Mund — aber langsam.
+
+[PAUSE]
+
+Noch einmal.
+
+Das ist die 4-7-8 Atemübung.
+Sie aktiviert deinen Parasympathikus.
+Das ist der Teil deines Nervensystems,
+der deinen Darm beruhigt.
+
+Mach das morgen früh. Drei Runden.
+Bevor du das Handy anschaust.
+
+Schreib ‚GEMACHT' in die Kommentare wenn du es probiert hast."</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-video">TikTok</span>
+      <span class="card-title-text">Mutter sein mit Reizdarm</span>
+      <span class="meta-tag">45–50 Sek.</span>
+      <span class="meta-tag">Empathisch</span>
+      <button class="copy-btn" onclick="copyCard(this,'tt5')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box"><div class="hook-label">On-Screen-Text</div><div class="hook-text">„Mutter sein mit Reizdarm..."</div></div>
+      <pre class="script-body" id="tt5">„Ich muss kurz über etwas reden, über das kaum jemand spricht.
+
+Mutter sein mit Reizdarm.
+
+Du bist müde. Du schläfst wenig.
+Dein Stresslevel ist chronisch erhöht.
+Deine Ernährung ist das, was die Kinder übrig lassen.
+
+Und dein Darm? Reagiert auf alles davon.
+
+Das Schwierige ist:
+Du hast keine Zeit, dich um dich selbst zu kümmern.
+Dabei wäre das gerade am wichtigsten.
+
+Ich habe speziell für Mütter mit Reizdarm einen Guide zusammengestellt.
+Realistische Tipps. Für echte Mütter.
+Nicht für Menschen mit unbegrenzter Zeit.
+
+5-Minuten-Techniken.
+Vagus-Übungen während du auf dem Spielplatz sitzt.
+Mahlzeiten, die funktionieren — auch wenn der Abend chaotisch war.
+
+Link in der Bio.
+Und kommentiere ‚MAMA' wenn du das kennst."</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-video">TikTok</span>
+      <span class="card-title-text">Die ehrliche Wahrheit über Reizdarm-Heilung</span>
+      <span class="meta-tag">50–55 Sek.</span>
+      <span class="meta-tag">Transparent &amp; motivierend</span>
+      <button class="copy-btn" onclick="copyCard(this,'tt6')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <div class="hook-box"><div class="hook-label">On-Screen-Text</div><div class="hook-text">„Die unbequeme Wahrheit über Reizdarm"</div></div>
+      <pre class="script-body" id="tt6">„Ich werde dir jetzt etwas sagen, was andere IBS-Accounts dir nicht sagen:
+
+Reizdarm ‚heilt' nicht einfach weg.
+Es gibt keine Pille. Keine Diät, die für alle funktioniert.
+Kein Protokoll, das in 30 Tagen alles löst.
+
+Das klingt entmutigend. Ist es nicht.
+
+Weil ‚nicht heilbar' nicht ‚nicht managebar' bedeutet.
+
+Ich habe gelernt:
+Meinen Körper zu lesen. Meine Auslöser zu kennen.
+Mein Nervensystem zu regulieren.
+Meine Routine so aufzubauen, dass mein Darm meistens kooperiert.
+
+Ich habe nicht null Symptome.
+Aber ich habe mein Leben zurück.
+Urlaub. Essen gehen. Soziale Momente ohne Angst.
+
+Das ist das Ziel. Nicht Perfektion. Lebensqualität.
+
+Und dieser Weg ist lernbar. Das verspreche ich dir."</pre>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════ FACEBOOK ══════════ -->
+<section class="tab-panel" id="tab-facebook">
+
+  <div class="section-header">
+    <div class="section-title">Facebook</div>
+    <div class="section-desc">4 ausführliche Posts — für Community-Aufbau und Reichweite</div>
+  </div>
+
+  <div class="intro-box">
+    <div class="intro-box-icon">💙</div>
+    <div class="intro-box-text">
+      <strong>Facebook-Tipp:</strong> Hier funktionieren längere, persönliche Texte besser als kurze Snippets. Immer mit einer Frage enden, um Kommentare zu fördern. Bilder mit Rahmen und vivoDarm-Branding hinzufügen.
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-post">Facebook</span>
+      <span class="card-title-text">Bildungscontent — Darm-Hirn-Achse</span>
+      <span class="meta-tag">Edukativer Post</span>
+      <button class="copy-btn" onclick="copyCard(this,'fb1')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <pre class="script-body" id="fb1">Etwas, das ich mir gewünscht hätte, früher zu wissen: Die Verbindung zwischen meinem Gehirn und meinem Darm.
+
+Als ich vor einigen Jahren zum ersten Mal die Diagnose „Reizdarmsyndrom" bekam, hat mir mein Arzt gesagt, ich solle „bestimmte Lebensmittel meiden" und „Stress reduzieren". Was er mir nicht erklärt hat: Warum.
+
+Warum macht Stress den Darm schlechter?
+Warum reagiert der Darm auf Emotionen?
+Warum hilft Entspannung manchmal genauso gut wie eine Diät?
+
+Die Antwort liegt in der sogenannten Darm-Hirn-Achse — einer bidirektionalen Verbindung zwischen unserem Nervensystem und unserem Verdauungstrakt. Zwischen diesen beiden Systemen verlaufen über 100 Millionen Nervenzellen. Das ist mehr als im gesamten Rückenmark.
+
+Der wichtigste Nerv dieser Verbindung ist der Vagusnerv. Er überträgt Informationen in beide Richtungen — aber etwa 80–90 % der Kommunikation läuft vom Darm zum Gehirn, nicht andersherum. Das bedeutet: Unser Darm beeinflusst unsere Stimmung, unsere Angst und unser Wohlbefinden massiv.
+
+Was bedeutet das für uns als Reizdarm-Betroffene?
+
+Es bedeutet: Eine rein ernährungsbasierte Herangehensweise greift zu kurz. Wer nur die FODMAP-Diät macht, ohne gleichzeitig das Nervensystem zu adressieren, arbeitet mit halber Kraft.
+
+Die andere Seite: Der Vagusnerv lässt sich trainieren. Bestimmte Atemübungen, Kältereize und Entspannungspraktiken können seine Aktivität direkt erhöhen — und damit die Darm-Hirn-Kommunikation verbessern.
+
+Das ist keine alternative Medizin. Das ist Neurobiologie.
+
+Ich habe meinen kostenlosen „Vagus Quick Start Guide" genau deshalb entwickelt — um die fünf effektivsten Techniken zu zeigen, die ich selbst täglich anwende.
+
+Kostenloser Download in den Kommentaren.
+
+Habt ihr schon einmal bemerkt, dass euer Darm besonders schlimm reagiert, wenn ihr gestresst seid? Erzählt mir davon — ihr seid damit definitiv nicht allein.
+
+— vivoDarm 🌿</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-post">Facebook</span>
+      <span class="card-title-text">Community &amp; Erfahrungsaustausch</span>
+      <span class="meta-tag">Emotional / Relatable</span>
+      <button class="copy-btn" onclick="copyCard(this,'fb2')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <pre class="script-body" id="fb2">Kann ich kurz ehrlich sein?
+
+Es gibt Tage, an denen ich aufwache und schon weiß, dass der Tag schwierig wird. Nicht weil etwas Schlimmes passiert ist. Sondern weil mein Bauch es mir sagt.
+
+Reizdarm ist eine dieser Erkrankungen, die von außen unsichtbar sind. Niemand sieht, dass du heute Morgen schon dreimal auf der Toilette warst. Niemand weiß, dass du vor dem Mittagessen heimlich kalkulierst, was du dir „leisten" kannst. Niemand versteht, warum du Einladungen absagst, die du eigentlich gerne annehmen würdest.
+
+Und trotzdem muss man funktionieren. Im Job. Als Elternteil. In der Beziehung. In der Gesellschaft.
+
+Das ist erschöpfend. Und es ist einsam.
+
+Ich habe lange gebraucht, bis ich aufgehört habe, mich für meinen Darm zu schämen. Bis ich aufgehört habe, Symptome zu verschweigen. Bis ich aufgehört habe, zu denken, ich wäre einfach „zu empfindlich".
+
+Reizdarm ist keine Einbildung. Es ist eine komplexe Wechselwirkung zwischen Nervensystem, Darmflora und unserem Gehirn — gut erforscht, oft unterschätzt.
+
+Was mir geholfen hat, war nicht eine magische Diät. Es war das Verstehen meines Körpers. Es war das Wissen, was wirklich passiert. Und es war die Gemeinschaft von Menschen, die dasselbe durchmachen.
+
+Deshalb gibt es vivoDarm.
+
+Wenn du das hier liest und denkst: „Endlich jemand, der das versteht" — dann bist du genau richtig hier. Schreib mir in die Kommentare. Ich lese alles.
+
+— vivoDarm 🌿</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-post">Facebook</span>
+      <span class="card-title-text">Produktpost — Reise-Ratgeber</span>
+      <span class="meta-tag">Story-Format</span>
+      <button class="copy-btn" onclick="copyCard(this,'fb3')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <pre class="script-body" id="fb3">Warum ich „Reizdarm &amp; Reisen" als meinen persönlichsten Ratgeber bezeichne.
+
+Vor drei Jahren habe ich aufgehört zu reisen. Nicht weil ich nicht wollte. Sondern weil die Angst vor dem Unbekannten größer war als der Wunsch nach Urlaub. Unbekannte Toiletten. Unbekanntes Essen. Keine geregelte Tagesstruktur.
+
+Ich habe Reisen meiner Freunde auf Social Media verfolgt und gedacht: „Das ist nichts mehr für mich."
+
+Das klingt dramatisch. Für jemanden ohne Reizdarm vielleicht sogar übertrieben. Aber viele von euch wissen genau, was ich meine.
+
+Der Wendepunkt kam, als ich aufgehört habe zu fragen: „Wie vermeide ich Probleme beim Reisen?" und stattdessen gefragt habe: „Was brauche ich, um meinen Darm auch beim Reisen zu unterstützen?"
+
+Vermeidung bedeutet: Zu Hause bleiben.
+Unterstützung bedeutet: Lernen, was funktioniert.
+
+Was ich herausgefunden habe:
+→ Die ersten 24 Stunden an einem neuen Ort sind die schwierigsten — und die lassen sich gezielt vorbereiten.
+→ Es gibt konkrete Lebensmittel, die ich immer einpacke — egal wohin ich reise.
+→ Meine Morgenroutine funktioniert überall — kein Equipment, kein Aufwand.
+→ Restaurantbesuche im Ausland sind möglich, wenn man die richtigen Fragen stellt.
+
+Im letzten Jahr war ich in Portugal, Dänemark und den Alpen. War alles perfekt? Nein. Aber war es das wert? Absolut.
+
+Mein Ratgeber „Reizdarm &amp; Reisen" enthält alles, was ich auf diesem Weg gelernt habe. Den Link findet ihr in den Kommentaren.
+
+Und wenn ihr diesen Post mit jemandem teilt, der aufgehört hat zu reisen wegen seines Darms — das wäre das Schönste, was ihr heute tun könntet.
+
+— vivoDarm 🌿</pre>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="card-header">
+      <span class="format-badge badge-post">Facebook</span>
+      <span class="card-title-text">Wissenschaft verständlich — FODMAP erklärt</span>
+      <span class="meta-tag">Edukativer Longform</span>
+      <button class="copy-btn" onclick="copyCard(this,'fb4')">Kopieren</button>
+    </div>
+    <div class="card-body">
+      <pre class="script-body" id="fb4">Was genau ist eigentlich FODMAP — und warum hilft es nicht allen?
+
+Als mir die Low-FODMAP-Diät empfohlen wurde, hatte ich genau diese Frage. Und ich verstehe sie gut.
+
+FODMAP steht für Fermentierbare Oligosaccharide, Disaccharide, Monosaccharide und Polyole — kurz: verschiedene Zuckerarten, die von manchen Därmen schlecht absorbiert werden.
+
+Was passiert dann? Diese Kohlenhydrate wandern unverdaut in den Dickdarm, wo sie von Bakterien fermentiert werden. Das produziert Gase, zieht Wasser und führt zu den bekannten Symptomen: Blähungen, Krämpfe, Durchfall oder Verstopfung.
+
+Klingt einfach. Ist es nicht.
+
+Denn erstens: Nicht alle FODMAPs betreffen alle gleich. Manche reagieren stark auf Fruktose (Äpfel, Honig), andere auf Laktose (Milch) und wieder andere auf Galaktane (Hülsenfrüchte). Die Low-FODMAP-Diät schränkt zunächst alle ein — um dann herauszufinden, welche die persönlichen Auslöser sind.
+
+Zweitens: Low-FODMAP ist keine Dauerlösung. Es ist ein Diagnosewerkzeug. Eine zeitlich begrenzte Eliminationsphase (4–8 Wochen), gefolgt von systematischer Wiedereinführung. Wer dauerhaft auf alle FODMAPs verzichtet, riskiert eine Unterversorgung und schadet langfristig der Darmflora.
+
+Drittens — und das ist entscheidend: FODMAP allein greift zu kurz, wenn das Nervensystem nicht mitberücksichtigt wird. Reizdarm-Betroffene haben eine erhöhte viszerale Hypersensitivität — ihr Darm reagiert empfindlicher auf normale Reize. Diese Hypersensitivität wird durch Stress verschlimmert und durch Vagusnerv-Aktivierung reduziert.
+
+Eine gute Strategie kombiniert also:
+① FODMAP-Testphase (mit fachlicher Begleitung wenn möglich)
+② Nervensystem-Regulierung (Vagusnerv-Training, Stressmanagement)
+③ Langfristige individuelle Anpassung
+
+In meinem kostenlosen Guide „Die 10 Friedensstifter" zeige ich die 10 Lebensmittel, mit denen ihr am besten startet. Den Link findet ihr in den Kommentaren.
+
+Habt ihr Erfahrungen mit der FODMAP-Diät gemacht? Was hat funktioniert, was nicht? Schreibt gerne — ich lerne selbst gerne noch dazu.
+
+— vivoDarm 🌿</pre>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════ HASHTAGS ══════════ -->
+<section class="tab-panel" id="tab-hashtags">
+  <div class="section-header">
+    <div class="section-title">Hashtag-Sets</div>
+    <div class="section-desc">3 vorkonfigurierte Sets für maximale Reichweite — einfach kombinieren</div>
+  </div>
+
+  <div class="hashtag-set">
+    <div class="hashtag-set-header">
+      <div><div class="hashtag-set-title">Set 1 — Reichweite (hohes Suchvolumen)</div><div class="hashtag-set-desc">Für Entdeckbarkeit und neue Follower</div></div>
+      <button class="copy-btn" style="background:var(--forest);border-color:var(--forest);" onclick="copyText(this,'#reizdarm #reizdarmsyndrom #ibs #ibsawareness #darmgesundheit #bauchschmerzen #blähbauch #blähungen #chronischkrank #darmflora #gesundheit #wohlbefinden #selbstfuersorge #ernährung #naturheilkunde')">Kopieren</button>
+    </div>
+    <div class="hashtag-pills">
+      <span class="hashtag-pill">#reizdarm</span><span class="hashtag-pill">#reizdarmsyndrom</span><span class="hashtag-pill">#ibs</span><span class="hashtag-pill">#ibsawareness</span><span class="hashtag-pill">#darmgesundheit</span><span class="hashtag-pill">#bauchschmerzen</span><span class="hashtag-pill">#blähbauch</span><span class="hashtag-pill">#blähungen</span><span class="hashtag-pill">#chronischkrank</span><span class="hashtag-pill">#darmflora</span><span class="hashtag-pill">#gesundheit</span><span class="hashtag-pill">#wohlbefinden</span><span class="hashtag-pill">#selbstfuersorge</span><span class="hashtag-pill">#ernährung</span><span class="hashtag-pill">#naturheilkunde</span>
+    </div>
+  </div>
+
+  <div class="hashtag-set">
+    <div class="hashtag-set-header">
+      <div><div class="hashtag-set-title">Set 2 — Nische (spezifisch, engaged)</div><div class="hashtag-set-desc">Für Menschen, die bereits nach Hilfe suchen</div></div>
+      <button class="copy-btn" style="background:var(--forest);border-color:var(--forest);" onclick="copyText(this,'#ibsdeutsch #reizdarmdiät #fodmap #fodmapdeutsch #fodmapde #vagusnerv #darmhirnachse #reizdarmernaehrung #ibssupport #darmpflege #ibslife #reizdarmhilfe #reizdarmblog #ibsrecovery #darmnaturheilkunde')">Kopieren</button>
+    </div>
+    <div class="hashtag-pills">
+      <span class="hashtag-pill">#ibsdeutsch</span><span class="hashtag-pill">#reizdarmdiät</span><span class="hashtag-pill">#fodmap</span><span class="hashtag-pill">#fodmapdeutsch</span><span class="hashtag-pill">#fodmapde</span><span class="hashtag-pill">#vagusnerv</span><span class="hashtag-pill">#darmhirnachse</span><span class="hashtag-pill">#reizdarmernaehrung</span><span class="hashtag-pill">#ibssupport</span><span class="hashtag-pill">#darmpflege</span><span class="hashtag-pill">#ibslife</span><span class="hashtag-pill">#reizdarmhilfe</span><span class="hashtag-pill">#reizdarmblog</span><span class="hashtag-pill">#ibsrecovery</span><span class="hashtag-pill">#darmnaturheilkunde</span>
+    </div>
+  </div>
+
+  <div class="hashtag-set">
+    <div class="hashtag-set-header">
+      <div><div class="hashtag-set-title">Set 3 — Brand &amp; Long-Tail</div><div class="hashtag-set-desc">Für Markenaufbau und gezielte Themen</div></div>
+      <button class="copy-btn" style="background:var(--forest);border-color:var(--forest);" onclick="copyText(this,'#vivoDarm #reizdarmratgeber #reizdarmmama #reizdarmreisen #reizdarmberuf #reizdarmmorgenroutine #ibsmanagement #reizdarmtipps #darmberuhigen #reizdarmbewältigung #ibsde #reizdarminfo #darmgesundheitdeutschland #vagusnerv #darmberuhigen')">Kopieren</button>
+    </div>
+    <div class="hashtag-pills">
+      <span class="hashtag-pill">#vivoDarm</span><span class="hashtag-pill">#reizdarmratgeber</span><span class="hashtag-pill">#reizdarmmama</span><span class="hashtag-pill">#reizdarmreisen</span><span class="hashtag-pill">#reizdarmberuf</span><span class="hashtag-pill">#reizdarmmorgenroutine</span><span class="hashtag-pill">#ibsmanagement</span><span class="hashtag-pill">#reizdarmtipps</span><span class="hashtag-pill">#darmberuhigen</span><span class="hashtag-pill">#reizdarmbewältigung</span><span class="hashtag-pill">#ibsde</span><span class="hashtag-pill">#reizdarminfo</span><span class="hashtag-pill">#darmgesundheitdeutschland</span>
+    </div>
+  </div>
+
+  <div class="hashtag-rec">
+    <strong>Empfohlene Kombination pro Post:</strong><br>
+    Instagram: 5 aus Set 1 + 5 aus Set 2 + 3 aus Set 3 = <strong>13 Hashtags</strong> (optimal)<br>
+    TikTok: 3 aus Set 1 + 3 aus Set 2 + #vivoDarm = <strong>7 Hashtags</strong><br>
+    Facebook: 3–5 aus Set 2 + #vivoDarm (weniger ist hier mehr)
+  </div>
+</section>
+
+<!-- ══════════ KALENDER ══════════ -->
+<section class="tab-panel" id="tab-kalender">
+  <div class="section-header">
+    <div class="section-title">4-Wochen Posting-Kalender</div>
+    <div class="section-desc">Thematisch strukturiert für maximale Wirkung — 5 Posts pro Woche empfohlen</div>
+  </div>
+
+  <div class="cal-week">
+    <div class="cal-week-title">Woche 1 — Grundlagen &amp; Vagusnerv</div>
+    <table class="cal-table">
+      <thead><tr><th>Tag</th><th>Plattform</th><th>Format &amp; Thema</th><th>CTA</th></tr></thead>
+      <tbody>
+        <tr><td>Mo</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Reel</span><div class="cal-topic">Darm-Hirn-Achse erklärt</div></td><td class="cal-cta">→ Vagus Guide</td></tr>
+        <tr><td>Di</td><td><span class="plat-tag plat-tt">TT</span></td><td><span class="cal-format">Video</span><div class="cal-topic">„Dein Darm spricht gerade mit deinem Gehirn"</div></td><td class="cal-cta">→ Bio-Link</td></tr>
+        <tr><td>Mi</td><td><span class="plat-tag plat-fb">FB</span></td><td><span class="cal-format">Longform</span><div class="cal-topic">Darm-Hirn-Achse edukativer Post</div></td><td class="cal-cta">→ Vagus Guide</td></tr>
+        <tr><td>Do</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Karussell</span><div class="cal-topic">5 Zeichen: Vagusnerv erschöpft</div></td><td class="cal-cta">→ Vagus Guide</td></tr>
+        <tr><td>Fr</td><td><span class="plat-tag plat-tt">TT</span></td><td><span class="cal-format">Tutorial</span><div class="cal-topic">Vagusnerv aktivieren in 60 Sekunden (Mitmach)</div></td><td class="cal-cta">→ Folgen</td></tr>
+        <tr class="cal-pause"><td>Sa–So</td><td colspan="3">Pause oder Story-Engagement (Umfrage, Fragen)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cal-week">
+    <div class="cal-week-title">Woche 2 — FODMAP &amp; Ernährung</div>
+    <table class="cal-table">
+      <thead><tr><th>Tag</th><th>Plattform</th><th>Format &amp; Thema</th><th>CTA</th></tr></thead>
+      <tbody>
+        <tr><td>Mo</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Reel</span><div class="cal-topic">FODMAP in 45 Sekunden erklärt</div></td><td class="cal-cta">→ Friedensstifter</td></tr>
+        <tr><td>Di</td><td><span class="plat-tag plat-tt">TT</span></td><td><span class="cal-format">POV-Video</span><div class="cal-topic">„Zwiebeln im darmfreundlichen Rezept"</div></td><td class="cal-cta">→ Kommentare</td></tr>
+        <tr><td>Mi</td><td><span class="plat-tag plat-fb">FB</span></td><td><span class="cal-format">Longform</span><div class="cal-topic">Was ist FODMAP? — Wissenschaftliche Erklärung</div></td><td class="cal-cta">→ Friedensstifter</td></tr>
+        <tr><td>Do</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Karussell</span><div class="cal-topic">FODMAP Ampel-Liste (speicherpflichtig)</div></td><td class="cal-cta">→ Friedensstifter</td></tr>
+        <tr><td>Fr</td><td><span class="plat-tag plat-tt">TT</span></td><td><span class="cal-format">Video</span><div class="cal-topic">„3 Dinge, die Ärzte bei Reizdarm nicht sagen"</div></td><td class="cal-cta">→ Engagement</td></tr>
+        <tr class="cal-pause"><td>Sa–So</td><td colspan="3">Pause oder Behind-the-Scenes Story</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cal-week">
+    <div class="cal-week-title">Woche 3 — Lifestyle: Beruf, Stress &amp; Routine</div>
+    <table class="cal-table">
+      <thead><tr><th>Tag</th><th>Plattform</th><th>Format &amp; Thema</th><th>CTA</th></tr></thead>
+      <tbody>
+        <tr><td>Mo</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Reel</span><div class="cal-topic">Morgenroutine für Reizdarm</div></td><td class="cal-cta">→ Morgenroutine-Guide</td></tr>
+        <tr><td>Di</td><td><span class="plat-tag plat-tt">TT</span></td><td><span class="cal-format">Video</span><div class="cal-topic">Mutter sein mit Reizdarm</div></td><td class="cal-cta">→ Bio-Link</td></tr>
+        <tr><td>Mi</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Post + Caption</span><div class="cal-topic">Meeting-Bauch-Moment / Büro-Reizdarm</div></td><td class="cal-cta">→ Beruf-Guide</td></tr>
+        <tr><td>Do</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Karussell</span><div class="cal-topic">Darm-Hirn-Achse: So funktioniert sie</div></td><td class="cal-cta">→ Vagus Guide</td></tr>
+        <tr><td>Fr</td><td><span class="plat-tag plat-fb">FB</span></td><td><span class="cal-format">Community</span><div class="cal-topic">Ehrlicher Post: „Kann ich kurz ehrlich sein?"</div></td><td class="cal-cta">→ Kommentare</td></tr>
+        <tr class="cal-pause"><td>Sa–So</td><td colspan="3">Pause oder Follower-Frage in Story</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cal-week">
+    <div class="cal-week-title">Woche 4 — Aspiration, Community &amp; Produkte</div>
+    <table class="cal-table">
+      <thead><tr><th>Tag</th><th>Plattform</th><th>Format &amp; Thema</th><th>CTA</th></tr></thead>
+      <tbody>
+        <tr><td>Mo</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Reel</span><div class="cal-topic">Reisen mit Reizdarm — es ist möglich</div></td><td class="cal-cta">→ Reise-Guide</td></tr>
+        <tr><td>Di</td><td><span class="plat-tag plat-tt">TT</span></td><td><span class="cal-format">Video</span><div class="cal-topic">„Die ehrliche Wahrheit über Reizdarm-Heilung"</div></td><td class="cal-cta">→ Folgen</td></tr>
+        <tr><td>Mi</td><td><span class="plat-tag plat-fb">FB</span></td><td><span class="cal-format">Story-Format</span><div class="cal-topic">Reise-Post: persönlich &amp; aspirational</div></td><td class="cal-cta">→ Reise-Guide</td></tr>
+        <tr><td>Do</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Reel</span><div class="cal-topic">Die 5 schlimmsten Fehler bei Reizdarm</div></td><td class="cal-cta">→ Friedensstifter</td></tr>
+        <tr><td>Fr</td><td><span class="plat-tag plat-ig">IG</span></td><td><span class="cal-format">Reel</span><div class="cal-topic">Reizdarm im Büro — was niemand sieht</div></td><td class="cal-cta">→ Beruf-Guide</td></tr>
+        <tr class="cal-pause"><td>Sa–So</td><td colspan="3">Woche 1 wiederholen oder neues Thema planen</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hashtag-rec" style="margin-top:8px;">
+    <strong>Posting-Tipp:</strong> 5 Posts pro Woche sind ideal (Mo–Fr). Instagram + TikTok zuerst, Facebook kann auch 2–3× pro Woche reichen. Immer das beste Reel auch auf Facebook teilen (Cross-Posting spart Zeit).
+  </div>
+
+</section>
+
+</div><!-- end guide-content -->
+
+<script>
+// ── TAB SWITCHING ──────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── CAROUSEL LOGIC ─────────────────────────────
+var carouselState = {};
+
+function initCarousels() {
+  document.querySelectorAll('[data-carousel]').forEach(function(container){
+    var id = container.dataset.carousel;
+    var slides = container.querySelectorAll('.slide');
+    carouselState[id] = { current: 0, total: slides.length };
+    // Build dots
+    var dotsEl = document.getElementById(id+'-dots');
+    if(dotsEl){
+      slides.forEach(function(_,i){
+        var d = document.createElement('div');
+        d.className = 'slide-dot' + (i===0?' active':'');
+        d.onclick = function(){ goSlide(id, i); };
+        dotsEl.appendChild(d);
+      });
+    }
+    updateCarousel(id);
+  });
+}
+
+function changeSlide(id, dir) {
+  var s = carouselState[id];
+  s.current = Math.max(0, Math.min(s.total-1, s.current+dir));
+  goSlide(id, s.current);
+}
+
+function goSlide(id, idx) {
+  var s = carouselState[id];
+  s.current = idx;
+  updateCarousel(id);
+}
+
+function updateCarousel(id) {
+  var s = carouselState[id];
+  var container = document.querySelector('[data-carousel="'+id+'"]');
+  if(!container) return;
+  container.querySelectorAll('.slide').forEach(function(sl,i){
+    sl.classList.toggle('active', i===s.current);
+  });
+  var dotsEl = document.getElementById(id+'-dots');
+  if(dotsEl) dotsEl.querySelectorAll('.slide-dot').forEach(function(d,i){
+    d.classList.toggle('active',i===s.current);
+  });
+  var counter = document.getElementById(id+'-counter');
+  if(counter) counter.textContent = 'Slide '+(s.current+1)+' / '+s.total;
+  var prev = document.getElementById(id+'-prev');
+  var next = document.getElementById(id+'-next');
+  if(prev) prev.disabled = s.current===0;
+  if(next) next.disabled = s.current===s.total-1;
+}
+
+// ── COPY FUNCTIONS ─────────────────────────────
+function showToast() {
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2000);
+}
+
+function copyCard(btn, elementId) {
+  var el = document.getElementById(elementId);
+  if(!el) return;
+  var text = el.innerText || el.textContent;
+  // Clean time marks
+  text = text.replace(/\[[\d–s]+\]\s*/g,'').trim();
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent = '✓ Kopiert';
+    btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Kopieren';btn.classList.remove('copied');},2000);
+    showToast();
+  }).catch(function(){
+    // Fallback
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Kopiert';
+    setTimeout(function(){btn.textContent='Kopieren';},2000);
+    showToast();
+  });
+}
+
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent = '✓ Kopiert';
+    btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Kopieren';btn.classList.remove('copied');},2000);
+    showToast();
+  }).catch(function(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast();
+  });
+}
+
+function copyAllSlides(id) {
+  var container = document.querySelector('[data-carousel="'+id+'"]');
+  var texts = [];
+  container.querySelectorAll('.slide').forEach(function(sl,i){
+    texts.push('--- SLIDE '+(i+1)+' ---\n'+(sl.innerText||sl.textContent).trim());
+  });
+  var full = texts.join('\n\n');
+  navigator.clipboard.writeText(full).then(function(){showToast();}).catch(function(){
+    var ta = document.createElement('textarea');
+    ta.value=full;document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);showToast();
+  });
+}
+
+// ── INIT ───────────────────────────────────────
+initCarousels();
+</script>
+</body>
+</html>
